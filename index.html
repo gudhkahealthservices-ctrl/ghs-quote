@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#125a43">
+<meta name="robots" content="noindex, nofollow">
+<title>Quote &amp; Home Visits</title>
+<style>
+:root{
+  --ink:#0d201a;--muted:#3d5a4f;--brand-ink:#124c3f;--brand:#1d6f5c;--brand2:#2a9a72;--bad:#b4233f;--warn:#8a5a00;
+  --glass:rgba(255,255,255,.86);--glass-hi:rgba(255,255,255,.93);
+  --lift:0 14px 34px rgba(6,40,28,.24),0 3px 8px rgba(6,40,28,.12),inset 0 1px 0 rgba(255,255,255,.8);
+  --lift-sm:0 6px 16px rgba(6,40,28,.16),0 1px 3px rgba(6,40,28,.10),inset 0 1px 0 rgba(255,255,255,.85);
+  --press:inset 0 2px 5px rgba(6,40,28,.14),inset 0 -1px 0 rgba(255,255,255,.7);
+  --caps:800 11px/1.3 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font:500 14.5px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh;
+  background:radial-gradient(900px 600px at 6% 105%,rgba(150,235,190,.45),transparent 60%),
+             radial-gradient(700px 520px at 96% -10%,rgba(190,240,210,.40),transparent 60%),
+             linear-gradient(135deg,#0b3326 0%,#125a43 40%,#1a7a57 72%,#2f9c6c 100%) fixed}
+label,.caps{font:var(--caps);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:5px}
+header{position:sticky;top:0;z-index:10;margin:12px 16px 0;border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  background:rgba(255,255,255,.9);box-shadow:var(--lift);backdrop-filter:blur(18px)}
+.homebtn{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;text-decoration:none;color:#fff;padding:8px 14px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 6px 14px rgba(29,111,92,.34);flex:none}
+.homebtn:hover{transform:translateY(-1px)}
+header h1{font-size:15px;margin:0 6px 0 0;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink)}
+nav{display:flex;gap:6px}
+nav button{background:transparent;border:0;color:var(--ink);padding:7px 13px;border-radius:10px;cursor:pointer;font:inherit;font-weight:700}
+nav button:hover{background:rgba(29,111,92,.10)}
+nav button.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 14px rgba(29,111,92,.38)}
+.count{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--brand-ink);font-size:12px}
+nav button:not(.on) .count{background:rgba(29,111,92,.14)}
+.spacer{flex:1}
+.pill{display:inline-flex;gap:7px;align-items:center;font:inherit;font-size:12.5px;font-weight:700;background:var(--glass-hi);padding:6px 12px;border-radius:99px;
+  border:0;color:var(--ink);box-shadow:var(--lift-sm);text-decoration:none;cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%;background:#1fae62;box-shadow:0 0 6px rgba(31,174,98,.7);flex:none}
+.dot.off{background:#e8961f;box-shadow:0 0 6px rgba(232,150,31,.7)}.dot.err{background:#d6334f}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{border-radius:16px;padding:16px;margin-bottom:16px;background:var(--glass);box-shadow:var(--lift);backdrop-filter:blur(18px) saturate(150%)}
+h2{font-size:17px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input,select,textarea{font:inherit;font-weight:500;padding:10px 11px;border:0;border-radius:10px;width:100%;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:var(--press)}
+textarea{min-height:64px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#6b8279;opacity:1}
+input:focus,select:focus,textarea:focus{outline:0;background:#fff;box-shadow:var(--press),0 0 0 3px rgba(42,154,114,.35)}
+.btn{font:inherit;font-weight:700;padding:10px 15px;border-radius:11px;border:0;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 14px rgba(29,111,92,.34),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .08s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--glass-hi);color:var(--brand-ink);box-shadow:var(--lift-sm)}
+.btn.danger{background:var(--glass-hi);color:var(--bad);box-shadow:var(--lift-sm)}
+.btn.small{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.muted{color:var(--muted)}.hint{font-size:12.5px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>div{flex:1;min-width:140px}.row>.fit{flex:0 0 auto;min-width:0}
+/* search */
+.searchwrap{position:relative}
+.searchwrap input{padding-left:36px;font-size:15.5px}
+.searchwrap .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6;pointer-events:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font:inherit;font-size:12.5px;font-weight:700;border:0;border-radius:99px;padding:5px 11px;background:var(--glass-hi);color:var(--brand-ink);box-shadow:var(--lift-sm);cursor:pointer}
+.chip:hover{transform:translateY(-1px)}
+.chip.in{background:rgba(29,111,92,.16);box-shadow:none;color:#0f3f34}
+.results{display:grid;gap:6px;margin-top:10px;max-height:min(52vh,470px);overflow:auto;padding:2px}
+.res{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.7);cursor:pointer;box-shadow:var(--lift-sm)}
+.res.active{background:#fff;box-shadow:0 0 0 2px var(--brand2),var(--lift-sm)}
+.res .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}.res .nm small{display:block;font-weight:600;color:var(--muted)}
+.res .pr{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res.added{opacity:.6}.res.added .pr::after{content:" ✓";color:var(--brand)}
+.res.custom{background:rgba(255,246,222,.92)}
+.empty{padding:14px;text-align:center;color:var(--muted);font-size:13px}
+/* estimate */
+.modebadge{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:99px;background:rgba(29,111,92,.14);color:#0f3f34}
+.ac{position:relative}
+.sugg{display:none;position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;background:#fff;border-radius:11px;box-shadow:0 14px 30px rgba(6,40,28,.28);max-height:260px;overflow:auto;padding:4px}
+.sugg.open{display:block}
+.sugg button{font:inherit;text-align:left;width:100%;display:flex;justify-content:space-between;gap:10px;border:0;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.sugg button small{color:var(--muted);font-weight:600;white-space:nowrap}
+.sugg button.active,.sugg button:hover{background:#e4f3ec}
+.pinfo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;min-height:1.6em}
+.tag{font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:rgba(29,111,92,.14);color:#0f3f34;white-space:nowrap}
+.tag.new{background:rgba(232,150,31,.22);color:#5c3800}
+.lines{margin-top:12px}
+.line{display:grid;grid-template-columns:22px minmax(0,1fr) 96px 30px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(13,32,26,.08)}
+.line .n{font-weight:800;color:var(--muted);font-size:12.5px}
+.line .t{font-weight:700;overflow-wrap:anywhere}.line .t small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.line .t small.chg{color:var(--warn)}
+.line input{padding:7px 8px;text-align:right;font-weight:700}
+.x{width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--bad);font-size:19px;font-weight:700;cursor:pointer}
+.x:hover{background:rgba(180,35,63,.08)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(13,32,26,.08)}
+.opt b{display:block}.opt .hint{margin:0}
+.switch{position:relative;width:50px;height:28px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;border-radius:99px;background:rgba(13,32,26,.2);cursor:pointer;transition:.15s;box-shadow:var(--press)}
+.switch span::before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.switch input:checked+span{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.switch input:checked+span::before{transform:translateX(22px)}
+.switch input:focus-visible+span{box-shadow:0 0 0 3px rgba(42,154,114,.45)}
+.stepper{display:flex;align-items:center;gap:8px}.stepper button{width:32px;height:32px;padding:0;font-size:18px}.stepper b{min-width:18px;text-align:center}
+.visitbox{display:none;padding:12px;margin-bottom:6px;border-radius:13px;background:rgba(255,255,255,.55);box-shadow:var(--lift-sm)}
+.visitbox.on{display:grid;gap:10px}
+.visitbox .row{align-items:flex-start}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.disc{display:flex;gap:6px;align-items:center}.disc select{width:64px;padding:8px 6px}.disc input{width:100px;padding:8px;text-align:right}
+.totals{margin-top:12px;padding:12px 14px;border-radius:13px;background:rgba(228,243,236,.92);box-shadow:var(--lift-sm)}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-variant-numeric:tabular-nums}
+.trow.grand{border-top:1px solid rgba(13,32,26,.12);margin-top:6px;padding-top:8px;font-size:21px;font-weight:800;color:var(--brand-ink)}
+.warnbar{margin-top:10px;padding:8px 11px;border-radius:10px;background:rgba(255,240,205,.95);color:#5a3b00;font-size:13px;font-weight:600;display:none}
+.warnbar.on{display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .btn{flex:1 1 160px}
+.actions .main{flex-basis:100%;font-size:15.5px;padding:12px}
+/* visit list */
+.vtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.daygroup{margin:16px 0 8px;display:flex;gap:10px;align-items:center;color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}
+.daygroup .tag{background:rgba(255,255,255,.88)}
+.vcard{border-radius:15px;padding:14px;margin-bottom:10px;background:var(--glass);box-shadow:var(--lift-sm)}
+.vcard.past{opacity:.75}
+.vhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.vhead .no{font-weight:800;color:var(--muted)}.vhead .nm{font-weight:800;font-size:16px;flex:1;min-width:150px}
+.vhead .amt{font-weight:800;font-size:16px;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.vmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;margin:8px 0;font-size:13.5px}
+.vmeta a{color:var(--brand-ink);font-weight:700}
+.vtests{font-size:13.5px;margin:4px 0}.vtests ol{margin:4px 0 0;padding-left:22px}
+.vnotes{font-size:13px;background:rgba(255,246,222,.9);border-radius:8px;padding:6px 9px;margin-top:6px}
+.vact{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(11,51,38,.94);color:#fff;font-weight:700;padding:10px 18px;border-radius:12px;
+  opacity:0;transition:.25s;pointer-events:none;z-index:40;box-shadow:var(--lift);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1}
+dialog{border:0;border-radius:18px;padding:20px;max-width:420px;width:calc(100% - 32px);color:var(--ink);background:rgba(246,252,248,.97);box-shadow:0 30px 70px rgba(6,40,28,.42)}
+dialog::backdrop{background:rgba(6,30,22,.48)}
+.dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+#printRoot{display:none}
+[hidden]{display:none!important}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+@media (max-width:640px){header{margin:6px 6px 0;padding:8px 10px;gap:8px}header h1{display:none}.spacer{display:none}
+  .homebtn{padding:7px 11px}nav button{padding:7px 10px}main{padding:10px 8px}.card{padding:13px}
+  .line{grid-template-columns:20px minmax(0,1fr) 82px 28px}}
+@media print{
+  @page{size:A5 portrait;margin:8mm}
+  body{background:#fff}header,main,.toast{display:none!important}
+  #printRoot{display:block!important;font:11px/1.4 Arial,Helvetica,sans-serif;color:#111}
+  .p-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1d6c5d;padding-bottom:5px;margin-bottom:8px}
+  .p-top b{font-size:15px;color:#1d6c5d}
+  .p-v{break-inside:avoid;border:1px solid #c5d2cf;border-left:4px solid #1d6c5d;border-radius:5px;padding:7px 9px;margin-bottom:7px}
+  .p-v h3{margin:0 0 3px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+  .p-l{font-size:8px;font-weight:700;letter-spacing:.08em;color:#555;text-transform:uppercase;margin-top:4px}
+  .p-v ol{margin:2px 0 0;padding-left:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="homebtn" id="homeBtn" href="/" title="Back to GHS Test Ledger">🏠 <span>Home</span></a>
+  <h1>Quote &amp; Home Visits</h1>
+  <nav>
+    <button data-tab="quote" class="on">🧮 Quote</button>
+    <button data-tab="visits">📋 Visit list<span class="count" id="vcount">0</span></button>
+  </nav>
+  <div class="spacer"></div>
+  <button class="pill" id="statusPill" title="Where the prices and patient names come from. Click to refresh."><span class="dot" id="statusDot"></span><span id="statusText">Loading…</span></button>
+  <button class="pill" id="connectBtn" hidden title="Patient names and history come from the ledger app on the lab PC">🔗 Ledger address</button>
+</header>
+
+<main>
+<!-- ================= QUOTE ================= -->
+<section id="tab-quote">
+<div class="grid2">
+  <div class="card">
+    <h2>🔎 Tests</h2>
+    <div class="searchwrap"><span class="ico">🔍</span>
+      <input id="search" type="search" placeholder="Type a test name…  (Ctrl+K)" autocomplete="off" enterkeyhint="done"></div>
+    <div id="popWrap"><div class="caps" style="margin-top:12px">Often done</div><div class="chips" id="popular"></div></div>
+    <div id="results" class="results" role="listbox" aria-label="Matching tests"></div>
+    <div class="hint" style="margin-top:10px">↑ ↓ to move · Enter to add · Esc to clear. Prices are patient prices (MRP) from the ledger's Price list.</div>
+  </div>
+
+  <div class="card" id="estimate">
+    <h2>🧾 <span id="estTitle">New quote</span> <span class="modebadge" id="modeBadge">Price quote</span></h2>
+    <div class="row">
+      <div class="ac" style="flex:2;min-width:190px">
+        <label for="patient">Patient <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:600">(optional for a quote)</span></label>
+        <input id="patient" placeholder="Start typing a name…" autocomplete="off">
+        <div class="sugg" id="patientSugg" role="listbox"></div>
+      </div>
+      <div style="min-width:150px">
+        <label for="phone">Phone</label>
+        <input id="phone" inputmode="tel" placeholder="WhatsApp number" autocomplete="off">
+      </div>
+    </div>
+    <div class="pinfo" id="pinfo"></div>
+
+    <div class="lines" id="lines"></div>
+
+    <div class="opt">
+      <div><b>🏠 Home visit</b><p class="hint" id="feeHint">Adds the visit charge and the address</p></div>
+      <label class="switch" style="margin:0"><input type="checkbox" id="home"><span></span></label>
+    </div>
+    <div class="visitbox" id="visitbox">
+      <div class="row">
+        <div><label for="vdate">Visit date</label><input type="date" id="vdate">
+          <div class="quick"><button class="chip" data-day="0">Today</button><button class="chip" data-day="1">Tomorrow</button></div></div>
+        <div><label for="vtime">Time</label><input id="vtime" placeholder="e.g. 7:30 am" autocomplete="off">
+          <div class="quick"><button class="chip" data-time="7:00 am">7 am</button><button class="chip" data-time="8:00 am">8 am</button><button class="chip" data-time="Morning">Morning</button></div></div>
+        <div class="fit"><label>Visits</label><div class="stepper"><button class="btn ghost" id="vminus" aria-label="One visit less">−</button><b id="vn">1</b><button class="btn ghost" id="vplus" aria-label="One visit more">+</button></div></div>
+      </div>
+      <div><label for="address">Address</label><textarea id="address" placeholder="Building, flat, street, area, landmark…"></textarea></div>
+      <div><label for="notes">Instructions for collection</label><input id="notes" placeholder="Fasting, timing, anything the collector should know" autocomplete="off">
+        <div class="quick"><button class="chip" data-note="Fasting 10–12 hours">Fasting</button><button class="chip" data-note="Collect payment">Collect payment</button><button class="chip" data-note="Paid online">Paid online</button><button class="chip" data-note="Call before reaching">Call first</button></div></div>
+    </div>
+
+    <div class="opt">
+      <div><b>Discount</b><p class="hint">Amount (₹) or percent (%)</p></div>
+      <div class="disc"><select id="dtype" aria-label="Discount type"><option value="flat">₹</option><option value="percent">%</option></select>
+        <input id="dval" type="number" min="0" step="any" placeholder="0" aria-label="Discount"></div>
+    </div>
+
+    <div class="totals">
+      <div class="trow"><span>Tests</span><b id="tTests">₹0</b></div>
+      <div class="trow" id="rowVisit" hidden><span id="tVisitLbl">Home visit</span><b id="tVisit">₹0</b></div>
+      <div class="trow" id="rowDisc" hidden style="color:var(--brand)"><span>Discount</span><b id="tDisc">−₹0</b></div>
+      <div class="trow grand"><span>Total</span><span id="tTotal">₹0</span></div>
+    </div>
+    <div class="warnbar" id="warn"></div>
+
+    <div class="actions">
+      <button class="btn main" id="addVisit" hidden>＋ Add to visit list</button>
+      <button class="btn" id="waQuote">💬 Send quote on WhatsApp</button>
+      <button class="btn ghost" id="imgQuote">🖼 Share quote image</button>
+      <button class="btn ghost" id="copyQuote">📋 Copy text</button>
+      <button class="btn ghost" id="resetQuote">✨ New quote</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= VISIT LIST ================= -->
+<section id="tab-visits" hidden>
+  <div class="card">
+    <h2>🏠 Home visit list</h2>
+    <div class="vtools">
+      <select id="vfilter" style="width:auto;min-width:170px" aria-label="Which visits"></select>
+      <label style="margin:0;display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:700">
+        <input type="checkbox" id="withAmt" style="width:auto;box-shadow:none" checked> Show amount to collect</label>
+      <div class="spacer"></div>
+      <button class="btn" id="waList">💬 Share on WhatsApp</button>
+      <button class="btn ghost" id="imgList">🖼 Share image</button>
+      <button class="btn ghost" id="copyList">📋 Copy text</button>
+      <button class="btn ghost" id="printList">🖨 Print A5</button>
+      <button class="btn danger" id="clearPast">Clear past visits</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Visits stay on this device until you remove them. Tap <b>Edit</b> to change one in the Quote tab.</p>
+  </div>
+  <div id="vlist"></div>
+</section>
+</main>
+
+<div id="printRoot"></div>
+<div class="toast" id="toast"></div>
+
+<dialog id="connectDlg">
+  <h2 style="margin-bottom:4px">Connect to the ledger</h2>
+  <p class="hint" style="margin:0 0 12px">Prices on this page are the published ones. To also get patient names, last tests and saved addresses,
+    enter the ledger app's secure address (it starts with https://). Saved on this device only. Leave empty to use published prices only.</p>
+  <label for="ledgerUrl">Ledger address</label><input id="ledgerUrl" placeholder="https://…" autocomplete="off" inputmode="url">
+  <div class="dlg-actions"><button class="btn ghost" id="connCancel">Cancel</button><button class="btn" id="connSave">Save &amp; connect</button></div>
+</dialog>
+
+<dialog id="customDlg">
+  <h2 style="margin-bottom:4px">Test not in the price list</h2>
+  <p class="hint" style="margin:0 0 12px">Used for this quote only. To keep it, add it on the ledger's Price list page.</p>
+  <label for="cName">Test name</label><input id="cName" autocomplete="off">
+  <label for="cPrice" style="margin-top:10px">Price (₹)</label><input id="cPrice" type="number" min="0" step="1">
+  <div class="dlg-actions"><button class="btn ghost" id="cCancel">Cancel</button><button class="btn" id="cAdd">Add to quote</button></div>
+</dialog>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------ helpers */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const todayIso = () => iso(new Date());
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const fmtDate = s => { if (!s) return ""; const [y, m, d] = s.split("-"); return `${d}/${m}/${y}`; };
+const longDate = s => s ? new Date(s + "T00:00").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", year:"numeric"}) : "";
+const norm = s => String(s || "").toUpperCase().replace(/\s+/g, " ").trim();
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2600); }
+/* Where this page runs: inside the ledger app (/quote), or as the published copy on GitHub Pages.
+   The published copy reads prices.json next to it, and can also reach the ledger at an address saved on this device. */
+const ON_LEDGER = location.pathname.replace(/\/+$/, "") === "/quote";
+const ledgerBase = () => ON_LEDGER ? "" : (store.get("gq.ledger", "") || null);
+let BASE = null;   // the ledger address that answered last time ("" = this server), null = not reachable
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (r.status === 401) { if (ON_LEDGER) location.href = "/"; throw Error("Log in to the ledger first"); }
+  const j = await r.json();
+  if (!r.ok) throw Error(j.error || r.statusText);
+  return j;
+}
+function waPhone(p) { let d = String(p || "").replace(/\D/g, ""); if (d.length === 10) d = "91" + d; if (d.length === 11 && d[0] === "0") d = "91" + d.slice(1); return d.length >= 11 ? d : ""; }
+
+/* ------------------------------------------------------------ data (live from the ledger, with a saved copy for offline use) */
+let D = {tests: [], popular: [], patients: [], visit_fee: 120, title: "Gudhka Pathology"};
+let TEST = new Map(), PAT = new Map(), live = false, published = false;
+function index() {
+  TEST = new Map(D.tests.map(t => [t.name, t]));
+  PAT = new Map(D.patients.map(p => [norm(p.name), p]));
+}
+async function loadData() {
+  $("statusText").textContent = "Loading…";
+  const saved = store.get("gq.data", null), base = ledgerBase();
+  live = published = false; BASE = null;
+  let got = null;
+  if (base !== null) {
+    try { got = await api(base + "/api/quote/data"); live = true; BASE = base; } catch (e) {}
+  }
+  if (!got && !ON_LEDGER) {
+    // published prices (no patient names are ever published); keep the names saved on this device
+    try {
+      const r = await fetch("prices.json", {cache: "no-store"});
+      if (r.ok) { got = {...await r.json(), patients: saved?.patients || []}; published = true; }
+    } catch (e) {}
+  }
+  if (got) { D = {...D, ...got}; store.set("gq.data", D); }
+  else if (saved) D = saved;
+  index();
+  showStatus();
+  renderAll();
+}
+function showStatus() {
+  const dot = $("statusDot"), txt = $("statusText");
+  const asOf = D.prices_from ? ` · from ${fmtDate(D.prices_from)}` : (D.price_sheet ? ` · ${D.price_sheet}` : "");
+  if (live) { dot.className = "dot"; txt.textContent = `Live prices${asOf}`; }
+  else if (published) { dot.className = "dot"; txt.textContent = `Prices published ${fmtDate((D.generated || "").slice(0, 10))}`; }
+  else if (D.tests.length) { dot.className = "dot off"; txt.textContent = `Offline copy · ${fmtDate((D.generated || "").slice(0, 10))}`; }
+  else { dot.className = "dot err"; txt.textContent = "No price list – open the ledger app"; }
+  $("statusPill").title = `${D.tests.length} tests, ${D.patients.length} patients.` +
+    (D.prices_edited ? ` Price list last edited ${fmtDate(D.prices_edited)}.` : "") + " Click to refresh.";
+  $("feeHint").textContent = `Adds ${money(D.visit_fee)} per visit and the address`;
+}
+
+/* ------------------------------------------------------------ the quote being built */
+const blankQuote = () => ({patient: "", phone: "", tests: [], home: false, n: 1, date: todayIso(), time: "", address: "", notes: "", dtype: "flat", dval: "", editing: null});
+let Q = Object.assign(blankQuote(), store.get("gq.quote", {}));
+let VISITS = store.get("gq.visits", []);
+const saveQuote = () => store.set("gq.quote", Q);
+const saveVisits = () => store.set("gq.visits", VISITS);
+
+function sums(q = Q) {
+  const tests = q.tests.reduce((s, t) => s + (Number(t.price) || 0), 0);
+  const visit = q.home ? q.n * D.visit_fee : 0;
+  const gross = tests + visit;
+  const dv = Math.max(0, Number(q.dval) || 0);
+  const disc = Math.min(gross, q.dtype === "percent" ? gross * Math.min(100, dv) / 100 : dv);
+  return {tests, visit, gross, disc, total: Math.max(0, gross - disc)};
+}
+/* rows as the patient sees them: any discount is spread over the items, so the amounts add up to the total */
+function shownRows(q = Q) {
+  const rows = q.tests.map(t => ({name: t.name, price: Number(t.price) || 0}));
+  if (q.home) rows.push({name: q.n > 1 ? `Home visit × ${q.n}` : "Home visit", price: q.n * D.visit_fee});
+  const {gross, total} = sums(q);
+  if (!(gross > 0 && total < gross)) return rows;
+  let run = 0;
+  return rows.map((r, i) => {
+    if (i === rows.length - 1) return {name: r.name, price: Math.max(0, total - run)};
+    const a = Math.round(r.price * total / gross); run += a; return {name: r.name, price: a};
+  });
+}
+function mode() { return !Q.home ? "Price quote" : Q.tests.length ? "Quote + home visit" : "Home visit"; }
+
+/* ------------------------------------------------------------ test search */
+let active = 0, found = [];
+function score(name, q) {
+  const n = name.toLowerCase();
+  if (n === q) return 0;
+  if (n.startsWith(q)) return 1;
+  if (n.split(/[\s(+/,-]+/).some(w => w.startsWith(q))) return 2;
+  return 3;
+}
+function searchTests(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return [];
+  const words = q.split(/\s+/);
+  return D.tests.filter(t => { const n = (t.name + " " + t.code).toLowerCase(); return words.every(w => n.includes(w)); })
+    .sort((a, b) => score(a.name, q) - score(b.name, q) || a.name.length - b.name.length).slice(0, 80);
+}
+function renderResults() {
+  const q = $("search").value.trim();
+  found = searchTests(q);
+  $("popWrap").hidden = !!q || !D.popular.length;
+  const inQuote = new Set(Q.tests.map(t => t.name));
+  let html = found.map((t, i) => `<div class="res${i === active ? " active" : ""}${inQuote.has(t.name) ? " added" : ""}" data-i="${i}" role="option">
+      <div class="nm">${esc(t.name)}${t.code ? `<small>${esc(t.code)}</small>` : ""}</div><div class="pr">${money(t.mrp)}</div></div>`).join("");
+  if (q) html += `<div class="res custom${found.length === active ? " active" : ""}" data-i="${found.length}"><div class="nm">＋ Add “${esc(q)}” with your own price<small>Not in the price list</small></div></div>`;
+  else if (!D.tests.length) html = `<div class="empty">No price list yet. Open this page from the ledger app once while on the lab Wi-Fi.</div>`;
+  $("results").innerHTML = html;
+  $("popular").innerHTML = D.popular.filter(n => TEST.has(n)).map(n =>
+    `<button class="chip${inQuote.has(n) ? " in" : ""}" data-pop="${esc(n)}">${inQuote.has(n) ? "✓ " : ""}${esc(n)}</button>`).join("");
+}
+function pick(i) {
+  if (i === found.length) return openCustom($("search").value.trim());
+  const t = found[i];
+  if (t) addTest(t.name);
+  $("search").value = ""; active = 0; renderResults(); $("search").focus();
+}
+function addTest(name, price) {
+  const t = TEST.get(name);
+  if (Q.tests.some(x => x.name === name)) { toast(`${name} is already in the quote`); return; }
+  Q.tests.push({name, mrp: t ? t.mrp : null, price: price ?? (t ? t.mrp : 0), custom: !t});
+  renderQuote();
+}
+$("search").addEventListener("input", () => { active = 0; renderResults(); });
+$("search").addEventListener("keydown", e => {
+  const max = found.length + ($("search").value.trim() ? 1 : 0);
+  if (e.key === "ArrowDown" && max) { e.preventDefault(); active = Math.min(max - 1, active + 1); renderResults(); scrollActive(); }
+  else if (e.key === "ArrowUp" && max) { e.preventDefault(); active = Math.max(0, active - 1); renderResults(); scrollActive(); }
+  else if (e.key === "Enter" && max) { e.preventDefault(); pick(active); }
+  else if (e.key === "Escape") { $("search").value = ""; active = 0; renderResults(); }
+});
+function scrollActive() { $("results").querySelector(".res.active")?.scrollIntoView({block: "nearest"}); }
+$("results").addEventListener("click", e => { const r = e.target.closest("[data-i]"); if (r) pick(Number(r.dataset.i)); });
+$("popular").addEventListener("click", e => {
+  const b = e.target.closest("[data-pop]"); if (!b) return;
+  const n = b.dataset.pop, i = Q.tests.findIndex(t => t.name === n);
+  if (i >= 0) { Q.tests.splice(i, 1); renderQuote(); } else addTest(n);
+});
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); showTab("quote"); $("search").focus(); $("search").select(); }
+});
+
+/* tests that are not in the price list */
+function openCustom(name) { $("cName").value = name; $("cPrice").value = ""; $("customDlg").showModal(); (name ? $("cPrice") : $("cName")).focus(); }
+$("cCancel").onclick = () => $("customDlg").close();
+$("cAdd").onclick = () => {
+  const n = norm($("cName").value), p = $("cPrice").value;
+  if (!n) return $("cName").focus();
+  if (p === "") return $("cPrice").focus();
+  $("customDlg").close(); addTest(n, Number(p) || 0);
+  $("search").value = ""; active = 0; renderResults(); $("search").focus();
+};
+$("customDlg").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("cAdd").click(); } });
+
+/* ------------------------------------------------------------ patient name with suggestions */
+let sugg = [], sActive = 0;
+function patientMatches(q) {
+  q = norm(q);
+  if (!q) return [];
+  const words = q.split(" ");
+  return D.patients.filter(p => words.every(w => p.name.toUpperCase().includes(w)))
+    .sort((a, b) => (b.name.toUpperCase().startsWith(q)) - (a.name.toUpperCase().startsWith(q)) || (b.last || "").localeCompare(a.last || ""))
+    .slice(0, 30);
+}
+function paintSugg() {
+  const box = $("patientSugg");
+  if (!sugg.length) { box.classList.remove("open"); box.innerHTML = ""; return; }
+  box.innerHTML = sugg.map((p, i) => `<button type="button" data-s="${i}" class="${i === sActive ? "active" : ""}"><span>${esc(p.name)}</span><small>${p.last ? "last " + fmtDate(p.last) : ""}</small></button>`).join("");
+  box.classList.add("open");
+}
+$("patient").addEventListener("input", () => {
+  Q.patient = $("patient").value; sugg = patientMatches(Q.patient); sActive = 0; paintSugg(); patientInfo(); saveQuote();
+});
+$("patient").addEventListener("keydown", e => {
+  if (!sugg.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sActive = (sActive + (e.key === "ArrowDown" ? 1 : -1) + sugg.length) % sugg.length; paintSugg(); $("patientSugg").querySelector(".active")?.scrollIntoView({block: "nearest"}); }
+  else if (e.key === "Enter") { e.preventDefault(); choosePatient(sugg[sActive]); }
+  else if (e.key === "Escape") { sugg = []; paintSugg(); }
+});
+$("patient").addEventListener("blur", () => setTimeout(() => { sugg = []; paintSugg(); }, 150));
+$("patientSugg").addEventListener("mousedown", e => { const b = e.target.closest("[data-s]"); if (b) { e.preventDefault(); choosePatient(sugg[Number(b.dataset.s)]); } });
+function choosePatient(p) {
+  Q.patient = p.name; $("patient").value = p.name; sugg = []; paintSugg();
+  if (!Q.phone && p.phone) { Q.phone = p.phone; $("phone").value = p.phone; }
+  if (!Q.address && p.address) { Q.address = p.address; $("address").value = p.address; }
+  patientInfo(); saveQuote();
+}
+let histFor = "", hist = null;
+async function patientInfo() {
+  const el = $("pinfo"), name = norm(Q.patient), p = PAT.get(name);
+  if (!name) { el.innerHTML = ""; return; }
+  if (!p) { el.innerHTML = name.length >= 3 ? `<span class="tag new">New patient</span><span class="muted">Not in the ledger yet</span>` : ""; return; }
+  let html = `<span class="tag">Existing patient</span>` + (p.last ? `<span class="muted">Last test ${fmtDate(p.last)}</span>` : "");
+  el.innerHTML = html;
+  if (!live || !p.last) return;
+  if (histFor !== name) {
+    histFor = name; hist = null;
+    try { hist = await api(BASE + "/api/quote/patient?name=" + encodeURIComponent(name)); } catch (e) { hist = null; }
+    if (histFor !== name) return;
+  }
+  const lastTests = (hist?.visits?.[0]?.tests || []).filter(t => TEST.has(t));
+  if (lastTests.length) {
+    el.innerHTML = html + ` <button class="btn ghost small" id="repeatBtn" title="${esc(lastTests.join(", "))}">↻ Repeat last tests (${lastTests.length})</button>`;
+    $("repeatBtn").onclick = () => { let n = 0; lastTests.forEach(t => { if (!Q.tests.some(x => x.name === t)) { Q.tests.push({name: t, mrp: TEST.get(t).mrp, price: TEST.get(t).mrp}); n++; } }); renderQuote(); toast(n ? `Added ${n} test${n > 1 ? "s" : ""} from ${fmtDate(hist.visits[0].date)}` : "Those tests are already in the quote"); };
+  }
+}
+
+/* ------------------------------------------------------------ the estimate card */
+function renderQuote() {
+  $("estTitle").textContent = Q.editing ? "Editing visit" : "New quote";
+  $("modeBadge").textContent = mode();
+  $("lines").innerHTML = Q.tests.length ? Q.tests.map((t, i) => {
+    const note = t.custom ? `<small class="chg">Not in the price list</small>`
+      : (t.mrp !== null && Number(t.price) !== Number(t.mrp)) ? `<small class="chg">List price ${money(t.mrp)}</small>` : "";
+    return `<div class="line"><span class="n">${i + 1}.</span><div class="t">${esc(t.name)}${note}</div>
+      <input type="number" min="0" step="1" value="${esc(t.price)}" data-price="${i}" aria-label="Price for ${esc(t.name)}">
+      <button class="x" data-rm="${i}" aria-label="Remove ${esc(t.name)}">×</button></div>`;
+  }).join("") : `<div class="empty">${Q.home ? "No tests yet – that's fine for a visit where the tests aren't known." : "Search on the left, or tap a test under “Often done”."}</div>`;
+  $("home").checked = Q.home;
+  $("visitbox").classList.toggle("on", Q.home);
+  $("vn").textContent = Q.n;
+  $("addVisit").hidden = !Q.home;
+  $("addVisit").textContent = Q.editing ? "✓ Save changes to this visit" : "＋ Add to visit list";
+  $("waQuote").textContent = waPhone(Q.phone) ? "💬 Send quote to patient" : "💬 Send quote on WhatsApp";
+  renderTotals(); renderResults(); saveQuote();
+}
+function renderTotals() {
+  const s = sums();
+  $("tTests").textContent = money(s.tests);
+  $("rowVisit").hidden = !Q.home; $("tVisitLbl").textContent = Q.n > 1 ? `Home visit × ${Q.n}` : "Home visit"; $("tVisit").textContent = money(s.visit);
+  $("rowDisc").hidden = !s.disc; $("tDisc").textContent = "−" + money(s.disc);
+  $("tTotal").textContent = money(s.total);
+  const w = [];
+  const zero = Q.tests.filter(t => !(Number(t.price) > 0)).map(t => t.name);
+  if (zero.length) w.push(`Check the price of ${zero.join(", ")} (₹0).`);
+  const gone = Q.tests.filter(t => !t.custom && !TEST.has(t.name)).map(t => t.name);
+  if (gone.length) w.push(`${gone.join(", ")} is no longer in the price list.`);
+  if (!live && !published && D.generated) w.push(`Offline: prices are from the copy saved on ${fmtDate(D.generated.slice(0, 10))}.`);
+  $("warn").innerHTML = w.map(esc).join("<br>"); $("warn").classList.toggle("on", !!w.length);
+}
+$("lines").addEventListener("input", e => { const i = e.target.dataset.price; if (i !== undefined) { Q.tests[i].price = Math.max(0, Number(e.target.value) || 0); renderTotals(); saveQuote(); } });
+$("lines").addEventListener("change", e => { if (e.target.dataset.price !== undefined) renderQuote(); });
+$("lines").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) { Q.tests.splice(Number(b.dataset.rm), 1); renderQuote(); } });
+$("home").addEventListener("change", () => { Q.home = $("home").checked; renderQuote(); if (Q.home && !Q.address) $("address").focus(); });
+$("vplus").onclick = () => { Q.n = Math.min(9, Q.n + 1); renderQuote(); };
+$("vminus").onclick = () => { Q.n = Math.max(1, Q.n - 1); renderQuote(); };
+for (const [id, key] of [["phone", "phone"], ["vdate", "date"], ["vtime", "time"], ["address", "address"], ["notes", "notes"], ["dval", "dval"], ["dtype", "dtype"]]) {
+  $(id).addEventListener("input", () => { Q[key] = $(id).value; if (key === "phone") renderQuote(); else { renderTotals(); saveQuote(); } });
+}
+$("visitbox").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.day !== undefined) { Q.date = addDays(Number(b.dataset.day)); $("vdate").value = Q.date; }
+  else if (b.dataset.time) { Q.time = b.dataset.time; $("vtime").value = Q.time; }
+  else if (b.dataset.note) { const n = b.dataset.note; if (!Q.notes.includes(n)) Q.notes = Q.notes ? `${Q.notes}; ${n}` : n; $("notes").value = Q.notes; }
+  saveQuote();
+});
+function fillForm() {
+  $("patient").value = Q.patient; $("phone").value = Q.phone; $("vdate").value = Q.date; $("vtime").value = Q.time;
+  $("address").value = Q.address; $("notes").value = Q.notes; $("dtype").value = Q.dtype; $("dval").value = Q.dval;
+}
+$("resetQuote").onclick = () => {
+  if ((Q.tests.length || Q.patient || Q.address) && !confirm(Q.editing ? "Stop editing this visit? Changes not saved will be lost." : "Clear this quote and start a new one?")) return;
+  Q = blankQuote(); fillForm(); patientInfo(); renderQuote(); $("search").focus();
+};
+
+/* ------------------------------------------------------------ sharing a quote */
+function quoteText(q = Q) {
+  const L = [`*${D.title.toUpperCase()}*`, `Date: ${fmtDate(todayIso())}`];
+  if (q.patient.trim()) L.push(`Patient: ${norm(q.patient)}`);
+  if (q.home) L.push(`Home visit: ${longDate(q.date)}${q.time ? ", " + q.time : ""}`);
+  L.push("");
+  shownRows(q).forEach((r, i) => L.push(`${i + 1}. ${r.name} — ${money(r.price)}`));
+  L.push("", `*TOTAL: ${money(sums(q).total)}*`);
+  return L.join("\n");
+}
+function needSomething() { if (!Q.tests.length && !Q.home) { toast("Add a test or switch on Home visit first"); return true; } return false; }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.left = "-9999px"; document.body.appendChild(t); t.select();
+    const ok = document.execCommand("copy"); t.remove(); return ok;
+  }
+}
+async function openWhatsApp(text, phone) {
+  const p = waPhone(phone);
+  const url = p ? `https://wa.me/${p}?text=${encodeURIComponent(text)}`
+    : isMobile ? `https://wa.me/?text=${encodeURIComponent(text)}` : `https://web.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+  const w = window.open(url, "_blank", "noopener");
+  if (!isMobile) { const ok = await copyText(text); toast(w ? "Opening WhatsApp · text also copied" : "Pop-up blocked · text copied, paste it in WhatsApp"); }
+}
+$("waQuote").onclick = () => { if (!needSomething()) openWhatsApp(quoteText(), Q.phone); };
+$("copyQuote").onclick = async () => { if (!needSomething()) toast(await copyText(quoteText()) ? "Quote copied" : "Could not copy"); };
+$("imgQuote").onclick = () => { if (!needSomething()) shareCanvas(quoteCanvas(), "quote"); };
+
+/* ------------------------------------------------------------ the visit list */
+$("addVisit").onclick = async () => {
+  if (!Q.patient.trim()) { toast("Enter the patient's name for the visit"); $("patient").focus(); return; }
+  if (!Q.address.trim() && !confirm("No address entered. Add the visit anyway?")) { $("address").focus(); return; }
+  const v = {id: Q.editing || Date.now(), patient: norm(Q.patient), phone: Q.phone.trim(), date: Q.date || todayIso(), time: Q.time.trim(),
+    address: Q.address.trim(), notes: Q.notes.trim(), n: Q.n, tests: Q.tests.map(t => ({...t})), dtype: Q.dtype, dval: Q.dval,
+    total: sums().total, added: new Date().toISOString()};
+  const i = VISITS.findIndex(x => x.id === v.id);
+  if (i >= 0) VISITS[i] = v; else VISITS.push(v);
+  saveVisits();
+  if (live && (v.phone || v.address)) {
+    api(BASE + "/api/quote/contact", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: v.patient, phone: v.phone, address: v.address})})
+      .then(() => { const k = norm(v.patient), p = PAT.get(k) || {name: v.patient, last: null}; p.phone = v.phone || p.phone; p.address = v.address || p.address;
+        if (!PAT.has(k)) D.patients.push(p); index(); store.set("gq.data", D); }).catch(() => {});
+  }
+  toast(i >= 0 ? "Visit updated" : `Added to the visit list for ${longDate(v.date)}`);
+  Q = blankQuote(); fillForm(); patientInfo(); renderQuote(); renderVisits();
+};
+const vTotal = v => sums({...v, home: true}).total;
+function filteredVisits() {
+  const f = $("vfilter").value || "upcoming", t = todayIso();
+  const sorted = [...VISITS].sort((a, b) => a.date.localeCompare(b.date) || a.added.localeCompare(b.added));
+  if (f === "all") return sorted;
+  if (f === "upcoming") return sorted.filter(v => v.date >= t);
+  return sorted.filter(v => v.date === f);
+}
+function renderVisits() {
+  $("vcount").textContent = VISITS.filter(v => v.date >= todayIso()).length;
+  const sel = $("vfilter"), cur = sel.value || "upcoming", t = todayIso();
+  const days = [...new Set(VISITS.map(v => v.date))].sort();
+  sel.innerHTML = `<option value="upcoming">Today &amp; later</option>` +
+    days.map(d => `<option value="${d}">${d === t ? "Today" : d === addDays(1) ? "Tomorrow" : longDate(d)} (${VISITS.filter(v => v.date === d).length})</option>`).join("") +
+    `<option value="all">All visits (${VISITS.length})</option>`;
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : "upcoming";
+  const list = filteredVisits(), withAmt = $("withAmt").checked;
+  if (!list.length) { $("vlist").innerHTML = `<div class="card empty">No visits here yet. In the Quote tab, switch on <b>Home visit</b> and tap <b>Add to visit list</b>.</div>`; return; }
+  let html = "", last = "";
+  list.forEach((v, i) => {
+    if (v.date !== last) { last = v.date; const n = list.filter(x => x.date === v.date).length;
+      html += `<div class="daygroup">${v.date === t ? "Today · " : v.date === addDays(1) ? "Tomorrow · " : ""}${longDate(v.date)} <span class="tag">${n} visit${n > 1 ? "s" : ""}</span>${v.date < t ? '<span class="tag new">past</span>' : ""}</div>`; }
+    const maps = v.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}` : "";
+    html += `<div class="vcard${v.date < t ? " past" : ""}">
+      <div class="vhead"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(v.patient)}</span>${withAmt ? `<span class="amt">${money(vTotal(v))}</span>` : ""}</div>
+      <div class="vmeta">
+        <div><span class="caps" style="display:inline">When </span>${esc(longDate(v.date))}${v.time ? ", " + esc(v.time) : ""}</div>
+        ${v.phone ? `<div><span class="caps" style="display:inline">Phone </span><a href="tel:${esc(v.phone)}">${esc(v.phone)}</a></div>` : ""}
+        ${v.address ? `<div style="grid-column:1/-1"><span class="caps" style="display:inline">Address </span>${esc(v.address)} · <a href="${maps}" target="_blank" rel="noopener">Map</a></div>` : ""}
+      </div>
+      ${v.tests.length ? `<div class="vtests"><span class="caps">Tests (${v.tests.length})</span><ol>${v.tests.map(x => `<li>${esc(x.name)}</li>`).join("")}</ol></div>` : `<div class="hint">Tests to be confirmed</div>`}
+      ${v.notes ? `<div class="vnotes">📝 ${esc(v.notes)}</div>` : ""}
+      <div class="vact"><button class="btn ghost small" data-edit="${v.id}">✎ Edit</button>
+        <button class="btn ghost small" data-send="${v.id}">💬 Send quote to patient</button>
+        <button class="btn danger small" data-del="${v.id}">Remove</button></div></div>`;
+  });
+  $("vlist").innerHTML = html;
+}
+$("vfilter").addEventListener("change", renderVisits);
+$("withAmt").addEventListener("change", renderVisits);
+$("vlist").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const find = id => VISITS.find(v => String(v.id) === id);
+  if (b.dataset.del) { const v = find(b.dataset.del); if (v && confirm(`Remove the visit for ${v.patient}?`)) { VISITS = VISITS.filter(x => x !== v); saveVisits(); renderVisits(); } }
+  else if (b.dataset.edit) { const v = find(b.dataset.edit); if (!v) return;
+    if ((Q.tests.length || Q.patient) && !Q.editing && !confirm("Replace the quote you are working on with this visit?")) return;
+    Q = {...blankQuote(), patient: v.patient, phone: v.phone, tests: v.tests.map(t => ({...t})), home: true, n: v.n || 1, date: v.date, time: v.time,
+         address: v.address, notes: v.notes, dtype: v.dtype || "flat", dval: v.dval || "", editing: v.id};
+    fillForm(); patientInfo(); renderQuote(); showTab("quote"); }
+  else if (b.dataset.send) { const v = find(b.dataset.send); if (v) openWhatsApp(quoteText({...v, home: true}), v.phone); }
+});
+$("clearPast").onclick = () => {
+  const past = VISITS.filter(v => v.date < todayIso()).length;
+  if (!past) return toast("No past visits to clear");
+  if (confirm(`Remove ${past} visit${past > 1 ? "s" : ""} dated before today?`)) { VISITS = VISITS.filter(v => v.date >= todayIso()); saveVisits(); renderVisits(); }
+};
+function listText() {
+  const list = filteredVisits(), withAmt = $("withAmt").checked;
+  if (!list.length) throw Error("No visits in this list");
+  const L = ["🏥 *HOME VISIT LIST*", `📅 *Prepared:* ${fmtDate(todayIso())}`, `👥 *Total visits:* ${list.length}`, ""];
+  list.forEach((v, i) => {
+    L.push("━━━━━━━━━━━━━━━━━━", `*${String(i + 1).padStart(2, "0")}. ${v.patient}*`, `📅 *Visit:* ${longDate(v.date)}${v.time ? ", " + v.time : ""}`);
+    if (v.phone) L.push(`📞 *Contact:* ${v.phone}`);
+    if (v.address) L.push(`📍 *Address:* ${v.address}`);
+    if (v.tests.length) { L.push("", `🧪 *TESTS TO BE DONE (${v.tests.length})*`); v.tests.forEach((t, j) => L.push(`${j + 1}. ${t.name}`)); }
+    if (withAmt) L.push("", `💰 *Amount:* ${money(vTotal(v))}`);
+    if (v.notes) L.push("", `📝 *Instructions:* ${v.notes}`);
+    L.push("");
+  });
+  L.push("━━━━━━━━━━━━━━━━━━", "_Home visit • Please verify patient details_");
+  return L.join("\n");
+}
+$("waList").onclick = () => { try { openWhatsApp(listText()); } catch (e) { toast(e.message); } };
+$("copyList").onclick = async () => { try { toast(await copyText(listText()) ? "Visit list copied" : "Could not copy"); } catch (e) { toast(e.message); } };
+$("imgList").onclick = () => { if (!filteredVisits().length) return toast("No visits in this list"); shareCanvas(listCanvas(), "home-visits"); };
+$("printList").onclick = () => {
+  const list = filteredVisits(), withAmt = $("withAmt").checked;
+  if (!list.length) return toast("No visits in this list");
+  $("printRoot").innerHTML = `<div class="p-top"><div><div class="p-l">Home collection</div><b>Home Visit List</b></div><div>${list.length} visit${list.length > 1 ? "s" : ""} · ${fmtDate(todayIso())}</div></div>` +
+    list.map((v, i) => `<div class="p-v"><h3><span>${String(i + 1).padStart(2, "0")}. ${esc(v.patient)}</span><span>${esc(fmtDate(v.date))}${v.time ? " · " + esc(v.time) : ""}${withAmt ? " · " + money(vTotal(v)) : ""}</span></h3>
+      ${v.phone ? `<div class="p-l">Contact</div><div>${esc(v.phone)}</div>` : ""}${v.address ? `<div class="p-l">Address</div><div>${esc(v.address)}</div>` : ""}
+      ${v.tests.length ? `<div class="p-l">Tests to be done</div><ol>${v.tests.map(t => `<li>${esc(t.name)}</li>`).join("")}</ol>` : ""}
+      ${v.notes ? `<div class="p-l">Instructions</div><div>${esc(v.notes)}</div>` : ""}</div>`).join("");
+  window.print();
+};
+
+/* ------------------------------------------------------------ images (drawn on a canvas, so they work offline too) */
+function paper(build) {
+  const W = 460, pad = 16, S = 2;
+  const c = document.createElement("canvas"), ctx = c.getContext("2d");
+  const wrap = (text, font, max) => { ctx.font = font; const out = []; let line = "";
+    for (const w of String(text).split(/\s+/)) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; }
+    if (line) out.push(line); return out.length ? out : [""]; };
+  const run = draw => {
+    let y = 0;
+    const F = (w, s) => `${w} ${s}px Arial, Helvetica, sans-serif`;
+    const api = {
+      W, pad, gap(h) { y += h; },
+      text(t, {size = 13, weight = 400, color = "#202d30", right = null, indent = 0, lh = 1.35} = {}) {
+        const font = F(weight, size), max = W - pad * 2 - indent - (right ? 90 : 0), lines = wrap(t, font, max);
+        if (draw) { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = "left";
+          lines.forEach((l, i) => ctx.fillText(l, pad + indent, y + size + i * size * lh));
+          if (right) { ctx.font = F(700, size); ctx.textAlign = "right"; ctx.fillText(right, W - pad, y + size); ctx.textAlign = "left"; } }
+        y += lines.length * size * lh + 4;
+      },
+      rule(color = "#d5dfde", w = 1) { if (draw) { ctx.fillStyle = color; ctx.fillRect(pad, y, W - pad * 2, w); } y += w + 8; },
+      band(left, right) { if (draw) { ctx.fillStyle = "#e7f2ef"; ctx.beginPath(); ctx.roundRect(pad, y, W - pad * 2, 44, 8); ctx.fill();
+          ctx.fillStyle = "#1d6c5d"; ctx.font = F(700, 14); ctx.fillText(left, pad + 12, y + 27); ctx.font = F(700, 19); ctx.textAlign = "right"; ctx.fillText(right, W - pad - 12, y + 29); ctx.textAlign = "left"; }
+        y += 54; },
+    };
+    build(api);
+    return y + pad;
+  };
+  const H = Math.ceil(run(false) + 18);
+  c.width = W * S; c.height = H * S; ctx.scale(S, S);
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(0, 18); run(true); ctx.restore();
+  return c;
+}
+function quoteCanvas(q = Q) {
+  return paper(p => {
+    p.text(D.title.toUpperCase(), {size: 14, weight: 700, color: "#1d6c5d", right: fmtDate(todayIso())});
+    if (q.patient.trim()) p.text(norm(q.patient), {size: 15, weight: 700});
+    if (q.home) p.text(`Home visit · ${longDate(q.date)}${q.time ? ", " + q.time : ""}`, {size: 12, color: "#65757a"});
+    p.rule("#1d6c5d", 2.5);
+    p.text("TESTS", {size: 10, weight: 700, right: "AMOUNT"});
+    p.rule();
+    shownRows(q).forEach((r, i) => { p.text(`${i + 1}. ${r.name}`, {size: 13, weight: 600, right: money(r.price)}); p.gap(3); });
+    p.gap(4);
+    p.band("TOTAL", money(sums(q).total));
+  });
+}
+function listCanvas() {
+  const list = filteredVisits(), withAmt = $("withAmt").checked;
+  return paper(p => {
+    p.text("HOME VISIT LIST", {size: 15, weight: 700, color: "#1d6c5d", right: fmtDate(todayIso())});
+    p.text(`${list.length} visit${list.length > 1 ? "s" : ""}`, {size: 12, color: "#65757a"});
+    p.rule("#1d6c5d", 2.5);
+    list.forEach((v, i) => {
+      p.text(`${String(i + 1).padStart(2, "0")}. ${v.patient}`, {size: 14, weight: 700, right: withAmt ? money(vTotal(v)) : null});
+      p.text(`📅 ${longDate(v.date)}${v.time ? ", " + v.time : ""}`, {size: 12, indent: 22});
+      if (v.phone) p.text(`📞 ${v.phone}`, {size: 12, indent: 22});
+      if (v.address) p.text(`📍 ${v.address}`, {size: 12, indent: 22});
+      if (v.tests.length) v.tests.forEach((t, j) => p.text(`${j + 1}. ${t.name}`, {size: 12, weight: 600, indent: 22}));
+      else p.text("Tests to be confirmed", {size: 12, color: "#65757a", indent: 22});
+      if (v.notes) p.text(`📝 ${v.notes}`, {size: 12, color: "#8a5a00", indent: 22});
+      p.gap(2); p.rule();
+    });
+    p.text("Home visit • Please verify patient details", {size: 10, color: "#65757a"});
+  });
+}
+async function shareCanvas(canvas, name) {
+  const file = `${name}-${todayIso()}.png`;
+  const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+  const f = new File([blob], file, {type: "image/png"});
+  try {
+    if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f]}); return; }
+  } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast("Image saved – attach it in WhatsApp");
+}
+
+/* ------------------------------------------------------------ tabs and start-up */
+function showTab(t) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("tab-quote").hidden = t !== "quote"; $("tab-visits").hidden = t !== "visits";
+  if (t === "visits") renderVisits();
+  store.set("gq.tab", t);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$("statusPill").onclick = async () => { await loadData(); toast(live ? "Prices and patients refreshed" : "Ledger not reachable – using the saved copy"); };
+// Home = the ledger: this server, or on the online copy the ledger address saved on this device
+function setHome() { const b = ledgerBase(); $("homeBtn").hidden = b === null; $("homeBtn").href = b ? b + "/" : "/"; }
+setHome();
+$("connectBtn").hidden = ON_LEDGER;
+$("connectBtn").onclick = () => { $("ledgerUrl").value = store.get("gq.ledger", ""); $("connectDlg").showModal(); $("ledgerUrl").focus(); };
+$("connCancel").onclick = () => $("connectDlg").close();
+$("connSave").onclick = async () => {
+  const u = $("ledgerUrl").value.trim().replace(/\/+$/, "");
+  if (u && !/^https:\/\/[^\s/]+(:\d+)?$/.test(u)) { toast("Enter only the address, starting with https://"); return; }
+  store.set("gq.ledger", u); $("connectDlg").close(); setHome();
+  await loadData();
+  toast(!u ? "Using published prices only" : live ? "Connected to the ledger" : "Could not reach the ledger at that address");
+};
+function renderAll() { fillForm(); renderQuote(); patientInfo(); renderVisits(); }
+// another tab or window changed the visit list: pick it up
+window.addEventListener("storage", e => { if (e.key === "gq.visits") { VISITS = store.get("gq.visits", []); renderVisits(); } });
+// refresh prices when the page comes back to the front after a while
+let lastLoad = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastLoad > 10 * 60 * 1000) { lastLoad = Date.now(); loadData(); } });
+showTab(store.get("gq.tab", "quote"));
+loadData();
+</script>
+</body>
+</html>
