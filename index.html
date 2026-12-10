@@ -134,6 +134,45 @@ dialog{border:0;border-radius:18px;padding:20px;max-width:420px;width:calc(100% 
 dialog::backdrop{background:rgba(6,30,22,.48)}
 .dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 #printRoot{display:none}
+/* ---------- More tab */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.kv b{font-weight:700;color:var(--muted)}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* ---------- app layout (phones and the installed app): bottom tabs and a total bar */
+.tabbar,.sumbar,.t-short{display:none}
+body.app .t-short{display:inline}body.app .t-full{display:none}
+body.app header{position:sticky;top:0;margin:0;border-radius:0 0 16px 16px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+body.app header h1{display:block;font-size:13px;margin:0;flex:1;letter-spacing:.08em;white-space:nowrap}
+body.app header nav,body.app #connectBtn,body.app .spacer{display:none}
+body.app #statusPill{padding:6px 10px}
+body.app #statusText{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.app main{padding:10px 8px calc(150px + env(safe-area-inset-bottom))}
+body.app .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;
+  background:rgba(255,255,255,.97);box-shadow:0 -8px 24px rgba(6,40,28,.18);padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+.tabbar button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:12px;cursor:pointer;position:relative}
+.tabbar button .ti{font-size:21px;line-height:1.1}
+.tabbar button.on{color:var(--brand-ink);background:rgba(29,111,92,.12)}
+nav.tabbar button .count{position:absolute;top:2px;left:calc(50% + 8px);margin:0;background:var(--bad);color:#fff;font-size:10.5px;min-width:18px}
+nav.tabbar button .count:empty,nav.tabbar button .count[data-n="0"]{display:none}
+body.app .sumbar:not([hidden]){display:flex;position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:14;align-items:center;gap:10px;
+  padding:9px 9px 9px 14px;border-radius:15px;background:rgba(11,51,38,.95);color:#fff;box-shadow:0 10px 26px rgba(6,40,28,.35)}
+.sumbar .si{flex:1;min-width:0;cursor:pointer}.sumbar .si b{display:block;font-size:19px;line-height:1.15}.sumbar .si small{opacity:.8;font-weight:600}
+.sumbar .btn{padding:10px 14px}
+body.app .actions .main{display:none}
+/* ---------- PIN lock */
+body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visibility:hidden}
+#lock{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#fff;text-align:center;
+  background:linear-gradient(160deg,#0b3326 0%,#125a43 50%,#2a9a72 100%)}
+#lock img{width:72px;height:72px;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+#lock h2{color:#fff;justify-content:center;margin:0;font-size:20px}
+#lockMsg{min-height:1.4em;font-weight:600;opacity:.9;font-size:14px}
+.dots{display:flex;gap:14px;height:18px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:block}.dots i.f{background:#fff}
+.dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,74px);gap:14px;margin-top:6px}
+.keypad button{height:74px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:600 27px/1 "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.keypad button:active{background:rgba(255,255,255,.34)}
+.keypad button.fn{background:transparent;font-size:22px}
+.locklinks{display:flex;gap:18px}.locklinks button{background:none;border:0;color:#fff;opacity:.85;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 [hidden]{display:none!important}
 @media (max-width:860px){.grid2{grid-template-columns:1fr}}
 @media (max-width:640px){header{margin:6px 6px 0;padding:8px 10px;gap:8px}header h1{display:none}.spacer{display:none}
@@ -153,12 +192,14 @@ dialog::backdrop{background:rgba(6,30,22,.48)}
 </style>
 </head>
 <body>
+<script>try { if (localStorage.getItem("gq.pin")) document.body.classList.add("locked"); } catch (e) {}</script>
 <header>
   <a class="homebtn" id="homeBtn" href="/" title="Back to GHS Test Ledger">🏠 <span>Home</span></a>
-  <h1>Quote &amp; Home Visits</h1>
+  <h1><span class="t-full">Quote &amp; Home Visits</span><span class="t-short">GHS Quote</span></h1>
   <nav>
     <button data-tab="quote" class="on">🧮 Quote</button>
     <button data-tab="visits">📋 Visit list<span class="count" id="vcount">0</span></button>
+    <button data-tab="more">⚙ More</button>
   </nav>
   <div class="spacer"></div>
   <button class="pill" id="statusPill" title="Where the prices and patient names come from. Click to refresh."><span class="dot" id="statusDot"></span><span id="statusText">Loading…</span></button>
@@ -256,7 +297,69 @@ dialog::backdrop{background:rgba(6,30,22,.48)}
   </div>
   <div id="vlist"></div>
 </section>
+
+<!-- ================= MORE ================= -->
+<section id="tab-more" hidden>
+  <div class="card" id="installCard" hidden>
+    <h2>📲 Install as an app</h2>
+    <p class="hint" id="installHint" style="margin:0">Adds a GHS Quote icon to your home screen. It opens full screen and works without a connection.</p>
+    <div class="stack"><button class="btn" id="installBtn" hidden>Install app</button></div>
+  </div>
+  <div class="card">
+    <h2>🔒 PIN lock</h2>
+    <p class="hint" style="margin:0 0 10px">Asks for a PIN when the app opens, so patient names saved on this device stay private. The PIN is kept on this device only.</p>
+    <div class="kv"><b>Status</b><span id="pinState">Off</span></div>
+    <div class="row" style="margin-top:10px" id="afterRow">
+      <div style="max-width:260px"><label for="lockAfter">Lock again after the app is closed for</label>
+        <select id="lockAfter"><option value="0">Straight away</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select></div>
+    </div>
+    <div class="stack">
+      <button class="btn" id="pinSet">Set a PIN</button>
+      <button class="btn ghost" id="pinChange">Change PIN</button>
+      <button class="btn ghost" id="pinLockNow">Lock now</button>
+      <button class="btn danger" id="pinOff">Turn PIN off</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🔄 Prices &amp; patients</h2>
+    <div class="kv" id="dataInfo"></div>
+    <div class="stack">
+      <button class="btn" id="refreshBtn">Refresh now</button>
+      <button class="btn ghost" id="connectBtn2" hidden>🔗 Ledger address</button>
+      <a class="btn ghost" id="ledgerOpen" href="/" style="text-decoration:none">Open the full ledger</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🧹 This device</h2>
+    <p class="hint" style="margin:0">Removes the patient names, visit list, quote and PIN saved on this device. Prices and names load again from the ledger.</p>
+    <div class="stack"><button class="btn danger" id="wipeBtn">Clear saved data on this device</button></div>
+  </div>
+</section>
 </main>
+
+<div class="sumbar" id="sumbar" hidden>
+  <div class="si" id="sbInfo" title="Show the quote"><b id="sbTotal">₹0</b><small id="sbSub"></small></div>
+  <button class="btn" id="sbBtn">Send quote</button>
+</div>
+<nav class="tabbar" aria-label="Sections">
+  <button data-tab="quote"><span class="ti">🧮</span>Quote</button>
+  <button data-tab="visits"><span class="ti">📋</span>Visits<span class="count" id="vcount2"></span></button>
+  <button data-tab="more"><span class="ti">⚙</span>More</button>
+</nav>
+
+<div id="lock" hidden>
+  <img src="/quote-icon-192.png" alt="" onerror="this.remove()">
+  <h2 id="lockTitle">Enter PIN</h2>
+  <div class="dots" id="lockDots"></div>
+  <div id="lockMsg"></div>
+  <div class="keypad" id="keypad">
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button data-k="del" class="fn" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="fn" aria-label="OK">✓</button>
+  </div>
+  <div class="locklinks"><button id="lockAlt">Forgot PIN?</button></div>
+</div>
 
 <div id="printRoot"></div>
 <div class="toast" id="toast"></div>
@@ -535,6 +638,12 @@ function renderTotals() {
   if (gone.length) w.push(`${gone.join(", ")} is no longer in the price list.`);
   if (!live && !published && D.generated) w.push(`Offline: prices are from the copy saved on ${fmtDate(D.generated.slice(0, 10))}.`);
   $("warn").innerHTML = w.map(esc).join("<br>"); $("warn").classList.toggle("on", !!w.length);
+  // the total bar at the bottom of the phone screen
+  const n = Q.tests.length;
+  $("sbTotal").textContent = money(s.total);
+  $("sbSub").textContent = (n ? `${n} test${n > 1 ? "s" : ""}` : "No tests") + (Q.home ? " + home visit" : "") + (s.disc ? " · discount" : "");
+  $("sbBtn").textContent = Q.home ? (Q.editing ? "✓ Save visit" : "＋ Add to visits") : "💬 Send quote";
+  $("sumbar").hidden = (store.get("gq.tab", "quote") !== "quote") || (!n && !Q.home);
 }
 $("lines").addEventListener("input", e => { const i = e.target.dataset.price; if (i !== undefined) { Q.tests[i].price = Math.max(0, Number(e.target.value) || 0); renderTotals(); saveQuote(); } });
 $("lines").addEventListener("change", e => { if (e.target.dataset.price !== undefined) renderQuote(); });
@@ -616,7 +725,8 @@ function filteredVisits() {
   return sorted.filter(v => v.date === f);
 }
 function renderVisits() {
-  $("vcount").textContent = VISITS.filter(v => v.date >= todayIso()).length;
+  const upcoming = VISITS.filter(v => v.date >= todayIso()).length;
+  $("vcount").textContent = upcoming; $("vcount2").textContent = upcoming; $("vcount2").dataset.n = upcoming;
   const sel = $("vfilter"), cur = sel.value || "upcoming", t = todayIso();
   const days = [...new Set(VISITS.map(v => v.date))].sort();
   sel.innerHTML = `<option value="upcoming">Today &amp; later</option>` +
@@ -773,10 +883,150 @@ async function shareCanvas(canvas, name) {
 /* ------------------------------------------------------------ tabs and start-up */
 function showTab(t) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  $("tab-quote").hidden = t !== "quote"; $("tab-visits").hidden = t !== "visits";
-  if (t === "visits") renderVisits();
+  $("tab-quote").hidden = t !== "quote"; $("tab-visits").hidden = t !== "visits"; $("tab-more").hidden = t !== "more";
   store.set("gq.tab", t);
+  if (t === "visits") renderVisits();
+  if (t === "more") renderMore();
+  renderTotals();
+  window.scrollTo(0, 0);
 }
+$("sbBtn").onclick = () => (Q.home ? $("addVisit") : $("waQuote")).click();
+$("sbInfo").onclick = () => $("estimate").scrollIntoView({behavior: "smooth", block: "start"});
+
+/* ------------------------------------------------------------ phone / installed-app layout */
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const narrow = matchMedia("(max-width: 760px)");
+function setAppMode() { document.body.classList.toggle("app", standalone || narrow.matches); }
+narrow.addEventListener("change", setAppMode);
+setAppMode();
+if (ON_LEDGER) {   // installable only from the ledger (the online copy stays a plain page)
+  const add = (tag, attrs) => { const e = document.createElement(tag); Object.assign(e, attrs); document.head.appendChild(e); };
+  add("link", {rel: "manifest", href: "/quote.webmanifest"});
+  add("link", {rel: "apple-touch-icon", href: "/quote-icon-192.png"});
+  add("link", {rel: "icon", href: "/quote-icon-192.png"});
+  if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("/quote-sw.js", {scope: "/quote"}).catch(() => {});
+}
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; renderMore(); });
+window.addEventListener("appinstalled", () => { installEvt = null; toast("Installed – find GHS Quote on your home screen"); renderMore(); });
+$("installBtn").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; renderMore(); };
+
+/* ------------------------------------------------------------ More tab */
+function renderMore() {
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  $("installCard").hidden = standalone || !ON_LEDGER || (!installEvt && !ios && isSecureContext);
+  $("installBtn").hidden = !installEvt;
+  $("installHint").textContent = !isSecureContext ? "To install, open this page at the ledger's https:// (Tailscale) address."
+    : ios && !installEvt ? "On iPhone: tap the Share button, then “Add to Home Screen”."
+    : "Adds a GHS Quote icon to your home screen. It opens full screen and works without a connection.";
+  $("pinState").textContent = PIN ? `On (${PIN.len} digits)` : "Off";
+  $("pinSet").hidden = !!PIN; $("pinChange").hidden = $("pinLockNow").hidden = $("pinOff").hidden = !PIN; $("afterRow").hidden = !PIN;
+  if (PIN) $("lockAfter").value = String(PIN.after ?? 5);
+  const src = live ? "Live from the ledger" : published ? "Published prices (no patient names)" : D.tests.length ? "Copy saved on this device" : "None yet";
+  $("dataInfo").innerHTML = [["Source", src], ["Prices", D.prices_from ? `from ${fmtDate(D.prices_from)}` : (D.price_sheet || "–")],
+    ["Tests", D.tests.length], ["Patients saved here", D.patients.length], ["Last loaded", D.generated ? D.generated.replace("T", " ").slice(0, 16) : "–"]]
+    .map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join("");
+  $("connectBtn2").hidden = ON_LEDGER;
+  const b = ledgerBase(); $("ledgerOpen").hidden = b === null; $("ledgerOpen").href = b ? b + "/" : "/";
+}
+$("refreshBtn").onclick = () => $("statusPill").click();
+$("connectBtn2").onclick = () => $("connectBtn").click();
+$("wipeBtn").onclick = () => {
+  if (!confirm("Clear the patient names, visit list, quote and PIN saved on this device?")) return;
+  wipeDevice();
+};
+function wipeDevice() {
+  try { ["gq.data", "gq.visits", "gq.quote", "gq.pin", "gq.tab", "gq.pinAsked"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+}
+
+/* ------------------------------------------------------------ PIN lock (kept on this device; the PIN itself is never stored, only a salted hash) */
+function sha256(ascii) {
+  const rot = (v, a) => (v >>> a) | (v << (32 - a)), maxWord = 2 ** 32, words = [], len = ascii.length * 8;
+  let hash = [], k = [], n = 0; const comp = {};
+  for (let c = 2; n < 64; c++) if (!comp[c]) { for (let i = 0; i < 313; i += c) comp[i] = c; hash[n] = (c ** .5 * maxWord) | 0; k[n++] = (c ** (1 / 3) * maxWord) | 0; }
+  hash = hash.slice(0, 8);
+  ascii += "\x80";
+  while (ascii.length % 64 - 56) ascii += "\x00";
+  for (let i = 0; i < ascii.length; i++) words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
+  words[words.length] = (len / maxWord) | 0; words[words.length] = len;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16), old = hash;
+    hash = hash.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      const t1 = hash[7] + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i]
+        + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rot(w15, 7) ^ rot(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rot(w2, 17) ^ rot(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(t1 + t2) | 0].concat(hash); hash[4] = (hash[4] + t1) | 0;
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+  }
+  let out = "";
+  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; out += (b < 16 ? "0" : "") + b.toString(16); }
+  return out;
+}
+const hashPin = (pin, salt) => { let h = salt + ":" + pin; for (let i = 0; i < 3000; i++) h = sha256(h + salt); return h; };
+let PIN = store.get("gq.pin", null);          // {salt, hash, len, after}
+let pinMode = "unlock", pinBuf = "", firstPin = "", fails = 0, waitUntil = 0, pinForced = false;
+function openLock(mode, forced = false) {
+  pinMode = mode; pinBuf = ""; firstPin = ""; pinForced = forced;
+  document.body.classList.add("locked"); $("lock").hidden = false; paintLock("");
+}
+function closeLock() { document.body.classList.remove("locked"); $("lock").hidden = true; pinBuf = ""; }
+function paintLock(msg) {
+  const setting = pinMode !== "unlock";
+  $("lockTitle").textContent = pinMode === "unlock" ? "Enter your PIN" : pinMode === "set1" ? "Choose a 4–6 digit PIN" : "Enter the same PIN again";
+  const slots = setting ? Math.max(4, Math.min(6, pinBuf.length + (pinBuf.length < 6 ? 1 : 0))) : PIN.len;
+  $("lockDots").innerHTML = Array.from({length: slots}, (_, i) => `<i class="${i < pinBuf.length ? "f" : ""}"></i>`).join("");
+  $("lockMsg").textContent = msg ?? "";
+  $("lockAlt").textContent = setting ? (pinForced ? "Not now" : "Cancel") : "Forgot PIN?";
+  $("keypad").querySelector('[data-k="ok"]').style.visibility = setting ? "visible" : "hidden";
+}
+function lockKey(k) {
+  if (pinMode === "unlock" && Date.now() < waitUntil) { paintLock(`Too many tries. Wait ${Math.ceil((waitUntil - Date.now()) / 1000)} s`); return; }
+  if (k === "del") { pinBuf = pinBuf.slice(0, -1); paintLock(""); return; }
+  if (k === "ok") { if (pinMode !== "unlock") pinOk(); return; }
+  if (pinBuf.length >= 6) return;
+  pinBuf += k; paintLock("");
+  if (pinMode === "unlock" && pinBuf.length === PIN.len) setTimeout(checkPin, 80);
+}
+function shake(msg) { const d = $("lockDots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); pinBuf = ""; setTimeout(() => paintLock(msg), 10); }
+function checkPin() {
+  if (hashPin(pinBuf, PIN.salt) === PIN.hash) { fails = 0; closeLock(); if (Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } return; }
+  fails++;
+  if (fails >= 5) { waitUntil = Date.now() + 30000 * (fails - 4); shake("Too many tries. Wait 30 s"); }
+  else shake("Wrong PIN");
+}
+function pinOk() {
+  if (pinBuf.length < 4) { shake("Use 4 to 6 digits"); return; }
+  if (pinMode === "set1") { firstPin = pinBuf; pinBuf = ""; pinMode = "set2"; paintLock(""); return; }
+  if (pinBuf !== firstPin) { pinMode = "set1"; firstPin = ""; shake("The two PINs didn't match. Try again"); return; }
+  const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+  PIN = {salt, hash: hashPin(pinBuf, salt), len: pinBuf.length, after: PIN?.after ?? 5};
+  store.set("gq.pin", PIN); closeLock(); renderMore(); toast("PIN set – the app will ask for it when opened");
+}
+$("keypad").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) lockKey(b.dataset.k); });
+document.addEventListener("keydown", e => {
+  if ($("lock").hidden) return;
+  if (/^[0-9]$/.test(e.key)) lockKey(e.key); else if (e.key === "Backspace") lockKey("del"); else if (e.key === "Enter") lockKey("ok");
+  e.preventDefault();
+});
+$("lockAlt").onclick = () => {
+  if (pinMode !== "unlock") { closeLock(); return; }
+  if (confirm("Forgot your PIN?\n\nThis clears the patient names, visit list and PIN saved on this device. Prices and names load again from the ledger.")) wipeDevice();
+};
+$("pinSet").onclick = () => openLock("set1");
+$("pinChange").onclick = () => openLock("set1");
+$("pinLockNow").onclick = () => openLock("unlock");
+$("pinOff").onclick = () => { if (confirm("Turn the PIN lock off on this device?")) { PIN = null; try { localStorage.removeItem("gq.pin"); } catch (e) {} renderMore(); toast("PIN lock is off"); } };
+$("lockAfter").onchange = () => { PIN.after = Number($("lockAfter").value); store.set("gq.pin", PIN); };
+// lock again when the app comes back after being away for the chosen time
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (PIN && $("lock").hidden && hiddenAt && Date.now() - hiddenAt >= (PIN.after ?? 5) * 60000) openLock("unlock");
+});
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 $("statusPill").onclick = async () => { await loadData(); toast(live ? "Prices and patients refreshed" : "Ledger not reachable – using the saved copy"); };
 // Home = the ledger: this server, or on the online copy the ledger address saved on this device
@@ -795,10 +1045,12 @@ $("connSave").onclick = async () => {
 function renderAll() { fillForm(); renderQuote(); patientInfo(); renderVisits(); }
 // another tab or window changed the visit list: pick it up
 window.addEventListener("storage", e => { if (e.key === "gq.visits") { VISITS = store.get("gq.visits", []); renderVisits(); } });
-// refresh prices when the page comes back to the front after a while
-let lastLoad = Date.now();
-document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastLoad > 10 * 60 * 1000) { lastLoad = Date.now(); loadData(); } });
+// refresh prices and names when the app comes back to the front after a couple of minutes
+var lastLoad = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $("lock").hidden && Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } });
 showTab(store.get("gq.tab", "quote"));
+if (PIN) openLock("unlock");
+else if (standalone && ON_LEDGER && !store.get("gq.pinAsked", false)) { store.set("gq.pinAsked", true); openLock("set1", true); }
 loadData();
 </script>
 </body>
