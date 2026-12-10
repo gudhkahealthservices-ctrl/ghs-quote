@@ -158,6 +158,93 @@ body.app .sumbar:not([hidden]){display:flex;position:fixed;left:8px;right:8px;bo
 .sumbar .si{flex:1;min-width:0;cursor:pointer}.sumbar .si b{display:block;font-size:19px;line-height:1.15}.sumbar .si small{opacity:.8;font-weight:600}
 .sumbar .btn{padding:10px 14px}
 body.app .actions .main{display:none}
+/* ---------- native app look (installed app / Android app): clean cards, steps, green app bar */
+.hlogo,.newbtn,body:not(.native) .nat-only{display:none}
+body.native{background:#eef3f0;font-size:15px}
+body.native header{background:#125a43;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);backdrop-filter:none;border-radius:0;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+body.native .hlogo{display:block;width:32px;height:32px;border-radius:9px;background:#fff;flex:none}
+body.native header h1{color:#fff;font-size:18px;letter-spacing:0;text-transform:none;font-weight:800}
+body.native #homeBtn{display:none!important}
+body.native #statusPill{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;font-size:12px;padding:6px 10px}
+body.native header{flex-wrap:nowrap}body.native header h1{flex:1;min-width:0}
+body.native #statusText{display:none}body.native #statusPill{padding:9px;gap:0}
+body.native .newbtn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;background:#fff;color:#125a43;font:inherit;font-weight:800;font-size:14px;padding:7px 13px;cursor:pointer}
+body.native main{padding:12px 12px calc(160px + env(safe-area-inset-bottom))}
+body.native .grid2{display:block}
+body.native .card{background:#fff;backdrop-filter:none;border-radius:18px;padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 2px rgba(16,60,44,.06),0 4px 14px rgba(16,60,44,.06)}
+body.native h2{font-size:16.5px;margin-bottom:12px}
+body.native .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#d7efe4;color:#125a43;font-size:13px;font-weight:800}
+body.native h2 .sub{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
+body.native label{font:700 12px/1.3 "Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+body.native input,body.native select,body.native textarea{font-size:16px;background:#f4f7f5;border:1px solid #dbe6e0;box-shadow:none;border-radius:12px;padding:12px}
+body.native input:focus,body.native select:focus,body.native textarea:focus{background:#fff;border-color:#2a9a72;box-shadow:0 0 0 3px rgba(42,154,114,.18)}
+body.native .row{gap:10px}
+body.native .btn{background:#1d6f5c;box-shadow:none;border-radius:12px;min-height:46px;font-size:15px}
+body.native .btn.ghost{background:#eaf4ef;color:#125a43;box-shadow:none}
+body.native .btn.danger{background:#fdeef1;color:var(--bad);box-shadow:none}
+body.native .btn.small{min-height:34px;font-size:13px}
+body.native .chip{background:#f1f6f3;border:1px solid #d9e7e0;box-shadow:none;font-size:12.5px;padding:7px 12px;color:#124c3f}
+body.native .chip.in{background:#1d6f5c;border-color:#1d6f5c;color:#fff}
+body.native .searchwrap input{padding-left:40px;font-size:16px}
+body.native .results{max-height:none;gap:0;padding:0;margin-top:6px}
+body.native .res{background:transparent;box-shadow:none;border-radius:0;border-bottom:1px solid #edf2ef;padding:12px 4px}
+body.native .res.active{background:#eaf4ef;box-shadow:none;border-radius:10px}
+body.native .lines{margin-top:8px}
+body.native .lines:empty{display:none}
+body.native .line{grid-template-columns:22px minmax(0,1fr) 88px 34px;border-bottom:1px solid #edf2ef;padding:9px 0}
+body.native .line input{padding:8px;font-size:15px}
+body.native #testsHint{display:none}
+body.native .opt{border-top:1px solid #edf2ef}
+body.native #visitCard .opt{border-top:0;padding-top:0}
+body.native .visitbox{background:transparent;box-shadow:none;padding:4px 0 0}
+body.native .totals{background:#f1f7f4;box-shadow:none}
+body.native .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.native #waQuote{grid-column:1/-1}
+body.native #resetQuote{display:none}
+body.native .sugg{border:1px solid #dbe6e0}
+body.native .modebadge{background:#d7efe4}
+/* visits */
+body.native .vtools{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+body.native .vtools .spacer{display:none}
+body.native #waList{grid-column:1/-1}
+body.native .sharerow{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+body.native .sharerow .btn{padding:8px 4px;font-size:13.5px}
+body.native #clearPast{grid-column:1/-1;background:none;min-height:0;padding:4px;font-size:13.5px;text-decoration:underline}
+body.native #visitsHint{display:none}
+body.native .daygroup{color:#3d5a4f}
+body.native .daygroup .tag{background:#d7efe4}
+body.native .vcard{background:#fff;box-shadow:0 1px 2px rgba(16,60,44,.06),0 4px 14px rgba(16,60,44,.06);border-radius:16px}
+body.native .vnotes{background:#fff6e0}
+body.native .empty{background:#fff;border-radius:18px;padding:28px 18px;font-size:14px}
+/* tab bar and total bar */
+body.native .tabbar{background:#fff;border-radius:0;box-shadow:0 -1px 0 #e1e9e4;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+body.native .tabbar button{font-size:12px;color:#55706a;background:transparent;gap:4px;padding:2px 0}
+body.native .tabbar .ti{display:grid;place-items:center;width:60px;height:32px;border-radius:99px;transition:background .15s}
+body.native .tabbar .ti svg{width:24px;height:24px}
+body.native .tabbar button.on{background:transparent;color:#125a43}
+body.native .tabbar button.on .ti{background:#d7efe4}
+body.native nav.tabbar button .count{top:-2px;left:calc(50% + 10px)}
+body.native .sumbar:not([hidden]){bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px;background:#0f4d39;border-radius:16px}
+body.native .sumbar .btn{background:#fff;color:#125a43;min-height:44px}
+body.native #lockBio{font-size:16px}
+body.native .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+/* ---------- ledger entries (Entry tab, and the builder in entry mode) */
+#saveEntry{display:none}
+body.entrymode #patOpt{display:none}
+body.entrymode #saveEntry{display:block}
+body.entrymode #homeOpt,body.entrymode #visitbox,body.entrymode #discOpt,body.entrymode #visitCard,body.entrymode #waQuote,
+body.entrymode #imgQuote,body.entrymode #copyQuote,body.entrymode #toEntry,body.entrymode #addVisit,body.entrymode #resetQuote{display:none!important}
+.entrybar{border-left:5px solid #e8961f}
+.eb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.eb-top b{font-size:16px}
+.ecard .etests{font-size:13.5px;color:var(--muted);margin-top:4px}
+.ehead-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.enote{margin:8px 0 0;padding:8px 11px;border-radius:10px;background:#fff3d6;color:#5a3b00;font-size:13px;font-weight:600}
+body.native #saveEntry{grid-column:1/-1}
+body.native .tabbar{grid-template-columns:repeat(4,1fr)}
+body.native .tabbar .ti{width:52px}
 /* ---------- PIN lock */
 body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visibility:hidden}
 #lock{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#fff;text-align:center;
@@ -194,21 +281,30 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
 <body>
 <script>try { if (localStorage.getItem("gq.pin")) document.body.classList.add("locked"); } catch (e) {}</script>
 <header>
+  <img class="hlogo" src="/quote-icon-192.png" alt="" onerror="this.remove()">
   <a class="homebtn" id="homeBtn" href="/" title="Back to GHS Test Ledger">🏠 <span>Home</span></a>
   <h1><span class="t-full">Quote &amp; Home Visits</span><span class="t-short">GHS Quote</span></h1>
   <nav>
     <button data-tab="quote" class="on">🧮 Quote</button>
     <button data-tab="visits">📋 Visit list<span class="count" id="vcount">0</span></button>
+    <button data-tab="entry" class="ledger-only">📒 Entry</button>
     <button data-tab="more">⚙ More</button>
   </nav>
   <div class="spacer"></div>
   <button class="pill" id="statusPill" title="Where the prices and patient names come from. Click to refresh."><span class="dot" id="statusDot"></span><span id="statusText">Loading…</span></button>
+  <button class="newbtn" id="appNew" title="Start a new quote">＋ New</button>
   <button class="pill" id="connectBtn" hidden title="Patient names and history come from the ledger app on the lab PC">🔗 Ledger address</button>
 </header>
 
 <main>
 <!-- ================= QUOTE ================= -->
 <section id="tab-quote">
+<div class="card entrybar" id="entryBar" hidden>
+  <div class="eb-top"><b id="ebTitle">📒 New ledger entry</b><button class="btn ghost small" id="ebCancel">Cancel</button></div>
+  <div class="row"><div style="max-width:220px"><label for="ebDate">Entry date</label><input type="date" id="ebDate"></div></div>
+  <div class="quick"><button class="chip" data-eday="0">Today</button><button class="chip" data-eday="-1">Yesterday</button></div>
+  <p class="hint" id="ebHint" style="margin:8px 0 0"></p>
+</div>
 <div class="grid2">
   <div class="card">
     <h2>🔎 Tests</h2>
@@ -216,14 +312,14 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
       <input id="search" type="search" placeholder="Type a test name…  (Ctrl+K)" autocomplete="off" enterkeyhint="done"></div>
     <div id="popWrap"><div class="caps" style="margin-top:12px">Often done</div><div class="chips" id="popular"></div></div>
     <div id="results" class="results" role="listbox" aria-label="Matching tests"></div>
-    <div class="hint" style="margin-top:10px">↑ ↓ to move · Enter to add · Esc to clear. Prices are patient prices (MRP) from the ledger's Price list.</div>
+    <div class="hint" id="testsHint" style="margin-top:10px">↑ ↓ to move · Enter to add · Esc to clear. Prices are patient prices (MRP) from the ledger's Price list.</div>
   </div>
 
   <div class="card" id="estimate">
     <h2>🧾 <span id="estTitle">New quote</span> <span class="modebadge" id="modeBadge">Price quote</span></h2>
     <div class="row">
       <div class="ac" style="flex:2;min-width:190px">
-        <label for="patient">Patient <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:600">(optional for a quote)</span></label>
+        <label for="patient">Patient <span class="muted" id="patOpt" style="text-transform:none;letter-spacing:0;font-weight:600">(optional for a quote)</span></label>
         <input id="patient" placeholder="Start typing a name…" autocomplete="off">
         <div class="sugg" id="patientSugg" role="listbox"></div>
       </div>
@@ -236,7 +332,7 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
 
     <div class="lines" id="lines"></div>
 
-    <div class="opt">
+    <div class="opt" id="homeOpt">
       <div><b>🏠 Home visit</b><p class="hint" id="feeHint">Adds the visit charge and the address</p></div>
       <label class="switch" style="margin:0"><input type="checkbox" id="home"><span></span></label>
     </div>
@@ -253,7 +349,7 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
         <div class="quick"><button class="chip" data-note="Fasting 10–12 hours">Fasting</button><button class="chip" data-note="Collect payment">Collect payment</button><button class="chip" data-note="Paid online">Paid online</button><button class="chip" data-note="Call before reaching">Call first</button></div></div>
     </div>
 
-    <div class="opt">
+    <div class="opt" id="discOpt">
       <div><b>Discount</b><p class="hint">Amount (₹) or percent (%)</p></div>
       <div class="disc"><select id="dtype" aria-label="Discount type"><option value="flat">₹</option><option value="percent">%</option></select>
         <input id="dval" type="number" min="0" step="any" placeholder="0" aria-label="Discount"></div>
@@ -269,9 +365,11 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
 
     <div class="actions">
       <button class="btn main" id="addVisit" hidden>＋ Add to visit list</button>
+      <button class="btn main" id="saveEntry">✓ Save entry</button>
       <button class="btn" id="waQuote">💬 Send quote on WhatsApp</button>
       <button class="btn ghost" id="imgQuote">🖼 Share quote image</button>
       <button class="btn ghost" id="copyQuote">📋 Copy text</button>
+      <button class="btn ghost ledger-only" id="toEntry">📒 Save as ledger entry</button>
       <button class="btn ghost" id="resetQuote">✨ New quote</button>
     </div>
   </div>
@@ -288,14 +386,27 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
         <input type="checkbox" id="withAmt" style="width:auto;box-shadow:none" checked> Show amount to collect</label>
       <div class="spacer"></div>
       <button class="btn" id="waList">💬 Share on WhatsApp</button>
-      <button class="btn ghost" id="imgList">🖼 Share image</button>
-      <button class="btn ghost" id="copyList">📋 Copy text</button>
-      <button class="btn ghost" id="printList">🖨 Print A5</button>
+      <div class="sharerow">
+      <button class="btn ghost" id="imgList">🖼 Image</button>
+      <button class="btn ghost" id="copyList">📋 Copy</button>
+      <button class="btn ghost" id="printList">🖨 Print</button>
+      </div>
       <button class="btn danger" id="clearPast">Clear past visits</button>
     </div>
-    <p class="hint" style="margin:10px 0 0">Visits stay on this device until you remove them. Tap <b>Edit</b> to change one in the Quote tab.</p>
+    <p class="hint" id="visitsHint" style="margin:10px 0 0">Visits stay on this device until you remove them. Tap <b>Edit</b> to change one in the Quote tab.</p>
   </div>
   <div id="vlist"></div>
+</section>
+
+<!-- ================= LEDGER ENTRIES (current fortnight) ================= -->
+<section id="tab-entry" hidden>
+  <div class="card">
+    <h2>📒 <span id="eSheet">Ledger entries</span> <span class="sub" id="eSub"></span></h2>
+    <p class="hint" style="margin:0">Entries for the current fortnight go straight into the ledger. Patient prices (MRP) only; the testing charge is filled in from the price list. Older fortnights are changed on the PC.</p>
+    <div class="enote" id="eNote" hidden></div>
+    <div class="ehead-row"><button class="btn" id="eNew">＋ New entry</button><button class="btn ghost" id="eRefresh">↻ Refresh</button></div>
+  </div>
+  <div id="elist"></div>
 </section>
 
 <!-- ================= MORE ================= -->
@@ -312,6 +423,10 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
     <div class="row" style="margin-top:10px" id="afterRow">
       <div style="max-width:260px"><label for="lockAfter">Lock again after the app is closed for</label>
         <select id="lockAfter"><option value="0">Straight away</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select></div>
+    </div>
+    <div class="opt" id="bioRow" hidden style="margin-top:10px">
+      <div><b>☝ Unlock with fingerprint</b><p class="hint">Use your fingerprint instead of typing the PIN</p></div>
+      <label class="switch" style="margin:0"><input type="checkbox" id="bioOn"><span></span></label>
     </div>
     <div class="stack">
       <button class="btn" id="pinSet">Set a PIN</button>
@@ -342,9 +457,10 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
   <button class="btn" id="sbBtn">Send quote</button>
 </div>
 <nav class="tabbar" aria-label="Sections">
-  <button data-tab="quote"><span class="ti">🧮</span>Quote</button>
-  <button data-tab="visits"><span class="ti">📋</span>Visits<span class="count" id="vcount2"></span></button>
-  <button data-tab="more"><span class="ti">⚙</span>More</button>
+  <button data-tab="quote"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>Quote</button>
+  <button data-tab="visits"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Visits<span class="count" id="vcount2"></span></button>
+  <button data-tab="entry" class="ledger-only"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/><path d="M8 8h6"/></svg></span>Entry</button>
+  <button data-tab="more"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>More</button>
 </nav>
 
 <div id="lock" hidden>
@@ -358,7 +474,7 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
     <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
     <button data-k="del" class="fn" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="fn" aria-label="OK">✓</button>
   </div>
-  <div class="locklinks"><button id="lockAlt">Forgot PIN?</button></div>
+  <div class="locklinks"><button id="lockBio" hidden>☝ Use fingerprint</button><button id="lockAlt">Forgot PIN?</button></div>
 </div>
 
 <div id="printRoot"></div>
@@ -439,6 +555,7 @@ async function loadData() {
   index();
   showStatus();
   renderAll();
+  if (ON_LEDGER) loadEntries();
 }
 function showStatus() {
   const dot = $("statusDot"), txt = $("statusText");
@@ -453,7 +570,7 @@ function showStatus() {
 }
 
 /* ------------------------------------------------------------ the quote being built */
-const blankQuote = () => ({patient: "", phone: "", tests: [], home: false, n: 1, date: todayIso(), time: "", address: "", notes: "", dtype: "flat", dval: "", editing: null});
+const blankQuote = () => ({patient: "", phone: "", tests: [], home: false, n: 1, date: todayIso(), time: "", address: "", notes: "", dtype: "flat", dval: "", editing: null, entry: null});
 let Q = Object.assign(blankQuote(), store.get("gq.quote", {}));
 let VISITS = store.get("gq.visits", []);
 const saveQuote = () => store.set("gq.quote", Q);
@@ -608,8 +725,17 @@ async function patientInfo() {
 
 /* ------------------------------------------------------------ the estimate card */
 function renderQuote() {
-  $("estTitle").textContent = Q.editing ? "Editing visit" : "New quote";
-  $("modeBadge").textContent = mode();
+  const E = Q.entry;
+  document.body.classList.toggle("entrymode", !!E);
+  $("entryBar").hidden = !E;
+  if (E) {
+    $("ebTitle").textContent = E.id ? `📒 Editing entry #${E.bill}` : "📒 New ledger entry";
+    $("ebDate").value = E.date;
+    if (LEDGER) { $("ebDate").min = LEDGER.from; $("ebDate").max = LEDGER.today; }
+    $("ebHint").textContent = `Goes into ${LEDGER ? LEDGER.sheet : "this fortnight's sheet"}. ` + (canEnter() ? "" : entryBlocked());
+  }
+  $("estTitle").textContent = E ? (E.id ? `Entry #${E.bill}` : "New entry") : Q.editing ? "Editing visit" : "New quote";
+  $("modeBadge").textContent = E ? (LEDGER ? LEDGER.sheet : "Ledger entry") : mode();
   $("lines").innerHTML = Q.tests.length ? Q.tests.map((t, i) => {
     const note = t.custom ? `<small class="chg">Not in the price list</small>`
       : (t.mrp !== null && Number(t.price) !== Number(t.mrp)) ? `<small class="chg">List price ${money(t.mrp)}</small>` : "";
@@ -627,6 +753,7 @@ function renderQuote() {
 }
 function renderTotals() {
   const s = sums();
+  if ($("testCount")) $("testCount").textContent = Q.tests.length ? `${Q.tests.length} added` : "";
   $("tTests").textContent = money(s.tests);
   $("rowVisit").hidden = !Q.home; $("tVisitLbl").textContent = Q.n > 1 ? `Home visit × ${Q.n}` : "Home visit"; $("tVisit").textContent = money(s.visit);
   $("rowDisc").hidden = !s.disc; $("tDisc").textContent = "−" + money(s.disc);
@@ -637,13 +764,14 @@ function renderTotals() {
   const gone = Q.tests.filter(t => !t.custom && !TEST.has(t.name)).map(t => t.name);
   if (gone.length) w.push(`${gone.join(", ")} is no longer in the price list.`);
   if (!live && !published && D.generated) w.push(`Offline: prices are from the copy saved on ${fmtDate(D.generated.slice(0, 10))}.`);
+  if (Q.entry) { const c = Q.tests.filter(t => !TEST.has(t.name)).map(t => t.name); if (c.length) w.push(`${c.join(", ")} is not in the price list – add it on the PC first, or remove it from this entry.`); }
   $("warn").innerHTML = w.map(esc).join("<br>"); $("warn").classList.toggle("on", !!w.length);
   // the total bar at the bottom of the phone screen
   const n = Q.tests.length;
   $("sbTotal").textContent = money(s.total);
   $("sbSub").textContent = (n ? `${n} test${n > 1 ? "s" : ""}` : "No tests") + (Q.home ? " + home visit" : "") + (s.disc ? " · discount" : "");
-  $("sbBtn").textContent = Q.home ? (Q.editing ? "✓ Save visit" : "＋ Add to visits") : "💬 Send quote";
-  $("sumbar").hidden = (store.get("gq.tab", "quote") !== "quote") || (!n && !Q.home);
+  $("sbBtn").textContent = Q.entry ? "✓ Save entry" : Q.home ? (Q.editing ? "✓ Save visit" : "＋ Add to visits") : "💬 Send quote";
+  $("sumbar").hidden = (store.get("gq.tab", "quote") !== "quote") || (!n && !Q.home && !Q.entry);
 }
 $("lines").addEventListener("input", e => { const i = e.target.dataset.price; if (i !== undefined) { Q.tests[i].price = Math.max(0, Number(e.target.value) || 0); renderTotals(); saveQuote(); } });
 $("lines").addEventListener("change", e => { if (e.target.dataset.price !== undefined) renderQuote(); });
@@ -682,6 +810,7 @@ function quoteText(q = Q) {
 }
 function needSomething() { if (!Q.tests.length && !Q.home) { toast("Add a test or switch on Home visit first"); return true; } return false; }
 async function copyText(text) {
+  if (window.GHSApp) return GHSApp.copy(text);   // inside the GHS Quote Android app
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
     const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.left = "-9999px"; document.body.appendChild(t); t.select();
     const ok = document.execCommand("copy"); t.remove(); return ok;
@@ -691,6 +820,7 @@ async function openWhatsApp(text, phone) {
   const p = waPhone(phone);
   const url = p ? `https://wa.me/${p}?text=${encodeURIComponent(text)}`
     : isMobile ? `https://wa.me/?text=${encodeURIComponent(text)}` : `https://web.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+  if (window.GHSApp) return GHSApp.open(url);
   const w = window.open(url, "_blank", "noopener");
   if (!isMobile) { const ok = await copyText(text); toast(w ? "Opening WhatsApp · text also copied" : "Pop-up blocked · text copied, paste it in WhatsApp"); }
 }
@@ -751,7 +881,8 @@ function renderVisits() {
       ${v.notes ? `<div class="vnotes">📝 ${esc(v.notes)}</div>` : ""}
       <div class="vact"><button class="btn ghost small" data-edit="${v.id}">✎ Edit</button>
         <button class="btn ghost small" data-send="${v.id}">💬 Send quote to patient</button>
-        <button class="btn danger small" data-del="${v.id}">Remove</button></div></div>`;
+        <button class="btn danger small" data-del="${v.id}">Remove</button>
+        ${v.entry ? `<span class="tag">✓ In ledger #${v.entry.bill}</span>` : ON_LEDGER && v.tests.length ? `<button class="btn ghost small" data-ventry="${v.id}">📒 Collected → add to ledger</button>` : ""}</div></div>`;
   });
   $("vlist").innerHTML = html;
 }
@@ -767,6 +898,8 @@ $("vlist").addEventListener("click", e => {
          address: v.address, notes: v.notes, dtype: v.dtype || "flat", dval: v.dval || "", editing: v.id};
     fillForm(); patientInfo(); renderQuote(); showTab("quote"); }
   else if (b.dataset.send) { const v = find(b.dataset.send); if (v) openWhatsApp(quoteText({...v, home: true}), v.phone); }
+  else if (b.dataset.ventry) { const v = find(b.dataset.ventry); if (v) startEntry({date: v.date, patient: v.patient, phone: v.phone,
+    lines: v.tests.map(t => ({test: t.name, mrp: Number(t.price) || 0})), fromVisit: v.id}, true); }
 });
 $("clearPast").onclick = () => {
   const past = VISITS.filter(v => v.date < todayIso()).length;
@@ -800,7 +933,7 @@ $("printList").onclick = () => {
       ${v.phone ? `<div class="p-l">Contact</div><div>${esc(v.phone)}</div>` : ""}${v.address ? `<div class="p-l">Address</div><div>${esc(v.address)}</div>` : ""}
       ${v.tests.length ? `<div class="p-l">Tests to be done</div><ol>${v.tests.map(t => `<li>${esc(t.name)}</li>`).join("")}</ol>` : ""}
       ${v.notes ? `<div class="p-l">Instructions</div><div>${esc(v.notes)}</div>` : ""}</div>`).join("");
-  window.print();
+  if (window.GHSApp) GHSApp.print("Home Visit List"); else window.print();
 };
 
 /* ------------------------------------------------------------ images (drawn on a canvas, so they work offline too) */
@@ -870,6 +1003,7 @@ function listCanvas() {
 }
 async function shareCanvas(canvas, name) {
   const file = `${name}-${todayIso()}.png`;
+  if (window.GHSApp) return GHSApp.shareImage(canvas.toDataURL("image/png").split(",")[1], file);
   const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
   const f = new File([blob], file, {type: "image/png"});
   try {
@@ -880,25 +1014,133 @@ async function shareCanvas(canvas, name) {
   toast("Image saved – attach it in WhatsApp");
 }
 
+/* ------------------------------------------------------------ ledger entries from the phone (current fortnight only) */
+var LEDGER = null;          // {key, sheet, from, to, today, editable, entries}
+function canEnter() { return ON_LEDGER && live && !!LEDGER && LEDGER.editable; }
+function entryBlocked() { return !ON_LEDGER ? "Entries can only be made from the ledger app." : !live || !LEDGER ? "Needs a connection to the lab PC to save."
+  : !LEDGER.editable ? `${LEDGER.sheet} is kept in Excel by hand – add entries on the PC.` : ""; }
+async function loadEntries() {
+  if (!ON_LEDGER) return;
+  try { LEDGER = await api("/api/entry"); } catch (e) { if (!live) LEDGER = null; }
+  if (Q.entry && LEDGER && (Q.entry.date < LEDGER.from || Q.entry.date > LEDGER.today)) Q.entry.date = LEDGER.today;
+  renderEntries(); if (Q.entry) renderQuote();
+}
+function renderEntries() {
+  const L = LEDGER;
+  $("eSheet").textContent = L ? L.sheet : "Ledger entries";
+  $("eSub").textContent = L ? `${L.entries.length} entr${L.entries.length === 1 ? "y" : "ies"} · ${money(L.entries.reduce((s, e) => s + e.total, 0))}` : "";
+  const why = entryBlocked();
+  $("eNote").hidden = !why; $("eNote").textContent = why;
+  $("eNew").disabled = !canEnter();
+  if (!L) { $("elist").innerHTML = `<div class="card empty">${live ? "Loading…" : "Connect to the lab PC (Tailscale on) to see this fortnight's entries."}</div>`; return; }
+  if (!L.entries.length) { $("elist").innerHTML = `<div class="card empty">No entries in ${esc(L.sheet)} yet.</div>`; return; }
+  let html = "", last = "";
+  for (const e of L.entries) {
+    if (e.date !== last) { last = e.date; const n = L.entries.filter(x => x.date === e.date).length;
+      html += `<div class="daygroup">${e.date === L.today ? "Today · " : ""}${longDate(e.date)} <span class="tag">${n} entr${n > 1 ? "ies" : "y"}</span></div>`; }
+    html += `<div class="vcard ecard"><div class="vhead"><span class="no">#${e.bill}</span><span class="nm">${esc(e.patient)}</span><span class="amt">${money(e.total)}</span></div>
+      <div class="etests">${e.lines.map(l => esc(l.test)).join(" · ")}</div>
+      ${canEnter() ? `<div class="vact"><button class="btn ghost small" data-eedit="${e.id}">✎ Edit</button><button class="btn danger small" data-edel="${e.id}">Delete</button></div>` : ""}</div>`;
+  }
+  $("elist").innerHTML = html;
+}
+/* open the builder as a ledger entry; keep = put the quote being worked on aside and bring it back afterwards */
+function startEntry(src, keep) {
+  if (!canEnter()) { toast(entryBlocked() || "Can't add entries right now"); return; }
+  const stash = keep && !Q.entry && (Q.tests.length || Q.patient || Q.home) ? {...Q} : null;
+  const day = src.date && src.date >= LEDGER.from && src.date <= LEDGER.today ? src.date : LEDGER.today;
+  Q = {...blankQuote(), patient: src.patient || "", phone: src.phone || "",
+       tests: (src.lines || []).map(l => ({name: l.test, mrp: TEST.get(l.test)?.mrp ?? l.mrp, price: l.mrp, custom: !TEST.has(l.test), lineId: l.id})),
+       entry: {id: src.id || null, bill: src.bill || null, date: day, fromVisit: src.fromVisit || null, stash}};
+  fillForm(); patientInfo(); renderQuote(); showTab("quote");
+  if (!Q.patient) $("patient").focus();
+}
+function endEntry() {
+  const st = Q.entry && Q.entry.stash;
+  Q = st ? {...blankQuote(), ...st, entry: null} : blankQuote();
+  fillForm(); patientInfo(); renderQuote();
+}
+$("eNew").onclick = () => startEntry({}, true);
+$("eRefresh").onclick = async () => { await loadData(); toast(live ? "Entries refreshed" : "Lab PC not reachable"); };
+$("toEntry").onclick = () => {
+  if (!Q.tests.length) return toast("Add the tests first");
+  if (!canEnter()) return toast(entryBlocked());
+  Q.entry = {id: null, bill: null, date: LEDGER.today, fromVisit: Q.editing || null, stash: null};
+  Q.home = false; Q.dval = ""; Q.editing = null; renderQuote(); scrollTo({top: 0, behavior: "smooth"});
+};
+$("ebCancel").onclick = () => { if (confirm("Stop this entry? Nothing is saved to the ledger.")) { endEntry(); if (!Q.tests.length && !Q.patient) showTab("entry"); } };
+$("ebDate").addEventListener("change", () => { if (Q.entry) { Q.entry.date = $("ebDate").value || (LEDGER && LEDGER.today) || todayIso(); saveQuote(); } });
+$("entryBar").addEventListener("click", e => { const b = e.target.closest("[data-eday]"); if (b && Q.entry) { Q.entry.date = addDays(Number(b.dataset.eday)); renderQuote(); } });
+$("saveEntry").onclick = async () => {
+  const E = Q.entry; if (!E) return;
+  if (!canEnter()) return toast(entryBlocked());
+  const name = norm(Q.patient);
+  if (!name) { toast("Enter the patient's name"); $("patient").focus(); return; }
+  if (!Q.tests.length) return toast("Add at least one test");
+  const unknown = Q.tests.filter(t => !TEST.has(t.name)).map(t => t.name);
+  if (unknown.length) return toast(`${unknown.join(", ")} is not in the price list – add it on the PC first`);
+  if (E.date < LEDGER.from || E.date > LEDGER.today) return toast(`Pick a date from ${fmtDate(LEDGER.from)} to today`);
+  const dup = LEDGER.entries.find(x => x.patient === name && x.date === E.date && x.id !== E.id);
+  if (dup && !confirm(`${name} already has entry #${dup.bill} on ${fmtDate(E.date)}.\n\nAdd another entry for the same day?`)) return;
+  const body = {date: E.date, patient: name, lines: Q.tests.map(t => ({id: t.lineId, test: t.name, mrp: Number(t.price) || 0}))};
+  $("saveEntry").disabled = $("sbBtn").disabled = true;
+  try {
+    const r = await api(E.id ? `/api/entry/${E.id}` : "/api/entry", {method: E.id ? "PATCH" : "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    if (E.fromVisit) { const v = VISITS.find(x => x.id === E.fromVisit); if (v) { v.entry = {id: r.id, bill: r.bill}; saveVisits(); } }
+    if (Q.phone.trim()) api("/api/quote/contact", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name, phone: Q.phone.trim(), address: ""})}).catch(() => {});
+    if (!PAT.has(name)) { D.patients.push({name, last: E.date}); index(); store.set("gq.data", D); }
+    toast(E.id ? `Entry #${r.bill} updated` : `Saved as entry #${r.bill} in ${r.sheet}`);
+    endEntry(); await loadEntries(); showTab("entry");
+  } catch (e) { toast(e.message); }
+  finally { $("saveEntry").disabled = $("sbBtn").disabled = false; }
+};
+$("elist").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b || !LEDGER) return;
+  const en = LEDGER.entries.find(x => String(x.id) === (b.dataset.eedit || b.dataset.edel)); if (!en) return;
+  if (b.dataset.eedit) startEntry(en, true);
+  else if (confirm(`Delete entry #${en.bill} – ${en.patient} (${fmtDate(en.date)}) from ${LEDGER.sheet}?\n\nIt is removed from the ledger.`)) {
+    try { await api(`/api/entry/${en.id}`, {method: "DELETE"}); toast(`Entry #${en.bill} deleted`); await loadEntries(); } catch (err) { toast(err.message); }
+  }
+});
+document.querySelectorAll(".ledger-only").forEach(el => el.hidden = !ON_LEDGER);
+
 /* ------------------------------------------------------------ tabs and start-up */
 function showTab(t) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  $("tab-quote").hidden = t !== "quote"; $("tab-visits").hidden = t !== "visits"; $("tab-more").hidden = t !== "more";
+  $("tab-quote").hidden = t !== "quote"; $("tab-visits").hidden = t !== "visits"; $("tab-more").hidden = t !== "more"; $("tab-entry").hidden = t !== "entry";
   store.set("gq.tab", t);
   if (t === "visits") renderVisits();
   if (t === "more") renderMore();
+  if (t === "entry") { renderEntries(); loadEntries(); }
   renderTotals();
   window.scrollTo(0, 0);
 }
-$("sbBtn").onclick = () => (Q.home ? $("addVisit") : $("waQuote")).click();
+$("sbBtn").onclick = () => (Q.entry ? $("saveEntry") : Q.home ? $("addVisit") : $("waQuote")).click();
 $("sbInfo").onclick = () => $("estimate").scrollIntoView({behavior: "smooth", block: "start"});
 
 /* ------------------------------------------------------------ phone / installed-app layout */
-const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || !!window.GHSApp;
 const narrow = matchMedia("(max-width: 760px)");
 function setAppMode() { document.body.classList.toggle("app", standalone || narrow.matches); }
 narrow.addEventListener("change", setAppMode);
 setAppMode();
+// Installed app: a step-by-step phone layout (Patient → Tests → Home visit → Summary)
+const IN_APP = !!window.GHSApp;
+function card(id, html) { const c = document.createElement("div"); c.className = "card"; c.id = id; c.innerHTML = html ? `<h2>${html}</h2>` : ""; return c; }
+if (standalone) {
+  document.body.classList.add("native");
+  const grid = document.querySelector("#tab-quote .grid2"), tests = grid.querySelector(".card"), est = $("estimate");
+  const pc = card("patientCard", '<span class="step">1</span> Patient');
+  pc.append(est.querySelector(".row"), $("pinfo"));
+  tests.querySelector("h2").innerHTML = '<span class="step">2</span> Tests <span class="sub" id="testCount"></span>';
+  $("results").after($("lines")); $("lines").after($("popWrap"));
+  const hv = card("visitCard", "");
+  hv.append($("home").closest(".opt"), $("visitbox"));
+  hv.querySelector(".opt b").innerHTML = '<span class="step">3</span> Home visit';
+  grid.prepend(pc); grid.insertBefore(hv, est);
+  $("search").placeholder = "Search a test…";
+}
+$("appNew").onclick = () => { $("resetQuote").click(); showTab("quote"); scrollTo({top: 0, behavior: "smooth"}); };
 if (ON_LEDGER) {   // installable only from the ledger (the online copy stays a plain page)
   const add = (tag, attrs) => { const e = document.createElement(tag); Object.assign(e, attrs); document.head.appendChild(e); };
   add("link", {rel: "manifest", href: "/quote.webmanifest"});
@@ -927,7 +1169,8 @@ function renderMore() {
     ["Tests", D.tests.length], ["Patients saved here", D.patients.length], ["Last loaded", D.generated ? D.generated.replace("T", " ").slice(0, 16) : "–"]]
     .map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join("");
   $("connectBtn2").hidden = ON_LEDGER;
-  const b = ledgerBase(); $("ledgerOpen").hidden = b === null; $("ledgerOpen").href = b ? b + "/" : "/";
+  $("bioRow").hidden = !(PIN && BIO); $("bioOn").checked = !!(PIN && PIN.bio);
+  const b = ledgerBase(); $("ledgerOpen").hidden = b === null || IN_APP; $("ledgerOpen").href = b ? b + "/" : "/";
 }
 $("refreshBtn").onclick = () => $("statusPill").click();
 $("connectBtn2").onclick = () => $("connectBtn").click();
@@ -972,6 +1215,7 @@ let pinMode = "unlock", pinBuf = "", firstPin = "", fails = 0, waitUntil = 0, pi
 function openLock(mode, forced = false) {
   pinMode = mode; pinBuf = ""; firstPin = ""; pinForced = forced;
   document.body.classList.add("locked"); $("lock").hidden = false; paintLock("");
+  if (mode === "unlock") setTimeout(askBio, 350);
 }
 function closeLock() { document.body.classList.remove("locked"); $("lock").hidden = true; pinBuf = ""; }
 function paintLock(msg) {
@@ -981,6 +1225,7 @@ function paintLock(msg) {
   $("lockDots").innerHTML = Array.from({length: slots}, (_, i) => `<i class="${i < pinBuf.length ? "f" : ""}"></i>`).join("");
   $("lockMsg").textContent = msg ?? "";
   $("lockAlt").textContent = setting ? (pinForced ? "Not now" : "Cancel") : "Forgot PIN?";
+  $("lockBio").hidden = setting || !(BIO && PIN && PIN.bio);
   $("keypad").querySelector('[data-k="ok"]').style.visibility = setting ? "visible" : "hidden";
 }
 function lockKey(k) {
@@ -992,8 +1237,15 @@ function lockKey(k) {
   if (pinMode === "unlock" && pinBuf.length === PIN.len) setTimeout(checkPin, 80);
 }
 function shake(msg) { const d = $("lockDots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); pinBuf = ""; setTimeout(() => paintLock(msg), 10); }
+function unlocked() { fails = 0; closeLock(); if (Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } }
+// fingerprint (Android app only): the phone checks it, the page only hears "ok"
+const BIO = !!(window.GHSApp && GHSApp.canBiometric && GHSApp.canBiometric());
+function askBio() { if (BIO && PIN && PIN.bio && pinMode === "unlock" && !$("lock").hidden) GHSApp.biometric("Unlock GHS Quote"); }
+window.onBiometric = ok => { if (ok && pinMode === "unlock" && !$("lock").hidden) unlocked(); };
+$("lockBio").onclick = askBio;
+$("bioOn").onchange = () => { PIN.bio = $("bioOn").checked; store.set("gq.pin", PIN); toast(PIN.bio ? "Fingerprint unlock is on" : "Fingerprint unlock is off"); };
 function checkPin() {
-  if (hashPin(pinBuf, PIN.salt) === PIN.hash) { fails = 0; closeLock(); if (Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } return; }
+  if (hashPin(pinBuf, PIN.salt) === PIN.hash) { unlocked(); return; }
   fails++;
   if (fails >= 5) { waitUntil = Date.now() + 30000 * (fails - 4); shake("Too many tries. Wait 30 s"); }
   else shake("Wrong PIN");
@@ -1003,8 +1255,10 @@ function pinOk() {
   if (pinMode === "set1") { firstPin = pinBuf; pinBuf = ""; pinMode = "set2"; paintLock(""); return; }
   if (pinBuf !== firstPin) { pinMode = "set1"; firstPin = ""; shake("The two PINs didn't match. Try again"); return; }
   const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
-  PIN = {salt, hash: hashPin(pinBuf, salt), len: pinBuf.length, after: PIN?.after ?? 5};
-  store.set("gq.pin", PIN); closeLock(); renderMore(); toast("PIN set – the app will ask for it when opened");
+  const hadBio = PIN ? PIN.bio : undefined;
+  PIN = {salt, hash: hashPin(pinBuf, salt), len: pinBuf.length, after: PIN?.after ?? 5, bio: hadBio ?? BIO};
+  store.set("gq.pin", PIN); closeLock(); renderMore();
+  toast(PIN.bio ? "PIN set – unlock with your fingerprint or the PIN" : "PIN set – the app will ask for it when opened");
 }
 $("keypad").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) lockKey(b.dataset.k); });
 document.addEventListener("keydown", e => {
@@ -1030,7 +1284,7 @@ document.addEventListener("visibilitychange", () => {
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 $("statusPill").onclick = async () => { await loadData(); toast(live ? "Prices and patients refreshed" : "Ledger not reachable – using the saved copy"); };
 // Home = the ledger: this server, or on the online copy the ledger address saved on this device
-function setHome() { const b = ledgerBase(); $("homeBtn").hidden = b === null; $("homeBtn").href = b ? b + "/" : "/"; }
+function setHome() { const b = ledgerBase(); $("homeBtn").hidden = b === null || IN_APP; $("homeBtn").href = b ? b + "/" : "/"; }
 setHome();
 $("connectBtn").hidden = ON_LEDGER;
 $("connectBtn").onclick = () => { $("ledgerUrl").value = store.get("gq.ledger", ""); $("connectDlg").showModal(); $("ledgerUrl").focus(); };
