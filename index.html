@@ -229,6 +229,9 @@ body.native nav.tabbar button .count{top:-2px;left:calc(50% + 10px)}
 body.native .sumbar:not([hidden]){bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px;background:#0f4d39;border-radius:16px}
 body.native .sumbar .btn{background:#fff;color:#125a43;min-height:44px}
 body.native #lockBio{font-size:16px}
+/* keyboard open: bottom bars out of the way */
+body.app.kbd .tabbar,body.app.kbd .sumbar{display:none!important}
+body.app.kbd main{padding-bottom:24px}
 body.native .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 /* ---------- ledger entries (Entry tab, and the builder in entry mode) */
 #saveEntry{display:none}
@@ -742,7 +745,7 @@ function renderQuote() {
     return `<div class="line"><span class="n">${i + 1}.</span><div class="t">${esc(t.name)}${note}</div>
       <input type="number" min="0" step="1" value="${esc(t.price)}" data-price="${i}" aria-label="Price for ${esc(t.name)}">
       <button class="x" data-rm="${i}" aria-label="Remove ${esc(t.name)}">×</button></div>`;
-  }).join("") : `<div class="empty">${Q.home ? "No tests yet – that's fine for a visit where the tests aren't known." : "Search on the left, or tap a test under “Often done”."}</div>`;
+  }).join("") : `<div class="empty">${Q.home ? "No tests yet – that's fine for a visit where the tests aren't known." : (document.body.classList.contains("app") ? "Search above" : "Search on the left") + ", or tap a test under “Often done”."}</div>`;
   $("home").checked = Q.home;
   $("visitbox").classList.toggle("on", Q.home);
   $("vn").textContent = Q.n;
@@ -1124,6 +1127,18 @@ const narrow = matchMedia("(max-width: 760px)");
 function setAppMode() { document.body.classList.toggle("app", standalone || narrow.matches); }
 narrow.addEventListener("change", setAppMode);
 setAppMode();
+// on a phone, the keyboard shrinks the window: hide the bottom bars and keep the field being typed in on screen
+let fullH = innerHeight;
+function onResize() {
+  const field = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !/checkbox|radio|button/.test(document.activeElement.type);
+  if (!field || innerHeight > fullH) fullH = Math.max(innerHeight, field ? fullH : 0);
+  const open = field && innerHeight < fullH - 120;
+  document.body.classList.toggle("kbd", !!open);
+  if (open) setTimeout(() => document.activeElement?.scrollIntoView({block: "center", behavior: "smooth"}), 60);
+}
+addEventListener("resize", onResize);
+addEventListener("orientationchange", () => setTimeout(() => { fullH = innerHeight; onResize(); }, 400));
+document.addEventListener("focusout", () => setTimeout(onResize, 120));
 // Installed app: a step-by-step phone layout (Patient → Tests → Home visit → Summary)
 const IN_APP = !!window.GHSApp;
 function card(id, html) { const c = document.createElement("div"); c.className = "card"; c.id = id; c.innerHTML = html ? `<h2>${html}</h2>` : ""; return c; }
