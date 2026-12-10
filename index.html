@@ -418,7 +418,7 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
   </div>
   <div class="card">
     <h2>🔒 PIN lock</h2>
-    <p class="hint" style="margin:0 0 10px">Asks for a PIN when the app opens, so patient names saved on this device stay private. The PIN is kept on this device only.</p>
+    <p class="hint" id="pinHint" style="margin:0 0 10px">Asks for a PIN when the app opens, so patient names saved on this device stay private. The PIN is kept on this device only.</p>
     <div class="kv"><b>Status</b><span id="pinState">Off</span></div>
     <div class="row" style="margin-top:10px" id="afterRow">
       <div style="max-width:260px"><label for="lockAfter">Lock again after the app is closed for</label>
@@ -1161,15 +1161,20 @@ function renderMore() {
   $("installHint").textContent = !isSecureContext ? "To install, open this page at the ledger's https:// (Tailscale) address."
     : ios && !installEvt ? "On iPhone: tap the Share button, then “Add to Home Screen”."
     : "Adds a GHS Quote icon to your home screen. It opens full screen and works without a connection.";
-  $("pinState").textContent = PIN ? `On (${PIN.len} digits)` : "Off";
+  $("pinState").textContent = !PIN ? "Off" : PIN.phone ? "On – fingerprint or phone PIN" : `On (${PIN.len} digits)`;
   $("pinSet").hidden = !!PIN; $("pinChange").hidden = $("pinLockNow").hidden = $("pinOff").hidden = !PIN; $("afterRow").hidden = !PIN;
+  if (PHONE_LOCK) {
+    $("pinChange").hidden = true;
+    $("pinSet").textContent = "Turn on app lock"; $("pinOff").textContent = "Turn app lock off";
+    $("pinHint").textContent = "Locks GHS Quote with this phone's own lock: your fingerprint, or the phone's PIN if the fingerprint doesn't work. Patient names on this phone stay private.";
+  }
   if (PIN) $("lockAfter").value = String(PIN.after ?? 5);
   const src = live ? "Live from the ledger" : published ? "Published prices (no patient names)" : D.tests.length ? "Copy saved on this device" : "None yet";
   $("dataInfo").innerHTML = [["Source", src], ["Prices", D.prices_from ? `from ${fmtDate(D.prices_from)}` : (D.price_sheet || "–")],
     ["Tests", D.tests.length], ["Patients saved here", D.patients.length], ["Last loaded", D.generated ? D.generated.replace("T", " ").slice(0, 16) : "–"]]
     .map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join("");
   $("connectBtn2").hidden = ON_LEDGER;
-  $("bioRow").hidden = !(PIN && BIO); $("bioOn").checked = !!(PIN && PIN.bio);
+  $("bioRow").hidden = !(PIN && BIO) || PHONE_LOCK; $("bioOn").checked = !!(PIN && PIN.bio);
   const b = ledgerBase(); $("ledgerOpen").hidden = b === null || IN_APP; $("ledgerOpen").href = b ? b + "/" : "/";
 }
 $("refreshBtn").onclick = () => $("statusPill").click();
@@ -1220,6 +1225,10 @@ function openLock(mode, forced = false) {
 function closeLock() { document.body.classList.remove("locked"); $("lock").hidden = true; pinBuf = ""; }
 function paintLock(msg) {
   const setting = pinMode !== "unlock";
+  const phone = pinMode === "unlock" && PIN && PIN.phone;
+  $("lockDots").hidden = $("keypad").hidden = !!phone; $("lockAlt").hidden = !!phone;
+  if (phone) { $("lockTitle").textContent = "GHS Quote is locked"; $("lockMsg").textContent = msg ?? ""; $("lockBio").hidden = false; $("lockBio").textContent = "🔓 Unlock"; return; }
+  $("lockBio").textContent = "☝ Use fingerprint";
   $("lockTitle").textContent = pinMode === "unlock" ? "Enter your PIN" : pinMode === "set1" ? "Choose a 4–6 digit PIN" : "Enter the same PIN again";
   const slots = setting ? Math.max(4, Math.min(6, pinBuf.length + (pinBuf.length < 6 ? 1 : 0))) : PIN.len;
   $("lockDots").innerHTML = Array.from({length: slots}, (_, i) => `<i class="${i < pinBuf.length ? "f" : ""}"></i>`).join("");
@@ -1240,8 +1249,15 @@ function shake(msg) { const d = $("lockDots"); d.classList.remove("shake"); void
 function unlocked() { fails = 0; closeLock(); if (Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } }
 // fingerprint (Android app only): the phone checks it, the page only hears "ok"
 const BIO = !!(window.GHSApp && GHSApp.canBiometric && GHSApp.canBiometric());
-function askBio() { if (BIO && PIN && PIN.bio && pinMode === "unlock" && !$("lock").hidden) GHSApp.biometric("Unlock GHS Quote"); }
-window.onBiometric = ok => { if (ok && pinMode === "unlock" && !$("lock").hidden) unlocked(); };
+function askBio() { if (BIO && PIN && (PIN.bio || PIN.phone) && pinMode === "unlock" && !$("lock").hidden) GHSApp.biometric("Unlock GHS Quote"); }
+// Android app: lock with the phone's own lock (fingerprint, or the phone's PIN) instead of a separate app PIN
+const PHONE_LOCK = IN_APP && BIO;
+let lockOnPending = false;
+if (PHONE_LOCK && PIN && !PIN.phone) { PIN = {phone: true, after: PIN.after ?? 5}; store.set("gq.pin", PIN); }
+window.onBiometric = ok => {
+  if (lockOnPending) { lockOnPending = false; if (ok) { PIN = {phone: true, after: PIN?.after ?? 5}; store.set("gq.pin", PIN); renderMore(); toast("App lock is on – fingerprint or phone PIN"); } return; }
+  if (ok && pinMode === "unlock" && !$("lock").hidden) unlocked();
+};
 $("lockBio").onclick = askBio;
 $("bioOn").onchange = () => { PIN.bio = $("bioOn").checked; store.set("gq.pin", PIN); toast(PIN.bio ? "Fingerprint unlock is on" : "Fingerprint unlock is off"); };
 function checkPin() {
@@ -1270,10 +1286,10 @@ $("lockAlt").onclick = () => {
   if (pinMode !== "unlock") { closeLock(); return; }
   if (confirm("Forgot your PIN?\n\nThis clears the patient names, visit list and PIN saved on this device. Prices and names load again from the ledger.")) wipeDevice();
 };
-$("pinSet").onclick = () => openLock("set1");
+$("pinSet").onclick = () => { if (PHONE_LOCK) { lockOnPending = true; GHSApp.biometric("Turn on app lock"); } else openLock("set1"); };
 $("pinChange").onclick = () => openLock("set1");
 $("pinLockNow").onclick = () => openLock("unlock");
-$("pinOff").onclick = () => { if (confirm("Turn the PIN lock off on this device?")) { PIN = null; try { localStorage.removeItem("gq.pin"); } catch (e) {} renderMore(); toast("PIN lock is off"); } };
+$("pinOff").onclick = () => { if (confirm(PHONE_LOCK ? "Turn the app lock off on this phone?" : "Turn the PIN lock off on this device?")) { PIN = null; try { localStorage.removeItem("gq.pin"); } catch (e) {} renderMore(); toast("PIN lock is off"); } };
 $("lockAfter").onchange = () => { PIN.after = Number($("lockAfter").value); store.set("gq.pin", PIN); };
 // lock again when the app comes back after being away for the chosen time
 let hiddenAt = 0;
@@ -1304,7 +1320,11 @@ var lastLoad = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && $("lock").hidden && Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } });
 showTab(store.get("gq.tab", "quote"));
 if (PIN) openLock("unlock");
-else if (standalone && ON_LEDGER && !store.get("gq.pinAsked", false)) { store.set("gq.pinAsked", true); openLock("set1", true); }
+else if (standalone && ON_LEDGER && !store.get("gq.pinAsked", false)) {
+  store.set("gq.pinAsked", true);
+  if (PHONE_LOCK) { PIN = {phone: true, after: 5}; store.set("gq.pin", PIN); toast("App lock is on – unlock with your fingerprint or phone PIN"); }
+  else openLock("set1", true);
+}
 loadData();
 </script>
 </body>
