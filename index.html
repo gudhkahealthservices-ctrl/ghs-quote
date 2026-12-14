@@ -363,13 +363,13 @@ body.native .line.enter{animation:lineIn var(--t-slow) var(--ease-out)}
 body.native .line.out{animation:lineOut 200ms var(--ease-io) forwards}
 @keyframes lineOut{to{opacity:0;transform:translateX(24px);filter:blur(3px)}}
 /* sections fold open and shut (card resize + blur crossfade) */
-body.native #visitCard,body.native .totals{overflow:clip;transition:opacity var(--t-base),filter var(--t-base),height var(--t-slow) var(--ease-out),
+body.native.kindfx #visitCard,body.native.kindfx .totals{overflow:clip;transition:opacity var(--t-base),filter var(--t-base),height var(--t-slow) var(--ease-out),
   padding var(--t-slow) var(--ease-out),margin var(--t-slow) var(--ease-out),display var(--t-slow) allow-discrete}
-body.native #discOpt,body.native #waQuote,body.native #imgQuote,body.native #copyQuote,body.native #sendCollector{
+body.native.kindfx #discOpt,body.native.kindfx #waQuote,body.native.kindfx #imgQuote,body.native.kindfx #copyQuote,body.native.kindfx #sendCollector{
   transition:opacity var(--t-base),filter var(--t-base),transform var(--t-base) var(--ease-out),display var(--t-base) allow-discrete}
 @starting-style{
-  body.native #visitCard,body.native .totals{opacity:0;filter:blur(6px);height:0;padding-block:0;margin-block:0}
-  body.native #discOpt,body.native #waQuote,body.native #imgQuote,body.native #copyQuote,body.native #sendCollector{opacity:0;filter:blur(4px);transform:translateY(-6px)}
+  body.native.kindfx #visitCard,body.native.kindfx .totals{opacity:0;filter:blur(6px);height:0;padding-block:0;margin-block:0}
+  body.native.kindfx #discOpt,body.native.kindfx #waQuote,body.native.kindfx #imgQuote,body.native.kindfx #copyQuote,body.native.kindfx #sendCollector{opacity:0;filter:blur(4px);transform:translateY(-6px)}
 }
 body.native.kind-quote #visitCard,body.native.kind-visit .totals{opacity:0;filter:blur(6px);height:0;padding-block:0;margin-block:0}
 body.native.kind-visit #discOpt,body.native.kind-visit #waQuote,body.native.kind-visit #imgQuote,body.native.kind-visit #copyQuote,body.native.kind-quote #sendCollector{opacity:0;filter:blur(4px);transform:translateY(-6px)}
@@ -483,6 +483,237 @@ body.native.building .buildhead{display:flex;align-items:center;gap:10px;positio
 .buildhead .kt{font-size:12px;font-weight:800;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.14);white-space:nowrap}
 body.native #tab-quote.sheetin{animation:sheetUp var(--t-slow) var(--ease-out)}
 @keyframes sheetUp{from{opacity:0;transform:translateY(48px)}}
+/* ---------- polish pass (Dec 2026): one look everywhere, nothing costly per frame */
+/* speed: no blur filters or frosted glass on the phone – they repaint every frame on Android */
+body.native,body.native *,body.native *::before,body.native *::after{filter:none!important;backdrop-filter:none!important}
+body.native header::before,body.native header::after{display:none}
+body.native header{box-shadow:none;background:radial-gradient(120% 160% at 0% 0%,#1d8466 0%,rgba(29,132,102,0) 55%),radial-gradient(90% 140% at 100% 0%,#1b6a80 0%,rgba(27,106,128,0) 50%),var(--deep)}
+body.native #statusDot{animation:none!important}
+body.native .tabbar{background:#fff}
+body.native .sumbar:not([hidden]){background:#10231c}
+body.native .bloom:not([hidden]){background:rgba(10,22,18,.5)}
+body.native .tabbar button[data-tab],body.native .tabbar button[data-tab].on{box-shadow:none!important;background:transparent!important}
+/* one heading style: icon in a soft circle, same as the numbered steps */
+body.native .card h2{display:flex;align-items:center;gap:10px}
+body.native .card h2 > .ic:first-child,body.native details.help summary > .ic:first-child{width:30px;height:30px;padding:6px;margin:0;border-radius:50%;background:var(--tint);color:var(--deep);flex:none;box-sizing:border-box}
+body.native .step{width:30px;height:30px}
+body.native #modeBadge,body.native #newVisit{display:none}
+/* help list: text left, arrow right */
+body.native details.help summary{justify-content:flex-start;align-items:center;gap:10px}
+body.native details.help summary::after{margin-left:auto}
+/* discount type: show ₹ / % */
+body.native .disc select{width:78px;padding:0 8px 0 18px;text-align:left}
+/* builder buttons: main actions full width, image + copy side by side */
+body.native .actions > .btn{grid-column:1/-1}
+body.native .actions > #imgQuote,body.native .actions > #copyQuote{grid-column:auto}
+/* visit / entry card buttons: two per row, a lone one fills the row */
+body.native .vcard .vact{display:flex;flex-wrap:wrap;gap:8px}
+body.native .vcard .vact > *{flex:1 1 calc(50% - 4px);justify-content:center;text-align:center;margin:0;min-height:40px;display:inline-flex;align-items:center}
+body.native .vcard .vact > [data-coll]{flex-basis:100%;order:-1}
+body.native .vcard .vact > [data-del]{order:9}
+body.native #withAmt{accent-color:var(--deep);width:20px!important;height:20px}
+/* tab slides must never widen the page */
+html:has(body.native),body.native,body.native main{overflow-x:clip}
+/* home rows line up */
+.vrow .tm{width:76px;min-width:0;flex:none}
+.vrow .tk{display:grid;place-items:center;color:#b8c2be;letter-spacing:0}.vrow .tk.on{color:#2b8be6}
+.vrow .tk .ic{width:18px;height:18px;margin:0}
+/* ================= v3 (Dec 2026): BP Sync look for the phone app – dark, quiet, colour only for meaning */
+body.native.v3{--bg:#111214;--card:#1b1c1f;--card2:#232428;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.11);--ink:#f4f4f5;--muted:#9b9da4;--dim:#6c6e75;
+  --mint:#3ddc97;--cyan:#2ed3e6;--amber:#f5b041;--coral:#ff6b6b;--violet:#a78bfa;--tint:#26272b;--deep:#e9e9ea;--hair:rgba(255,255,255,.06);
+  --spring:cubic-bezier(.34,1.4,.64,1);--out:cubic-bezier(.22,1,.36,1);background:var(--bg);color:var(--ink);color-scheme:dark}
+body.native.v3 header{display:none!important}
+body.native.v3 main{padding:calc(env(safe-area-inset-top) + 18px) 16px calc(124px + env(safe-area-inset-bottom))}
+body.native.v3 .card{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:22px;color:var(--ink)}
+body.native.v3 h2{color:var(--ink)}
+body.native.v3 .hint,body.native.v3 label,body.native.v3 .caps,body.native.v3 .sub{color:var(--muted)}
+body.native.v3 a{color:var(--cyan)}
+body.native.v3 input,body.native.v3 select,body.native.v3 textarea{background:var(--card2)!important;border:1px solid transparent!important;color:var(--ink);border-radius:16px;box-shadow:none!important}
+body.native.v3 textarea{border-radius:16px}
+body.native.v3 input::placeholder,body.native.v3 textarea::placeholder{color:var(--dim)}
+body.native.v3 input:focus,body.native.v3 select:focus,body.native.v3 textarea:focus{border-color:var(--line2)!important;outline:none}
+body.native.v3 input[type=checkbox]{accent-color:var(--ink)}
+body.native.v3 .btn{background:var(--ink);color:#111;border-radius:999px;box-shadow:none;font-weight:600}
+body.native.v3 .btn.ghost{background:var(--card2);color:var(--ink)}
+body.native.v3 .btn.danger{background:rgba(255,107,107,.12);color:var(--coral)}
+body.native.v3 .btn:disabled{opacity:.4}
+body.native.v3 .chip{background:transparent;border:1px solid var(--line2);color:var(--ink);box-shadow:none;font-weight:600}
+body.native.v3 .chip.in,body.native.v3 .chip.on{background:rgba(61,220,151,.14);border-color:transparent;color:var(--mint)}
+body.native.v3 .tag{background:var(--card2);color:var(--muted)}
+body.native.v3 .tag.new{background:rgba(245,176,65,.14);color:var(--amber)}
+body.native.v3 .switch span{background:#3a3b40}
+body.native.v3 .switch span::before{background:#111}
+body.native.v3 .switch input:checked+span{background:var(--ink)}
+body.native.v3 .card h2 > .ic:first-child,body.native.v3 details.help summary > .ic:first-child{background:var(--card2);color:var(--ink);border-radius:12px}
+body.native.v3 .step{background:var(--card2);color:var(--ink)}
+body.native.v3 details.help{border-top:1px solid var(--line)}
+body.native.v3 .opt{border-top:1px solid var(--line)}
+body.native.v3 .res{border-bottom:1px solid var(--line)}
+body.native.v3 .res.active{background:var(--card2);border-radius:12px}
+body.native.v3 .res.custom{background:rgba(245,176,65,.08)}
+body.native.v3 .warnbar.on,body.native.v3 #warn.on{background:rgba(245,176,65,.12);color:var(--amber)}
+body.native.v3 .vnotes{background:rgba(245,176,65,.1);color:#f3d9a8}
+body.native.v3 .enote{background:rgba(245,176,65,.12);color:var(--amber);border-radius:16px}
+/* toast becomes an island at the top */
+body.native.v3 .toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto!important;background:#000;color:var(--ink);border:1px solid var(--line2);border-radius:999px;font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translate(-50%,-160%)!important;transition:transform .45s var(--spring),opacity .2s}
+body.native.v3 .toast.show{transform:translate(-50%,0)!important}
+/* page titles */
+body.native.v3 .ptop{display:flex;align-items:flex-start;gap:12px;margin:0 2px 16px}
+body.native.v3 .ptop .t{flex:1;min-width:0}
+body.native.v3 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+body.native.v3 .ptop h1{margin:2px 0 0;font-size:28px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-transform:none}
+body.native.v3 .ptop .sub{font-size:14px;margin-top:2px}
+body.native.v3 .ptop .ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
+body.native.v3 .ptop .ib:active{background:var(--card)}
+body.native.v3 .ptop .ib .ic{margin:0;width:21px;height:21px}
+/* status island */
+body.native.v3 .islandrow{display:flex;justify-content:center;margin:0 0 16px}
+body.native.v3 .island{display:flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:999px;background:#000;color:var(--ink);border:1px solid var(--line2);
+  font:inherit;font-size:14px;font-weight:600;overflow:hidden;white-space:nowrap;cursor:pointer;transition:width .45s var(--spring)}
+body.native.v3 .island .in{display:flex;align-items:center;gap:9px;animation:islandIn .3s var(--out)}
+@keyframes islandIn{from{opacity:0;transform:translateY(5px)}}
+body.native.v3 .island small{color:var(--muted);font-weight:500;font-size:13px}
+body.native.v3 .island .ic{margin:0;width:16px;height:16px}
+body.native.v3 .idot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(61,220,151,.18);flex:none}
+body.native.v3 .idot.off{background:var(--amber);box-shadow:0 0 0 3px rgba(245,176,65,.18)}
+body.native.v3 .idot.err{background:var(--coral);box-shadow:0 0 0 3px rgba(255,107,107,.18)}
+body.native.v3 .island .prog{position:relative;width:110px;height:4px;border-radius:9px;background:#2a2b2f;overflow:hidden}
+body.native.v3 .island .prog i{position:absolute;top:0;bottom:0;width:40%;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:indet 1s ease-in-out infinite}
+@keyframes indet{from{left:-40%}to{left:100%}}
+/* home */
+body.native.v3 .hero{position:relative;overflow:hidden;border:0;background:radial-gradient(90% 110% at 0% 0%,rgba(61,220,151,.36),transparent 60%),
+  radial-gradient(80% 100% at 100% 10%,rgba(46,211,230,.3),transparent 60%),radial-gradient(90% 90% at 60% 120%,rgba(167,139,250,.28),transparent 60%),#16302a}
+body.native.v3 .hero .eyebrow{color:rgba(255,255,255,.72)}
+body.native.v3 .hero .big{font-size:52px;font-weight:300;letter-spacing:-.03em;line-height:1.05;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+body.native.v3 .hero .big b{font-weight:700}
+body.native.v3 .hero .meta{color:rgba(255,255,255,.75);font-size:14px}
+body.native.v3 .hero .pbar{height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin:16px 0 10px}
+body.native.v3 .hero .pbar i{display:block;height:100%;width:0;border-radius:9px;background:var(--ink);animation:pfill 1s var(--out) .15s forwards}
+body.native.v3 .hero .sk{display:block;margin:8px 0;background:rgba(255,255,255,.08)}
+body.native.v3 .between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+body.native.v3 .hchip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(0,0,0,.28);color:var(--ink);white-space:nowrap}
+body.native.v3 .hchip i{width:7px;height:7px;border-radius:50%;background:currentColor}
+body.native.v3 .hchip .ic{margin:0;width:15px;height:15px}
+body.native.v3 .hchip.mint{background:rgba(61,220,151,.14);color:var(--mint)}
+body.native.v3 .hchip.cyan{background:rgba(46,211,230,.14);color:var(--cyan)}
+body.native.v3 .hchip.amber{background:rgba(245,176,65,.14);color:var(--amber)}
+body.native.v3 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+body.native.v3 .tiles.one{grid-template-columns:1fr}
+body.native.v3 .tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;cursor:pointer}
+body.native.v3 .tile .v{font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+body.native.v3 .tile .s{color:var(--muted);font-size:13px}
+body.native.v3 .tile .spark{display:block;width:100%;height:30px;margin-top:10px;overflow:visible}
+body.native.v3 .hcard3 h3{margin:4px 0 2px;font-size:17px;font-weight:600}
+body.native.v3 .hcard3 .row2{display:flex;gap:8px;margin-top:14px}
+body.native.v3 .hcard3 .row2 .btn{flex:1;min-height:46px}
+body.native.v3 .hcard3 .row2 .btn.ghost{flex:0 0 auto;padding:0 22px}
+body.native.v3 .hcard3 .lnk{color:var(--muted);font-weight:600;font-size:14px;border:0;background:none;cursor:pointer}
+body.native.v3 .mini{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+body.native.v3 .mini:first-of-type{border-top:0;padding-top:4px}
+body.native.v3 .mini .tm{min-width:66px;font-size:13px;font-weight:600;color:var(--muted)}
+body.native.v3 .mini .nm{flex:1;min-width:0}
+body.native.v3 .mini .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.native.v3 .mini .nm small{color:var(--muted);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.native.v3 .hfoot{color:var(--dim);font-size:13px;margin:6px 4px 0}
+/* bottom bar: dark pill; the active tab grows into a white pill with its name */
+body.native.v3 nav.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));height:auto;display:flex!important;gap:4px;padding:6px;border-radius:999px;
+  background:#1b1c1f;border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.5);grid-template-columns:none}
+body.native.v3 nav.tabbar .hl{display:none!important}
+body.native.v3 nav.tabbar button[data-tab]{height:48px;min-width:48px;padding:0 13px;border-radius:999px;flex-direction:row;gap:0;color:var(--muted);font-size:15px;font-weight:600;
+  transition:background .3s,color .3s,padding .4s var(--spring)}
+body.native.v3 nav.tabbar button[data-tab].on{background:var(--ink)!important;color:#111;padding:0 20px}
+body.native.v3 nav.tabbar .ti{width:auto!important;height:auto!important;background:transparent!important}
+body.native.v3 nav.tabbar .ti svg{width:21px;height:21px;transform:none!important}
+body.native.v3 nav.tabbar .lbl{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s var(--spring),margin .4s var(--spring)}
+body.native.v3 nav.tabbar button.on .lbl{max-width:96px;margin-left:8px}
+body.native.v3 nav.tabbar button .count{font-size:0;min-width:0;width:8px;height:8px;padding:0;top:9px;right:9px;left:auto;background:var(--coral);box-shadow:0 0 0 2px #1b1c1f}
+body.native.v3 nav.tabbar button.on .count{display:none}
+/* ＋ lives in the bar (right end) and blooms a vertical list upward */
+body.native.v3 nav.tabbar{z-index:31}
+body.native.v3 nav.tabbar button[data-tab=more]{display:none!important}
+body.native.v3 button,body.native.v3 .vcard,body.native.v3 .tile,body.native.v3 .mini{-webkit-tap-highlight-color:transparent}
+body.native.v3 nav.tabbar .fab{display:grid;place-items:center;flex:none;width:48px;height:48px;margin:0 0 0 4px;border:0;border-radius:50%;background:var(--mint);color:#0c1f17;
+  box-shadow:none;cursor:pointer;transition:transform .15s,background .3s}
+body.native.v3 nav.tabbar .fab:active{transform:scale(.9)}
+body.native.v3 nav.tabbar .fab .ic{width:24px;height:24px;margin:0;stroke-width:2.5;transition:transform .45s var(--spring)}
+body.native.v3.blooming nav.tabbar .fab{background:var(--ink);color:#111}
+body.native.v3.blooming nav.tabbar .fab .ic{transform:rotate(135deg)}
+body.native.v3 nav.tabbar button[data-tab]{transition:background .3s,color .3s,padding .4s var(--spring),opacity .25s}
+body.native.v3.blooming nav.tabbar button[data-tab]{opacity:.3;pointer-events:none}
+body.native.v3.building nav.tabbar,body.native.v3.kbd nav.tabbar{display:none!important}
+body.native.v3.building label[for=patient],body.native.v3.building label[for=phone]{display:none}
+body.native.v3 .bloom:not([hidden]){background:rgba(0,0,0,.62);backdrop-filter:none}
+body.native.v3 .bloom .opts{position:fixed;left:auto;right:var(--br,16px);bottom:var(--bb,96px)!important;display:flex;flex-direction:column-reverse;align-items:stretch;gap:10px;
+  padding:0;max-width:none;background:none;border:0;transform:none}
+body.native.v3 .bloom .opts button{display:grid;grid-template-columns:42px auto;column-gap:12px;align-items:center;text-align:left;flex:none;width:auto;min-width:230px;max-width:none;margin:0;
+  padding:9px 22px 9px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.5);
+  opacity:0;transform:translate(10px,30px) scale(.35);transform-origin:right bottom;transition:transform .5s var(--spring),opacity .22s;transition-delay:0ms}
+body.native.v3 .bloom.open .opts button{opacity:1;transform:none}
+body.native.v3 .bloom.open .opts button:nth-child(2){transition-delay:55ms}
+body.native.v3 .bloom.open .opts button:nth-child(3){transition-delay:110ms}
+body.native.v3 .bloom .opts button:active{transform:scale(.96)}
+body.native.v3 .bloom .opts button > [data-ico]{grid-row:1/3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0}
+body.native.v3 .bloom .opts button > [data-ico] .ic{margin:0;width:21px;height:21px}
+body.native.v3 .bloom .opts button[data-new=quote] > [data-ico]{background:rgba(61,220,151,.16);color:var(--mint)}
+body.native.v3 .bloom .opts button[data-new=visit] > [data-ico]{background:rgba(46,211,230,.16);color:var(--cyan)}
+body.native.v3 .bloom .opts button[data-new=entry] > [data-ico]{background:rgba(167,139,250,.18);color:var(--violet)}
+body.native.v3 .bloom .opts button b{grid-column:2;font-size:15.5px;font-weight:600}
+body.native.v3 .bloom .opts button small{grid-column:2;color:var(--muted);font-size:12.5px;font-weight:500}
+/* the builder is a tall sheet */
+body.native.v3.building{background:var(--card)}
+body.native.v3.building main{padding-top:0}
+body.native.v3.building .buildhead{background:var(--card);color:var(--ink);margin:0 -16px 4px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;flex-wrap:wrap;box-shadow:none}
+body.native.v3.building .buildhead::before{content:"";flex:0 0 100%;height:5px;margin:0 0 12px;border-radius:9px;background:linear-gradient(90deg,transparent calc(50% - 20px),#3a3b40 calc(50% - 20px),#3a3b40 calc(50% + 20px),transparent calc(50% + 20px))}
+body.native.v3.building .buildhead b{order:1;font-size:24px;font-weight:700}
+body.native.v3.building .buildhead .kt{order:2;background:var(--card2);color:var(--muted)}
+body.native.v3.building .buildhead button{order:3;background:var(--card2);color:var(--ink)}
+body.native.v3.building #tab-quote .card{background:transparent;border:0;border-radius:0;padding:0 2px;margin:0 0 4px}
+body.native.v3.building #tab-quote .card h2{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;gap:8px}
+body.native.v3.building #tab-quote .card h2 .step,body.native.v3.building #tab-quote .card h2 > .ic{display:none}
+body.native.v3.building #tab-quote .card h2 .sub{text-transform:none;letter-spacing:0}
+body.native.v3.building #tab-quote .opt{background:var(--card2);border:0;border-radius:16px;padding:14px 16px;margin-top:10px}
+body.native.v3.building #tab-quote .entrybar{background:rgba(167,139,250,.1);border-radius:18px;padding:14px;box-shadow:none}
+body.native.v3 .line{border-bottom:1px solid var(--line);padding:11px 0}
+body.native.v3 .line input{height:40px;border-radius:12px}
+body.native.v3 .line .x,body.native.v3 .line [data-rm]{color:var(--dim)}
+body.native.v3 .totals{background:transparent!important;border:0;padding:0;box-shadow:none}
+body.native.v3 .trow{color:var(--muted);padding:4px 2px}
+body.native.v3 .trow.grand{color:var(--ink);font-size:20px;font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+body.native.v3.building .actions .btn{background:var(--card2);color:var(--ink);min-height:48px}
+body.native.v3.building .actions #imgQuote,body.native.v3.building .actions #copyQuote,body.native.v3.building .actions #toEntry{background:none;color:var(--muted);font-size:14px;min-height:38px;padding:0 4px}
+body.native.v3.building .actions #toEntry{grid-column:1/-1}
+body.native.v3.building.kind-quote #waQuote,body.native.v3.building #saveEntry,body.native.v3.building #addVisit{display:none!important}
+body.native.v3.building .sumbar:not([hidden]){left:0;right:0;bottom:0;border-radius:0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:none;animation:none}
+body.native.v3 .sumbar .si{display:none}
+body.native.v3 .sumbar .btn{flex:1;min-height:52px;background:var(--ink)!important;color:#111!important;font-size:15.5px;justify-content:center}
+/* lists: visits and entries look like BP Sync's History */
+body.native.v3 .seg{display:flex;padding:4px;gap:2px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:0 0 6px}
+body.native.v3 .seg button{flex:1;height:34px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+body.native.v3 .seg button.on{background:#000;color:var(--ink)}
+body.native.v3 .daygroup{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;color:var(--ink);margin:20px 2px 10px;text-transform:none;letter-spacing:0}
+body.native.v3 .daygroup .tag{margin-left:auto;background:none;color:var(--muted);font-size:13px;font-weight:500;padding:0}
+body.native.v3 .daygroup .tag.new{margin-left:0;background:rgba(245,176,65,.14);color:var(--amber);padding:2px 8px}
+body.native.v3 .vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:8px;box-shadow:none;cursor:pointer;transition:transform .15s}
+body.native.v3 .vcard:active{transform:scale(.99)}
+body.native.v3 .vcard.past{opacity:.55}
+body.native.v3 .vcard .vhead{display:flex;align-items:center;gap:14px;margin:0}
+body.native.v3 .vcard .vhead .no{width:60px;flex:none;font-weight:600;font-size:14px;color:var(--ink);opacity:1}
+body.native.v3 .vcard .vhead .nm{flex:1;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none}
+body.native.v3 .vcard .vhead .amt{font-size:17px;font-weight:600;color:var(--ink)}
+body.native.v3 .vcard .vsum,body.native.v3 .ecard .etests{margin:3px 0 0 74px;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.native.v3 .vcard .vsum .ok{color:var(--cyan)}
+body.native.v3 .vcard:not(.open) .vmeta,body.native.v3 .vcard:not(.open) .vtests,body.native.v3 .vcard:not(.open) .vnotes,body.native.v3 .vcard:not(.open) .vact,body.native.v3 .vcard:not(.open) > .hint{display:none!important}
+body.native.v3 .vcard.open{border-color:var(--line2)}
+body.native.v3 .vcard.open .vmeta{margin-top:12px}
+body.native.v3 .vcard .caps{color:var(--dim)}
+body.native.v3 .vcard .vact{margin-top:12px}
+body.native.v3 #tab-visits .card:has(#vfilter){padding:12px 14px;margin-top:10px}
+body.native.v3 #tab-visits .card:has(#vfilter) h2,body.native.v3 #visitsHint,body.native.v3 #vfilter,body.native.v3 #waList{display:none!important}
+body.native.v3 #tab-entry .card:has(#eNew){display:none}
+body.native.v3 .empty{color:var(--muted);text-align:center}
+/* lock screen */
+body.native.v3 #lock{background:radial-gradient(80% 50% at 15% 10%,rgba(61,220,151,.22),transparent 60%),radial-gradient(70% 50% at 90% 95%,rgba(167,139,250,.22),transparent 60%),#111214!important}
 /* ---------- PIN lock */
 body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visibility:hidden}
 #lock{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#fff;text-align:center;
@@ -630,7 +861,7 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
 <!-- ================= VISIT LIST ================= -->
 <section id="tab-visits" hidden>
   <div class="card">
-    <h2>🏠 Home visit list</h2>
+    <h2>🛵 Home visit list</h2>
     <button class="btn main" id="newVisit" style="width:100%;margin:0 0 12px">＋ New home visit</button>
     <div class="vtools">
       <select id="vfilter" style="width:auto;min-width:170px" aria-label="Which visits"></select>
@@ -670,15 +901,15 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
   </div>
   <div class="card" id="helpCard">
     <h2>❓ How to use</h2>
-    <p class="hint" style="margin:0 0 8px"><b>Home</b> shows what you were working on, today's home visits and this fortnight's ledger. Tap the green <b>＋</b> in the bottom bar and choose <b>Quote</b> or <b>Home visit</b> (on the PC, use the switch at the top of the Quote tab). Tap a heading to see the steps.</p>
+    <p class="hint" style="margin:0 0 8px"><b>Home</b> shows what you were working on, today's home visits and this fortnight's ledger. Tap the <b>＋</b> in the bottom bar and choose <b>Quote</b> or <b>Home visit</b> (on the PC, use the switch at the top of the Quote tab). Tap a heading to see the steps.</p>
     <details class="help"><summary>💰 Give a quote (amount only)</summary><ol>
-      <li>Tap the green <b>＋</b>, then <b>Quote</b>.</li>
+      <li>Tap the <b>＋</b>, then <b>Quote</b>.</li>
       <li>Patient name and WhatsApp number are optional. With a number, the quote opens that patient's chat.</li>
       <li>Search or tap the tests. Change a price if needed and add a discount (₹ or %).</li>
       <li>Tap <b>💬 Send quote</b> in the bottom bar. You can also <b>Share quote image</b> or <b>Copy text</b>.</li>
     </ol></details>
     <details class="help"><summary>🏠 Home visit for the collector (no prices)</summary><ol>
-      <li>Tap the green <b>＋</b>, then <b>Home visit</b>. Or <b>Visits → ＋ New home visit</b>.</li>
+      <li>Tap the <b>＋</b>, then <b>Home visit</b>. Or <b>Visits → ＋ New home visit</b>.</li>
       <li>Enter the patient's name (needed) and phone.</li>
       <li>Add the tests to collect. Leave them empty if they aren't known yet.</li>
       <li>Set the visit date, time and address. Add instructions with the chips (Fasting, Call first…).</li>
@@ -686,12 +917,12 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
       <li>Or tap <b>＋ Add to visits</b> and send it later from the Visits tab.</li>
     </ol></details>
     <details class="help"><summary>🧾 Quote with home visit</summary><ol>
-      <li>Tap the green <b>＋</b>, then <b>Home visit</b>, and switch on <b>Also send a quote</b> in the Home visit card.</li>
+      <li>Tap the <b>＋</b>, then <b>Home visit</b>, and switch on <b>Also send a quote</b> in the Home visit card.</li>
       <li>Enter the patient, phone, tests and visit details as for a home visit. The visit charge is added to the total; add a discount if any.</li>
       <li>Tap <b>💬 Send quote to patient</b>. It shows the tests, visit date and total.</li>
       <li>Tap <b>🛵 Add &amp; send to collector</b>. The collector's message also shows the <b>amount to collect</b>.</li>
     </ol></details>
-    <details class="help"><summary>📋 Later: the visit list</summary><ol>
+    <details class="help"><summary>🛵 Later: the visit list</summary><ol>
       <li>The <b>Visits</b> tab shows every visit by day. Each one has <b>Edit</b>, <b>🛵 Send to collector</b> and, for Both visits, <b>💬 Send quote to patient</b>.</li>
       <li>To send the whole day at once, choose the day and tap <b>Share on WhatsApp</b>, <b>Image</b> or <b>Print</b>. Untick <b>Show amount to collect</b> to leave amounts out.</li>
       <li>After the samples are collected, tap <b>📒 Collected → add to ledger</b> on the visit, check it and tap <b>Save entry</b>.</li>
@@ -832,6 +1063,7 @@ function index() {
   PAT = new Map(D.patients.map(p => [norm(p.name), p]));
 }
 async function loadData() {
+  if (typeof syncVisits === "function" && VISITS) syncVisits();
   $("statusText").textContent = "Loading…";
   const saved = store.get("gq.data", null), base = ledgerBase();
   live = published = false; BASE = null;
@@ -871,7 +1103,43 @@ let Q = Object.assign(blankQuote(), store.get("gq.quote", {}));
 if (!["quote", "visit", "both"].includes(Q.kind)) Q.kind = Q.home ? "both" : "quote";
 let VISITS = store.get("gq.visits", []);
 const saveQuote = () => store.set("gq.quote", Q);
-const saveVisits = () => store.set("gq.visits", VISITS);
+/* the visit list is shared through the ledger PC: every visit carries its last-changed time, removed ones leave a marker,
+   and the newer change wins. Only when this page comes from the ledger (the online copy keeps visits on the device). */
+let VMETA = store.get("gq.vmeta", {}), VDEL = store.get("gq.vdel", {});
+function stampVisits() {
+  const t = new Date().toISOString(), seen = new Set();
+  for (const v of VISITS) { const id = String(v.id), j = JSON.stringify(v); seen.add(id); if (!VMETA[id] || VMETA[id].h !== j) VMETA[id] = {upd: t, h: j}; delete VDEL[id]; }
+  for (const id of Object.keys(VMETA)) if (!seen.has(id)) { VDEL[id] = t; delete VMETA[id]; }
+  store.set("gq.vmeta", VMETA); store.set("gq.vdel", VDEL);
+}
+const saveVisits = () => { store.set("gq.visits", VISITS); stampVisits(); queueVSync(); };
+let vsyncT = null, vsyncing = false, vsyncAgain = false;
+function queueVSync(ms = 400) { if (!ON_LEDGER) return; clearTimeout(vsyncT); vsyncT = setTimeout(syncVisits, ms); }
+async function syncVisits() {
+  if (!ON_LEDGER) return;
+  if (vsyncing) { vsyncAgain = true; return; }
+  vsyncing = true;
+  try {
+    stampVisits();
+    const send = VISITS.map(v => ({id: String(v.id), upd: VMETA[String(v.id)].upd, data: v}))
+      .concat(Object.entries(VDEL).map(([id, upd]) => ({id, upd, deleted: true})));
+    const r = await api("/api/visits/sync", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({visits: send})});
+    let changed = false;
+    for (const x of r.visits) {
+      const mine = VMETA[x.id] ? VMETA[x.id].upd : (VDEL[x.id] || "");
+      if (x.upd <= mine) continue;
+      changed = true;
+      const i = VISITS.findIndex(v => String(v.id) === x.id);
+      if (x.deleted) { if (i >= 0) VISITS.splice(i, 1); delete VMETA[x.id]; VDEL[x.id] = x.upd; }
+      else if (x.data) { if (i >= 0) VISITS[i] = x.data; else VISITS.push(x.data); VMETA[x.id] = {upd: x.upd, h: JSON.stringify(x.data)}; delete VDEL[x.id]; }
+    }
+    const old = new Date(Date.now() - 90 * 864e5).toISOString();
+    for (const [id, u] of Object.entries(VDEL)) if (u < old) delete VDEL[id];
+    store.set("gq.vmeta", VMETA); store.set("gq.vdel", VDEL);
+    if (changed) { store.set("gq.visits", VISITS); renderVisits(); renderHome(); }
+  } catch (e) { /* lab PC not reachable: keep working from this device's copy, it goes up next time */ }
+  finally { vsyncing = false; if (vsyncAgain) { vsyncAgain = false; queueVSync(50); } }
+}
 
 function sums(q = Q) {
   const tests = q.tests.reduce((s, t) => s + (Number(t.price) || 0), 0);
@@ -1036,6 +1304,7 @@ function renderQuote() {
   }
   $("estTitle").textContent = E ? (E.id ? `Entry #${E.bill}` : "New entry") : Q.editing ? "Editing visit" : Q.kind === "visit" ? "Home visit" : "New quote";
   $("modeBadge").textContent = E ? (LEDGER ? LEDGER.sheet : "Ledger entry") : mode();
+  if (NATIVE()) $("estTitle").textContent = E ? "Entry total" : Q.kind === "visit" ? "Send" : "Price";
   $("lines").innerHTML = Q.tests.length ? Q.tests.map((t, i) => {
     const note = t.custom ? `<small class="chg">Not in the price list</small>`
       : (t.mrp !== null && Number(t.price) !== Number(t.mrp)) ? `<small class="chg">List price ${money(t.mrp)}</small>` : "";
@@ -1053,7 +1322,7 @@ function renderQuote() {
   if ($("quoteToo")) $("quoteToo").checked = Q.kind === "both";
   if ($("buildTitle")) { $("buildTitle").textContent = Q.entry ? (Q.entry.id ? `Edit entry #${Q.entry.bill}` : "New ledger entry") : Q.editing ? "Edit home visit"
       : {quote: "New quote", visit: "New home visit", both: "Home visit + quote"}[Q.kind] || "New quote";
-    $("buildKind").textContent = Q.entry ? (LEDGER ? LEDGER.sheet : "Ledger") : mode(); }
+    $("buildKind").textContent = Q.entry ? (LEDGER ? LEDGER.sheet : "Ledger") : ""; $("buildKind").hidden = !Q.entry; }
   renderTotals(); renderResults(); saveQuote();
   justAdded = null;
 }
@@ -1079,6 +1348,9 @@ function renderTotals() {
   else setMoney($("sbTotal"), s.total);
   $("sbSub").textContent = (n ? `${n} test${n > 1 ? "s" : ""}` : "No tests") + (Q.kind === "both" ? " + home visit" : "") + (s.disc && Q.kind !== "visit" ? " · discount" : "");
   $("sbBtn").textContent = Q.entry ? "✓ Save entry" : Q.home ? (Q.editing ? "✓ Save visit" : "＋ Add to visits") : "💬 Send quote";
+  if (NATIVE()) { const when = (Q.date === todayIso() ? "Today" : Q.date === addDays(1) ? "Tomorrow" : fmtDate(Q.date)) + (Q.time ? " " + Q.time : "");
+    $("sbBtn").textContent = Q.entry ? `✓ Save entry · ${money(s.total)}` : Q.kind === "quote" ? `💬 Send ${money(s.total)} quote`
+      : `🛵 ${Q.editing ? "Save visit" : "Add visit"} · ${Q.kind === "both" ? money(s.total) : when}`; }
   $("sumbar").hidden = (store.get("gq.tab", "quote") !== "quote") || (!n && !Q.home && !Q.entry);
 }
 $("lines").addEventListener("input", e => { const i = e.target.dataset.price; if (i !== undefined) { Q.tests[i].price = Math.max(0, Number(e.target.value) || 0); renderTotals(); saveQuote(); } });
@@ -1186,7 +1458,8 @@ function sendCollector(v) {
 }
 const vTotal = v => sums({...v, home: true}).total;
 function filteredVisits() {
-  const f = $("vfilter").value || "upcoming", t = todayIso();
+  let f = (NATIVE() && VSEG) || $("vfilter").value || "upcoming"; const t = todayIso();
+  if (f === "today") f = t; else if (f === "tomorrow") f = addDays(1);
   const sorted = [...VISITS].sort((a, b) => a.date.localeCompare(b.date) || a.added.localeCompare(b.added));
   if (f === "all") return sorted;
   if (f === "upcoming") return sorted.filter(v => v.date >= t);
@@ -1202,7 +1475,9 @@ function renderVisits() {
     days.map(d => `<option value="${d}">${d === t ? "Today" : d === addDays(1) ? "Tomorrow" : longDate(d)} (${VISITS.filter(v => v.date === d).length})</option>`).join("") +
     `<option value="all">All visits (${VISITS.length})</option>`;
   sel.value = [...sel.options].some(o => o.value === cur) ? cur : "upcoming";
+  if ($("vSub")) { $("vSub").textContent = `${upcoming} upcoming`; $("vSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.f === VSEG)); }
   const list = filteredVisits(), withAmt = $("withAmt").checked;
+  if (!list.length && NATIVE()) { $("vlist").innerHTML = `<div class="card empty">No visits here. Tap <b>＋</b> and choose <b>Home visit</b>.</div>`; return; }
   if (!list.length) { $("vlist").innerHTML = `<div class="card empty">No visits here yet. Tap <b>＋ New home visit</b> above to add one.</div>`; return; }
   let html = "", last = "";
   list.forEach((v, i) => {
@@ -1210,7 +1485,8 @@ function renderVisits() {
       html += `<div class="daygroup">${v.date === t ? "Today · " : v.date === addDays(1) ? "Tomorrow · " : ""}${longDate(v.date)} <span class="tag">${n} visit${n > 1 ? "s" : ""}</span>${v.date < t ? '<span class="tag new">past</span>' : ""}</div>`; }
     const maps = v.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}` : "";
     html += `<div class="vcard${v.date < t ? " past" : ""}" style="--i:${i}">
-      <div class="vhead"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(v.patient)}</span>${withAmt && v.kind !== "visit" ? `<span class="amt">${money(vTotal(v))}</span>` : ""}</div>
+      <div class="vhead"><span class="no">${NATIVE() ? esc(v.time || "—") : String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(v.patient)}</span>${withAmt && v.kind !== "visit" ? `<span class="amt">${money(vTotal(v))}</span>` : ""}</div>
+      ${NATIVE() ? `<div class="vsum">${v.sent ? '<span class="ok">Sent ✓✓</span> · ' : ""}${esc(v.tests.length ? v.tests.map(x => x.name).join(" · ") : "Tests to confirm")}${v.address ? " · " + esc(v.address) : ""}</div>` : ""}
       <div class="vmeta">
         <div><span class="caps" style="display:inline">When </span>${esc(longDate(v.date))}${v.time ? ", " + esc(v.time) : ""}</div>
         ${v.phone ? `<div><span class="caps" style="display:inline">Phone </span><a href="tel:${esc(v.phone)}">${esc(v.phone)}</a></div>` : ""}
@@ -1220,9 +1496,9 @@ function renderVisits() {
       ${v.notes ? `<div class="vnotes">📝 ${esc(v.notes)}</div>` : ""}
       <div class="vact"><button class="btn ghost small" data-edit="${v.id}">✎ Edit</button>
         <button class="btn ghost small${v.sent ? " sent" : ""}" data-coll="${v.id}">🛵 Send to collector<span class="ticks"><i>✓</i><i>✓</i></span></button>
-        ${v.kind !== "visit" ? `<button class="btn ghost small" data-send="${v.id}">💬 Send quote to patient</button>` : ""}
+        ${v.kind !== "visit" ? `<button class="btn ghost small" data-send="${v.id}">💬 ${NATIVE() ? "Quote to patient" : "Send quote to patient"}</button>` : ""}
         <button class="btn danger small" data-del="${v.id}">${NATIVE() ? "Hold to remove" : "Remove"}</button>
-        ${v.entry ? `<span class="tag${v.id === popVisit ? " pop" : ""}">✓ In ledger #${v.entry.bill}</span>` : ON_LEDGER && v.tests.length ? `<button class="btn ghost small" data-ventry="${v.id}">📒 Collected → add to ledger</button>` : ""}</div></div>`;
+        ${v.entry ? `<span class="tag${v.id === popVisit ? " pop" : ""}">✓ In ledger #${v.entry.bill}</span>` : ON_LEDGER && v.tests.length ? `<button class="btn ghost small" data-ventry="${v.id}">📒 ${NATIVE() ? "Add to ledger" : "Collected → add to ledger"}</button>` : ""}</div></div>`;
   });
   $("vlist").innerHTML = html; popVisit = null;
 }
@@ -1377,6 +1653,7 @@ function renderEntries() {
   $("eSub").textContent = L ? `${L.entries.length} entr${L.entries.length === 1 ? "y" : "ies"} · ${money(L.entries.reduce((s, e) => s + e.total, 0))}` : "";
   const why = entryBlocked();
   $("eNote").hidden = !why; $("eNote").textContent = why;
+  if ($("eSub2")) $("eSub2").textContent = L ? `${L.sheet} · ${L.entries.length} entr${L.entries.length === 1 ? "y" : "ies"} · ${money(L.entries.reduce((a, e) => a + e.total, 0))}` : "";
   $("eNew").disabled = !canEnter();
   if (!L && live && NATIVE()) { $("elist").innerHTML = skel(3); return; }
   if (!L) { $("elist").innerHTML = `<div class="card empty">${live ? "Loading…" : "Connect to the lab PC (Tailscale on) to see this fortnight's entries."}</div>`; return; }
@@ -1384,7 +1661,8 @@ function renderEntries() {
   let html = "", last = "";
   for (const e of L.entries) {
     if (e.date !== last) { last = e.date; const n = L.entries.filter(x => x.date === e.date).length;
-      html += `<div class="daygroup">${e.date === L.today ? "Today · " : ""}${longDate(e.date)} <span class="tag">${n} entr${n > 1 ? "ies" : "y"}</span></div>`; }
+      const ds = L.entries.filter(x => x.date === e.date).reduce((a, x) => a + x.total, 0);
+      html += `<div class="daygroup">${e.date === L.today ? "Today · " : ""}${longDate(e.date)} <span class="tag">${n} entr${n > 1 ? "ies" : "y"}${NATIVE() ? " · " + money(ds) : ""}</span></div>`; }
     html += `<div class="vcard ecard"><div class="vhead"><span class="no">#${e.bill}</span><span class="nm">${esc(e.patient)}</span><span class="amt">${money(e.total)}</span></div>
       <div class="etests">${e.lines.map(l => esc(l.test)).join(" · ")}</div>
       ${canEnter() ? `<div class="vact"><button class="btn ghost small" data-eedit="${e.id}">✎ Edit</button><button class="btn danger small" data-edel="${e.id}">Delete</button></div>` : ""}</div>`;
@@ -1468,7 +1746,7 @@ function showTab(t) {
   if (t === "home") { renderHome(); loadEntries(); }
   renderTotals();
   window.scrollTo(0, 0);
-  positionHl();
+  requestAnimationFrame(positionHl);
 }
 $("sbBtn").onclick = () => (Q.entry ? $("saveEntry") : Q.home ? $("addVisit") : $("waQuote")).click();
 $("sbInfo").onclick = () => $("estimate").scrollIntoView({behavior: "smooth", block: "start"});
@@ -1522,7 +1800,7 @@ var ICONS = {
   bike: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
   rupee: '<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/>',
   lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   unlock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
   refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
@@ -1606,9 +1884,10 @@ function burst(x, y) {
 function skel(n) { return Array.from({length: n}, (_, i) => `<div class="card"><span class="sk" style="width:${55 + (i * 13) % 30}%;height:18px"></span><span class="sk" style="width:${80 - (i * 11) % 25}%"></span><span class="sk" style="width:40%"></span></div>`).join(""); }
 function positionHl() {
   const bar = document.querySelector("nav.tabbar"), hl = bar && bar.querySelector(".hl"), on = bar && bar.querySelector("button.on[data-tab]");
-  if (!hl || !on || !NATIVE()) return;
+  if (!hl || !on || !NATIVE() || !bar.offsetWidth) return;
   hl.style.width = on.offsetWidth + "px"; hl.style.transform = `translateX(${on.offsetLeft}px)`;
 }
+if (window.ResizeObserver) new ResizeObserver(() => positionHl()).observe(document.querySelector("nav.tabbar"));
 var TAB_ORDER = ["home", "quote", "visits", "entry", "more"];
 function slideTab(from, to) {
   if (!NATIVE() || from === to) return;
@@ -1625,61 +1904,74 @@ function unlockFx() {
   }, 420);
 }
 // the ＋ on the floating bar blooms into Quote / Home visit
-function openBloom() { document.body.classList.add("blooming"); $("bloom").hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => $("bloom").classList.add("open"))); }
+function openBloom() {
+  if (document.body.classList.contains("v3")) { const r = document.querySelector("nav.tabbar").getBoundingClientRect(), o = $("bloom").querySelector(".opts");
+    o.style.setProperty("--br", Math.max(12, innerWidth - r.right) + "px"); o.style.setProperty("--bb", (innerHeight - r.top + 12) + "px"); }
+  document.body.classList.add("blooming"); $("bloom").hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => $("bloom").classList.add("open"))); }
 function closeBloom() { document.body.classList.remove("blooming"); $("bloom").classList.remove("open"); setTimeout(() => { if (!$("bloom").classList.contains("open")) $("bloom").hidden = true; }, 320); }
 function newJob(k) {
   closeBloom();
+  if (k === "entry") { if (!canEnter()) return toast(entryBlocked() || "Can't add entries right now"); return startEntry({}, true); }
   if (Q.entry) return toast("Finish or cancel the ledger entry first");
   if ((Q.tests.length || Q.patient || Q.address) && !confirm(Q.editing ? "Stop editing this visit? Changes not saved will be lost."
       : `Clear what you're working on and start a new ${k === "quote" ? "quote" : "home visit"}?`)) return;
   Q = blankQuote(k); fillForm(); patientInfo(); renderQuote(); showTab("quote");
   scrollTo({top: 0, behavior: "smooth"}); setTimeout(() => $("patient").focus(), 350);
 }
-$("fab").onclick = () => $("bloom").classList.contains("open") ? closeBloom() : openBloom();
-$("bloom").onclick = e => { const b = e.target.closest("[data-new]"); if (b) newJob(b.dataset.new); else closeBloom(); };
-if ($("quoteToo")) $("quoteToo").onchange = () => { Q.kind = $("quoteToo").checked ? "both" : "visit"; renderQuote(); };
+$("fab").onclick = () => document.body.classList.contains("blooming") ? closeBloom() : openBloom();
+$("bloom").onclick = e => { const b = e.target.closest("[data-new]"); if (b) newJob(b.dataset.new); else if (!e.target.closest(".opts")) closeBloom(); };
+if ($("quoteToo")) $("quoteToo").onchange = () => { document.body.classList.add("kindfx"); clearTimeout(window._kfx); window._kfx = setTimeout(() => document.body.classList.remove("kindfx"), 700); Q.kind = $("quoteToo").checked ? "both" : "visit"; renderQuote(); };
 $("fpBtn").onclick = () => askBio();
 /* ---------- Home tab (phone app) */
-ICONS.x = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
+ICONS.x = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'; ICONS.checks = '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>';
 ICONS.pencil2 = ICONS.pencil; ICONS.sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 function hasDraft() { return !!(Q.entry || Q.tests.length || Q.patient || Q.address); }
 function dShort(d) { return new Date(d + "T00:00").toLocaleDateString("en-IN", {day: "numeric", month: "short"}); }
 function dayDiff(a, b) { return Math.round((new Date(b + "T00:00") - new Date(a + "T00:00")) / 864e5); }
 function renderHome() {
   if (!$("homeCards")) return;
-  const h = new Date().getHours(), t = todayIso();
-  $("hGreet").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-  $("hDate").textContent = new Date().toLocaleDateString("en-IN", {weekday: "long", day: "numeric", month: "long"});
+  const h = new Date().getHours(), t = todayIso(), L = ON_LEDGER ? LEDGER : null;
+  if ($("hEye")) { $("hEye").textContent = new Date().toLocaleDateString("en-IN", {weekday: "short", day: "numeric", month: "short"}).replace(",", "");
+    $("hGreet2").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
   let html = "";
+  if (ON_LEDGER) {
+    if (L) {
+      const span = dayDiff(L.from, L.to) + 1, day = Math.min(span, dayDiff(L.from, L.today) + 1), tot = L.entries.reduce((a, e) => a + e.total, 0),
+        todaySum = L.entries.filter(e => e.date === L.today).reduce((a, e) => a + e.total, 0), n = L.entries.length;
+      html += `<div class="card hero" data-h="entry"><div class="between"><span class="eyebrow">This fortnight</span><span class="meta">${esc(dShort(L.from))} – ${esc(dShort(L.to))}</span></div>
+        <div class="big" id="heroBig" data-v="${tot}">${heroHtml(heroShown === null ? 0 : heroShown)}</div>
+        <div class="meta">${n} entr${n === 1 ? "y" : "ies"} · patient prices</div>
+        <div class="pbar"><i style="--w:${Math.round(day / span * 100)}%"></i></div>
+        <div class="between"><span class="meta">Day ${day} of ${span}</span>${todaySum ? `<span class="hchip mint"><i></i>${money(todaySum)} today</span>` : `<span class="hchip">No entries today</span>`}</div></div>`;
+    } else html += `<div class="card hero">${live ? `<span class="sk" style="width:35%"></span><span class="sk" style="width:65%;height:44px"></span><span class="sk" style="width:50%"></span>`
+      : `<span class="eyebrow">This fortnight</span><p class="meta" style="margin:8px 0 0">Connect to the lab PC (Tailscale on) to see the ledger.</p>`}</div>`;
+  }
+  const todayV = VISITS.filter(v => v.date === t).sort((a, b) => a.added.localeCompare(b.added)), sent = todayV.filter(v => v.sent).length;
+  let tiles = `<div class="tile" data-h="visits"><div class="eyebrow">Visits today</div><div class="v">${todayV.length}</div><div class="s">${todayV.length ? `${sent} sent to collector` : "None booked"}</div>${spark(Array.from({length: 7}, (_, i) => VISITS.filter(v => v.date === addDays(i)).length), "var(--cyan)")}</div>`;
+  if (L) {
+    const days = []; for (let d = L.from; d <= L.today && days.length < 31; d = nextDay(d)) days.push(L.entries.filter(e => e.date === d).reduce((a, e) => a + e.total, 0));
+    tiles += `<div class="tile" data-h="entry"><div class="eyebrow">Entries today</div><div class="v">${L.entries.filter(e => e.date === L.today).length}</div><div class="s">${L.entries.length} this fortnight</div>${spark(days, "var(--mint)")}</div>`;
+  }
+  html += `<div class="tiles${L ? "" : " one"}">${tiles}</div>`;
   if (hasDraft()) {
     const n = Q.tests.length, what = Q.entry ? "Ledger entry" : Q.editing ? "Editing visit" : mode();
     const extra = Q.kind === "visit" && !Q.entry ? (Q.date === t ? "Today" : fmtDate(Q.date)) + (Q.time ? ", " + Q.time : "") : money(sums(Q).total);
-    html += `<div class="card hcard draft"><div class="ch"><span class="bub" data-ico="pencil"></span><b>Continue where you left off</b></div>
-      <div class="meta">${esc(what)} · ${esc(Q.patient || "No name yet")} · ${n} test${n === 1 ? "" : "s"} · ${esc(extra)}</div>
+    html += `<div class="card hcard3"><div class="eyebrow">In progress</div><h3>${esc(what)} · ${esc(Q.patient || "No name yet")}</h3>
+      <div class="hint">${n} test${n === 1 ? "" : "s"} · ${esc(extra)}${Q.address ? " · " + esc(Q.address.split(",")[0]) : ""}</div>
       <div class="row2"><button class="btn" data-h="cont">Continue</button>${Q.entry ? "" : `<button class="btn ghost" data-h="discard">Discard</button>`}</div></div>`;
   }
-  const today = VISITS.filter(v => v.date === t).sort((a, b) => a.added.localeCompare(b.added)), tom = VISITS.filter(v => v.date === addDays(1)).length;
-  html += `<div class="card hcard"><div class="ch"><span class="bub" data-ico="sun"></span><b>Today's home visits</b><button class="lnk" data-h="visits">See all</button></div>`;
-  html += today.length ? today.map(v => {
+  const tom = VISITS.filter(v => v.date === addDays(1)).length;
+  html += `<div class="card hcard3"><div class="between" style="margin-bottom:6px"><h3 style="margin:0">Today's visits</h3><button class="lnk" data-h="visits">All ›</button></div>`;
+  html += todayV.length ? todayV.map(v => {
       const area = (v.address || "").split(",").map(x => x.trim()).filter(Boolean).pop() || "";
       const tests = v.tests.length ? (v.tests.length === 1 ? v.tests[0].name : `${v.tests.length} tests`) : "Tests to confirm";
-      return `<div class="vrow" data-h="visits"><span class="tm">${esc(v.time || "Any time")}</span><div class="who"><b>${esc(v.patient)}</b><small>${esc(tests)}${area ? " · " + esc(area) : ""}</small></div><span class="tk${v.sent ? " on" : ""}">${v.sent ? "✓✓" : "✓"}</span></div>`;
-    }).join("") + `<button class="btn" data-h="sendlist" style="width:100%;margin-top:10px">🛵 Send today's list to collector</button>`
-    : `<p class="sub2" style="margin:0">No home visits today. Tap <b>＋</b> → <b>Home visit</b> to add one.</p>`;
-  html += `<div class="foot">Tomorrow: ${tom ? `${tom} visit${tom > 1 ? "s" : ""}` : "none yet"}</div></div>`;
-  if (ON_LEDGER) {
-    const L = LEDGER;
-    html += `<div class="card hcard"><div class="ch"><span class="bub" data-ico="book"></span><b>${esc(L ? L.sheet : "This fortnight")}</b><button class="lnk" data-h="entry">Entries</button></div>`;
-    if (L) {
-      const span = dayDiff(L.from, L.to) + 1, day = Math.min(span, dayDiff(L.from, L.today) + 1);
-      html += `<div class="big">${money(L.entries.reduce((s, e) => s + e.total, 0))}</div>
-        <div class="sub2">${L.entries.length} entr${L.entries.length === 1 ? "y" : "ies"} this fortnight (patient prices)</div>
-        <div class="pbar"><i style="--w:${Math.round(day / span * 100)}%"></i></div>
-        <div class="split"><span>${esc(dShort(L.from))}</span><span>Day ${day} of ${span}</span><span>${esc(dShort(L.to))}</span></div>`;
-    } else html += live ? `<span class="sk" style="width:50%;height:26px"></span><span class="sk" style="width:80%"></span>` : `<p class="sub2" style="margin:0">Connect to the lab PC (Tailscale on) to see this fortnight's ledger.</p>`;
-    html += `</div>`;
-  }
+      return `<div class="mini" data-h="visits"><span class="tm">${esc(v.time || "Any time")}</span><div class="nm"><b>${esc(v.patient)}</b><small>${esc(tests)}${area ? " · " + esc(area) : ""}</small></div>${v.sent ? `<span class="hchip cyan"><span data-ico="checks"></span>Sent</span>` : `<span class="hchip amber">Not sent</span>`}</div>`;
+    }).join("") + `<button class="btn" data-h="sendlist" style="width:100%;margin-top:12px;min-height:48px">🛵 Send today's list</button>`
+    : `<p class="hint" style="margin:4px 0 0">No home visits today. Tap <b>＋</b> and choose <b>Home visit</b>.</p>`;
+  html += `<div class="hfoot" style="margin:12px 0 0">Tomorrow: ${tom ? `${tom} visit${tom > 1 ? "s" : ""}` : "none yet"}</div></div>`;
+  html += `<p class="hfoot">Patient prices (MRP) only.</p>`;
   $("homeCards").innerHTML = html;
+  const hb = $("heroBig"); if (hb) { const v = Number(hb.dataset.v); if (heroShown !== v) { countUp(hb, heroShown || 0, v); heroShown = v; } }
 }
 $("homeCards").addEventListener("click", e => {
   const b = e.target.closest("[data-h]"); if (!b) return;
@@ -1689,12 +1981,98 @@ $("homeCards").addEventListener("click", e => {
   else if (a === "entry") showTab("entry");
   else if (a === "discard") { if (confirm("Discard what you were working on?")) { Q = blankQuote(); fillForm(); patientInfo(); renderQuote(); renderHome(); } }
   else if (a === "sendlist") {
-    renderVisits(); const sel = $("vfilter"), cur = sel.value; sel.value = todayIso();
+    renderVisits(); const sel = $("vfilter"), cur = sel.value, keep = VSEG; sel.value = todayIso(); VSEG = "today";
     try { openWhatsApp(listText(), collectorPhone()); } catch (err) { toast(err.message); }
-    sel.value = cur;
+    sel.value = cur; VSEG = keep;
   }
 });
 $("buildClose").onclick = () => showTab("home");
+/* ================= v3: BP Sync look (phone app only) */
+ICONS.gear = '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>';
+ICONS.share = '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>';
+var VSEG = "upcoming", heroShown = null;
+function nextDay(d) { const x = new Date(d + "T00:00"); x.setDate(x.getDate() + 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; }
+function heroHtml(n) { return "₹<b>" + Math.round(n).toLocaleString("en-IN") + "</b>"; }
+function countUp(el, from, to, ms = 900) {
+  const t0 = performance.now();
+  (function f(t) { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.innerHTML = heroHtml(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
+function spark(vals, color) {
+  if (vals.length < 2 || !vals.some(Boolean)) return "";
+  const W = 130, H = 30, max = Math.max(...vals), min = Math.min(...vals), r = (max - min) || 1;
+  const pts = vals.map((v, i) => [i * W / (vals.length - 1), H - 4 - (v - min) / r * (H - 8)]), e = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}"><path d="${pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ")}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3.2" fill="${color}"/></svg>`;
+}
+function islandSet(html) {
+  const i = $("island"); if (!i) return;
+  const w0 = i.offsetWidth; i.style.width = "auto"; i.innerHTML = `<span class="in">${html}</span>`;
+  const w1 = i.offsetWidth; if (!w0 || !w1 || w0 === w1) return;
+  i.style.width = w0 + "px"; void i.offsetWidth; i.style.width = w1 + "px";
+  clearTimeout(i._t); i._t = setTimeout(() => { i.style.width = ""; }, 500);   // back to its natural size once the morph is done
+}
+function syncIsland() {
+  const i = $("island"); if (!i || i.dataset.busy) return;
+  const [a, ...b] = $("statusText").textContent.split(" · "), dc = $("statusDot").className.replace("dot", "").trim();
+  islandSet(`<span class="idot ${dc}"></span>${esc(a)}${b.length ? ` <small>· ${esc(b.join(" · "))}</small>` : ""}`);
+}
+if (NATIVE()) {
+  document.body.classList.add("v3");
+  // page titles in place of the app bar
+  $("tab-home").querySelector(".hello").outerHTML = `<div class="ptop"><div class="t"><div class="eyebrow" id="hEye"></div><h1 id="hGreet2"></h1></div><button class="ib" id="hGear" aria-label="Settings"><span data-ico="gear"></span></button></div>
+    <div class="islandrow"><button class="island" id="island" title="Tap to refresh prices and patients"><span class="in"><span class="idot"></span>Loading…</span></button></div>`;
+  $("hGear").onclick = () => showTab("more");
+  $("tab-visits").insertAdjacentHTML("afterbegin", `<div class="ptop"><div class="t"><h1>Visits</h1><div class="sub" id="vSub"></div></div><button class="ib" id="vShare" aria-label="Send the list on WhatsApp"><span data-ico="share"></span></button></div>
+    <div class="seg" id="vSeg"><button data-f="upcoming">Upcoming</button><button data-f="today">Today</button><button data-f="tomorrow">Tomorrow</button><button data-f="all">All</button></div>`);
+  $("vShare").onclick = () => $("waList").click();
+  $("vSeg").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { VSEG = b.dataset.f; renderVisits(); } };
+  $("tab-entry").insertAdjacentHTML("afterbegin", `<div class="ptop"><div class="t"><h1>Entries</h1><div class="sub" id="eSub2"></div></div><button class="ib" id="eRef2" aria-label="Refresh"><span data-ico="refresh"></span></button></div>`);
+  $("eRef2").onclick = () => $("eRefresh").click();
+  $("tab-entry").querySelector(".ptop").after($("eNote"));
+  $("tab-more").insertAdjacentHTML("afterbegin", `<div class="ptop"><div class="t"><h1>Settings</h1><div class="sub">GHS Quote on this phone</div></div></div>`);
+  // bottom bar: labels that grow on the active tab; ＋ on its own
+  document.querySelectorAll("nav.tabbar button[data-tab]").forEach(b => {
+    const t = [...b.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.trim());
+    if (t) { const s = document.createElement("span"); s.className = "lbl"; s.textContent = b.dataset.tab === "more" ? "Settings" : t.nodeValue.trim(); t.replaceWith(s); }
+  });
+  $("fab").closest("nav").appendChild($("fab"));
+  // ＋ sheet
+  const opts = $("bloom").querySelector(".opts");
+  if (ON_LEDGER) opts.insertAdjacentHTML("beforeend", `<button data-new="entry"><span data-ico="book"></span><b>Ledger entry</b><small>Straight into this fortnight's sheet</small></button>`);
+  // island = live status; tap to refresh
+  new MutationObserver(syncIsland).observe($("statusText"), {childList: true, characterData: true, subtree: true});
+  new MutationObserver(syncIsland).observe($("statusDot"), {attributes: true});
+  $("island").onclick = async () => {
+    const i = $("island"); if (i.dataset.busy) return;
+    islandSet(`<span data-ico="refresh"></span>Refreshing <span class="prog"><i></i></span>`); i.dataset.busy = 1;
+    await loadData();
+    islandSet(live ? `<span class="idot"></span>Up to date <small>· just now</small>` : `<span class="idot off"></span>Lab PC not reachable`);
+    setTimeout(() => { delete i.dataset.busy; syncIsland(); }, 2400);
+  };
+  syncIsland();
+  // phone back gesture: closes the ＋ list, or goes back to Home from any other screen (Home → leaves the app, as before)
+  let popping = false, lastTab = "home";
+  const baseShow = showTab, baseOpen = openBloom, baseClose = closeBloom, hs = () => history.state && history.state.ghs;
+  const sync = () => {
+    if (hs() === "bloom" && !document.body.classList.contains("blooming")) { popping = true; return history.back(); }
+    if (lastTab !== "home" && hs() !== "away" && hs() !== "bloom") history.pushState({ghs: "away"}, "");
+    else if (lastTab === "home" && hs() === "away") { popping = true; history.back(); }
+  };
+  showTab = function (t) { baseShow(t); lastTab = t; if (!popping) sync(); };
+  openBloom = function () { baseOpen(); if (!popping && hs() !== "bloom") history.pushState({ghs: "bloom"}, ""); };
+  closeBloom = function () { baseClose(); if (!popping && hs() === "bloom") { popping = true; history.back(); } };
+  addEventListener("popstate", () => {
+    if (popping) { popping = false; return sync(); }
+    if (document.body.classList.contains("blooming")) baseClose();
+    else if (lastTab !== "home") { baseShow("home"); lastTab = "home"; }
+    sync();
+  });
+  // tap a visit or entry to open its details and buttons
+  ["vlist", "elist"].forEach(id => $(id).addEventListener("click", e => {
+    if (e.target.closest("button,a,input,select,label")) return;
+    const c = e.target.closest(".vcard"); if (c) c.classList.toggle("open");
+  }));
+}
+
 
 document.addEventListener("click", e => { lastBtn = e.target.closest("button"); }, true);
 // hold to remove a visit
@@ -1772,7 +2150,7 @@ $("wipeBtn").onclick = () => {
   wipeDevice();
 };
 function wipeDevice() {
-  try { ["gq.data", "gq.visits", "gq.quote", "gq.pin", "gq.tab", "gq.pinAsked"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { ["gq.data", "gq.visits", "gq.vmeta", "gq.vdel", "gq.quote", "gq.pin", "gq.tab", "gq.pinAsked"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   location.reload();
 }
 
@@ -1902,7 +2280,13 @@ $("connSave").onclick = async () => {
 };
 function renderAll() { fillForm(); renderQuote(); patientInfo(); renderVisits(); }
 // another tab or window changed the visit list: pick it up
-window.addEventListener("storage", e => { if (e.key === "gq.visits") { VISITS = store.get("gq.visits", []); renderVisits(); } });
+window.addEventListener("storage", e => { if (e.key === "gq.visits") { VISITS = store.get("gq.visits", []); VMETA = store.get("gq.vmeta", {}); VDEL = store.get("gq.vdel", {}); renderVisits(); renderHome(); } });
+// shared visit list: on open, when the app comes back to the front, and every 30 s while it is showing
+if (ON_LEDGER) {
+  syncVisits();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncVisits(); });
+  setInterval(() => { if (!document.hidden) syncVisits(); }, 30000);
+}
 // refresh prices and names when the app comes back to the front after a couple of minutes
 var lastLoad = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && $("lock").hidden && Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } });
