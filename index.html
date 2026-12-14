@@ -232,6 +232,24 @@ body.native #lockBio{font-size:16px}
 /* keyboard open: bottom bars out of the way */
 body.app.kbd .tabbar,body.app.kbd .sumbar{display:none!important}
 body.app.kbd main{padding-bottom:24px}
+details.help{border-top:1px solid rgba(13,32,26,.08);padding:2px 0}
+details.help summary{cursor:pointer;font-weight:800;padding:11px 0;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.help summary::-webkit-details-marker{display:none}
+details.help summary::after{content:"›";font-size:20px;line-height:1;color:var(--muted);transition:transform .15s}
+details.help[open] summary::after{transform:rotate(90deg)}
+details.help ol{margin:0 0 12px;padding-left:22px;display:grid;gap:7px;font-size:14.5px;line-height:1.45}
+/* what is being made: quote / home visit / both */
+.kindbar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border-radius:14px;padding:4px;margin:0 0 14px;box-shadow:0 1px 3px rgba(13,32,26,.08)}
+.kindbar button{border:0;background:transparent;border-radius:10px;padding:10px 4px;font:800 13.5px/1.2 "Segoe UI",system-ui,Roboto,sans-serif;color:#3c5a50;cursor:pointer}
+.kindbar button small{display:block;font-weight:600;font-size:11px;opacity:.75;margin-top:2px}
+.kindbar button.on{background:#1d6f5c;color:#fff}
+body.entrymode .kindbar{display:none}
+#homeOpt .switch{display:none}
+body.kind-visit #patOpt,body.kind-both #patOpt{display:none}
+body.kind-quote #homeOpt,body.kind-quote #visitCard,body.kind-quote #sendCollector{display:none!important}
+body.kind-visit #discOpt,body.kind-visit .totals,body.kind-visit #waQuote,body.kind-visit #imgQuote,body.kind-visit #copyQuote,body.kind-visit #feeHint,body.kind-visit .line input{display:none!important}
+body.kind-visit .line{grid-template-columns:22px minmax(0,1fr) 34px}
+body.native #sendCollector{grid-column:1/-1}
 body.native .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 /* ---------- ledger entries (Entry tab, and the builder in entry mode) */
 #saveEntry{display:none}
@@ -246,8 +264,225 @@ body.entrymode #imgQuote,body.entrymode #copyQuote,body.entrymode #toEntry,body.
 .ehead-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .enote{margin:8px 0 0;padding:8px 11px;border-radius:10px;background:#fff3d6;color:#5a3b00;font-size:13px;font-weight:600}
 body.native #saveEntry{grid-column:1/-1}
-body.native .tabbar{grid-template-columns:repeat(4,1fr)}
+body.app .tabbar{grid-template-columns:repeat(4,1fr)}
 body.native .tabbar .ti{width:52px}
+/* ================= phone app 2.0: colours, pills, floating bar, icons and motion (body.native only) */
+body.native{--bg:#f3f5f4;--ink:#0d1412;--muted:#66726d;--hair:rgba(13,20,18,.08);--tint:#e5f3ec;--deep:#0f4d39;
+  --t-quick:160ms;--t-base:260ms;--t-slow:420ms;--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-io:cubic-bezier(.65,0,.35,1);
+  interpolate-size:allow-keywords;background:var(--bg);color:var(--ink)}
+body.native .ic{display:inline-flex;width:1.15em;height:1.15em;margin-right:.42em;vertical-align:-.2em;flex:none}
+body.native .ic svg{width:100%;height:100%}
+body.native .btn .ic{margin-right:.1em}
+body.native .kindbar,body.native #appNew{display:none}
+/* header: deep green with a slow lagoon glow */
+body.native header{background:var(--deep);overflow:hidden;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+body.native header::before,body.native header::after{content:"";position:absolute;z-index:-1;width:230px;height:230px;border-radius:50%;filter:blur(40px);pointer-events:none}
+body.native header::before{background:#2dd4bf;opacity:.5;left:-80px;top:-110px;animation:glowA 14s var(--ease-io) infinite alternate}
+body.native header::after{background:#38bdf8;opacity:.32;right:-90px;top:-100px;animation:glowB 18s var(--ease-io) infinite alternate}
+@keyframes glowA{to{transform:translate(90px,30px) scale(1.2)}}
+@keyframes glowB{to{transform:translate(-70px,40px) scale(1.15)}}
+body.native #statusPill{background:rgba(255,255,255,.12)}
+body.native #statusDot:not(.off):not(.err){animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(94,240,176,.7)}70%,100%{box-shadow:0 0 0 8px rgba(94,240,176,0)}}
+/* cards and pills */
+body.native .card,body.native .vcard,body.native .empty{border-radius:24px;box-shadow:0 0 0 1px var(--hair),0 6px 20px rgba(13,40,30,.05)}
+body.native .totals{border-radius:20px;background:#f1f6f3}
+body.native .btn{border-radius:999px;background:var(--deep);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  transition:transform var(--t-quick) var(--ease-out),background var(--t-base),color var(--t-base)}
+body.native .btn:active{transform:scale(.96)}
+body.native .btn.ghost{background:var(--tint);color:var(--deep)}
+body.native .btn.danger{background:#fdecef;color:var(--bad)}
+body.native input:not([type=checkbox]):not([type=radio]),body.native select{border-radius:999px}
+body.native textarea{border-radius:22px}
+body.native .line input{border-radius:999px;text-align:center}
+body.native .chip,body.native .tag,body.native .stepper .btn{border-radius:999px}
+body.native .res.active{border-radius:999px}
+body.native .entrybar{border-left:0;box-shadow:0 0 0 2px #f3c56b,0 6px 20px rgba(13,40,30,.05)}
+/* floating tab bar with a centre ＋ */
+.fab,.tabbar .hl,.bloom{display:none}
+body.native .tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:999px;padding:6px;
+  grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 0 0 1px var(--hair),0 14px 34px rgba(8,30,22,.18)}
+body.native .tabbar .hl{display:block;position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:var(--tint);
+  transition:transform var(--t-slow) var(--ease-spring),width var(--t-slow) var(--ease-spring)}
+body.native .tabbar button{z-index:1;padding:5px 0}
+body.native .tabbar button.on .ti{background:transparent}
+body.native .tabbar .ti svg{transition:transform var(--t-slow) var(--ease-spring)}
+body.native .tabbar button.on .ti svg{transform:translateY(-1px) scale(1.1)}
+body.native nav.tabbar button .count.bump{animation:badgePop 520ms var(--ease-spring)}
+@keyframes badgePop{0%{transform:translate(8px,-8px) scale(.3)}100%{transform:none}}
+body.native .tabbar .fab{display:grid;place-items:center;width:58px;height:58px;margin:-22px auto 0;border-radius:50%;border:0;color:#fff;cursor:pointer;z-index:2;
+  background:linear-gradient(150deg,#22a07a,#0f4d39);box-shadow:0 10px 22px rgba(15,77,57,.45),0 0 0 5px rgba(255,255,255,.95);transition:transform var(--t-quick) var(--ease-out)}
+body.native .tabbar .fab:active{transform:scale(.92)}
+body.native .tabbar .fab .ic{width:28px;height:28px;margin:0;transition:transform var(--t-slow) var(--ease-spring)}
+body.blooming .fab .ic{transform:rotate(135deg)}
+body.native .bloom:not([hidden]){display:block;position:fixed;inset:0;z-index:30;background:rgba(10,22,18,.38);backdrop-filter:blur(4px);opacity:0;transition:opacity var(--t-base)}
+body.native .bloom.open{opacity:1}
+body.blooming .tabbar{z-index:31}
+body.blooming .sumbar{opacity:0;pointer-events:none}
+.bloom .opts{position:absolute;left:0;right:0;bottom:calc(104px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;padding:0 16px}
+.bloom .opts button{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px 16px;border:0;border-radius:30px;background:#fff;color:var(--ink);
+  font:inherit;cursor:pointer;box-shadow:0 18px 40px rgba(8,30,22,.25);opacity:0;transform:translate(var(--dx),80px) scale(.3);
+  transition:transform var(--t-slow) var(--ease-spring),opacity var(--t-base)}
+.bloom .opts button:nth-child(1){--dx:60px}.bloom .opts button:nth-child(2){--dx:-60px}
+.bloom.open .opts button{opacity:1;transform:none}
+.bloom.open .opts button:nth-child(2){transition-delay:45ms}
+.bloom .opts button:active{transform:scale(.96)}
+.bloom .opts b{font-size:16px}
+.bloom .opts small{color:var(--muted);font-size:12px;font-weight:600}
+.bloom .opts [data-ico]{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--tint);color:var(--deep);margin-bottom:6px}
+.bloom .opts [data-ico] .ic{width:26px;height:26px;margin:0}
+/* floating total bar */
+body.native .sumbar:not([hidden]){left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));border-radius:999px;padding:8px 8px 8px 22px;
+  background:rgba(13,26,21,.92);backdrop-filter:blur(14px);box-shadow:0 14px 32px rgba(8,30,22,.35);animation:barIn var(--t-slow) var(--ease-spring);
+  transition:opacity var(--t-base)}
+@keyframes barIn{from{transform:translateY(60px) scale(.9);opacity:0}}
+body.native .sumbar .btn{background:#fff;color:var(--deep);min-height:46px;padding:0 18px}
+body.native main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+body.native .toast{bottom:calc(168px + env(safe-area-inset-bottom));border-radius:999px;transform:translate(-50%,20px) scale(.92);
+  transition:transform var(--t-slow) var(--ease-spring),opacity var(--t-base)}
+body.native .toast.show{transform:translate(-50%,0) scale(1)}
+/* home visit: "also send a quote" toggle */
+body.native #quoteTooRow{border-top:1px solid var(--hair);margin:6px 0 4px;padding:12px 0}
+/* number ticker */
+.tick{display:inline-flex!important;overflow:hidden;height:1.2em;line-height:1.2em;vertical-align:bottom;font-variant-numeric:tabular-nums}
+.sumbar .si b.tick{display:flex!important;width:max-content}
+.tick .col{display:flex;flex-direction:column;transition:transform var(--t-slow) var(--ease-spring)}
+.tick .col>span,.tick .ch{display:block;height:1.2em;line-height:1.2em}
+.tick .ch{animation:chIn var(--t-base) var(--ease-out)}
+@keyframes chIn{from{opacity:0;transform:translateY(40%)}}
+body.native #testCount.pop,body.native .tag.pop{animation:pop var(--t-slow) var(--ease-spring)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* tests: chips tick on, lines drop in and fold away */
+body.native .chip{transition:background var(--t-base),color var(--t-base),border-color var(--t-base),transform var(--t-quick) var(--ease-out)}
+body.native .chip:active{transform:scale(.94)}
+body.native .chip .ic{width:1em;height:1em;margin-right:.3em}
+body.native .chip.just{animation:pop var(--t-slow) var(--ease-spring)}
+body.native .line.enter{animation:lineIn var(--t-slow) var(--ease-out)}
+@keyframes lineIn{from{opacity:0;transform:translateY(-8px) scale(.98);filter:blur(4px)}}
+body.native .line.out{animation:lineOut 200ms var(--ease-io) forwards}
+@keyframes lineOut{to{opacity:0;transform:translateX(24px);filter:blur(3px)}}
+/* sections fold open and shut (card resize + blur crossfade) */
+body.native #visitCard,body.native .totals{overflow:clip;transition:opacity var(--t-base),filter var(--t-base),height var(--t-slow) var(--ease-out),
+  padding var(--t-slow) var(--ease-out),margin var(--t-slow) var(--ease-out),display var(--t-slow) allow-discrete}
+body.native #discOpt,body.native #waQuote,body.native #imgQuote,body.native #copyQuote,body.native #sendCollector{
+  transition:opacity var(--t-base),filter var(--t-base),transform var(--t-base) var(--ease-out),display var(--t-base) allow-discrete}
+@starting-style{
+  body.native #visitCard,body.native .totals{opacity:0;filter:blur(6px);height:0;padding-block:0;margin-block:0}
+  body.native #discOpt,body.native #waQuote,body.native #imgQuote,body.native #copyQuote,body.native #sendCollector{opacity:0;filter:blur(4px);transform:translateY(-6px)}
+}
+body.native.kind-quote #visitCard,body.native.kind-visit .totals{opacity:0;filter:blur(6px);height:0;padding-block:0;margin-block:0}
+body.native.kind-visit #discOpt,body.native.kind-visit #waQuote,body.native.kind-visit #imgQuote,body.native.kind-visit #copyQuote,body.native.kind-quote #sendCollector{opacity:0;filter:blur(4px);transform:translateY(-6px)}
+/* send: the icon flies off; copy: turns into a tick */
+body.native .fly .ic:first-child{animation:planeFly 900ms var(--ease-io)}
+@keyframes planeFly{40%{transform:translate(26px,-14px) rotate(-18deg);opacity:0}41%{transform:translate(-18px,8px);opacity:0}100%{transform:none;opacity:1}}
+body.native .btn.flashed{background:#14935f!important;color:#fff!important}
+body.native .btn.flashed .ic{animation:pop var(--t-slow) var(--ease-spring)}
+/* visits: cards rise in turn, ticks, hold to remove */
+body.native #vlist .vcard{animation:cardIn var(--t-slow) var(--ease-out) both;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98);filter:blur(4px)}}
+body.native #vlist .vcard.gone{animation:cardOut 380ms var(--ease-io) forwards}
+@keyframes cardOut{to{opacity:0;transform:translateX(-110%)}}
+.ticks{display:none}
+body.native .ticks{display:inline-flex;width:0;overflow:hidden;margin-left:4px;transition:width var(--t-base) var(--ease-out)}
+body.native .sending .ticks,body.native .sent .ticks{width:24px}
+body.native .ticks i{font-style:normal;display:inline-flex;transition:transform var(--t-base) var(--ease-spring),color var(--t-base)}
+body.native .ticks i .ic{margin:0;width:15px;height:15px}
+body.native .ticks i+i{margin-left:-9px;transform:scale(0)}
+body.native .sent .ticks i+i{transform:none}
+body.native .sent .ticks i{color:#2b8be6}
+body.native [data-del]{position:relative;overflow:hidden}
+body.native [data-del]::before{content:"";position:absolute;inset:0;background:rgba(194,51,77,.2);transform:scaleX(0);transform-origin:left;pointer-events:none}
+body.native [data-del].holding::before{transform:scaleX(1);transition:transform 900ms linear}
+/* confetti */
+.burst{position:fixed;pointer-events:none;z-index:99}
+.burst i{position:absolute;width:7px;height:7px;border-radius:2px;animation:burst 850ms var(--ease-out) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+/* loading shimmer */
+.sk{position:relative;overflow:hidden;background:#e7eeea;border-radius:999px;display:block;height:14px;margin:8px 0}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:shim 1.1s infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+/* tabs slide in from the side they are on */
+body.native .tin-r{animation:tinR var(--t-slow) var(--ease-out)}
+body.native .tin-l{animation:tinL var(--t-slow) var(--ease-out)}
+@keyframes tinR{from{opacity:0;transform:translateX(28px);filter:blur(4px)}}
+@keyframes tinL{from{opacity:0;transform:translateX(-28px);filter:blur(4px)}}
+/* unlock */
+.fpwrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px}
+.fpwrap small{opacity:.8;font-size:13px}
+.fp{position:relative;width:96px;height:96px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background var(--t-base,.26s)}
+.fp::before,.fp::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.35);animation:ring 2.2s var(--ease-out,ease-out) infinite}
+.fp::after{animation-delay:1.1s}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}
+.fp .fpi,.fp .okc{grid-area:1/1;display:grid;transition:transform var(--t-slow,.42s) var(--ease-spring,ease),opacity var(--t-base,.26s)}
+body.native .fp .ic{width:48px;height:48px;margin:0}
+.fp .fpi .ic svg{stroke-width:1.6}
+.fp .okc{transform:scale(0)}
+#lock.ok .fp{background:#14935f}
+#lock.ok .fp::before,#lock.ok .fp::after{animation:none;opacity:0}
+#lock.ok .fp .fpi{transform:scale(0);opacity:0}
+#lock.ok .fp .okc{transform:scale(1)}
+body.native #lock:not([hidden]){animation:lockIn var(--t-slow) var(--ease-out)}
+@keyframes lockIn{from{opacity:0}}
+body.native #lock.opening{opacity:0;transform:scale(1.08);filter:blur(10px);transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out),filter var(--t-slow)}
+body.native main.revealing{animation:revealIn 480ms var(--ease-out)}
+@keyframes revealIn{from{opacity:0;transform:scale(.97);filter:blur(8px)}}
+@media (prefers-reduced-motion:reduce){body.native *,body.native *::before,body.native *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+/* ---------- v2: tidy floating bar, Home tab, builder opened from ＋ */
+#tab-home,.buildhead{display:none}
+body.native #tab-home:not([hidden]){display:block}
+body.native nav.tabbar [data-tab=quote]{display:none}
+body.native .tabbar{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:64px;padding:8px;border-radius:32px;
+  grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;background:rgba(255,255,255,.93)}
+body.native .tabbar .hl{top:8px;bottom:auto;height:48px;border-radius:24px}
+body.native .tabbar button[data-tab]{height:48px;padding:0;gap:2px;justify-content:center;border-radius:24px;font-size:11px}
+body.native .tabbar .ti{width:auto;height:auto;background:transparent!important}
+body.native .tabbar .ti svg{width:21px;height:21px}
+body.native .tabbar button.on .ti svg{transform:scale(1.08)}
+body.native .tabbar .fab{width:48px;height:48px;margin:0 auto;border-radius:24px;background:var(--deep);box-shadow:0 6px 16px rgba(15,77,57,.35)}
+body.native .tabbar .fab .ic{width:24px;height:24px}
+body.blooming .tabbar .fab{background:#10231c}
+body.native nav.tabbar button .count{top:3px;left:calc(50% + 5px);box-shadow:0 0 0 2px #fff}
+.bloom .opts{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+/* home */
+body.native .hello{margin:-12px -12px 14px;padding:2px 20px 24px;background:var(--deep);color:#fff;border-radius:0 0 28px 28px}
+body.native .hello small{opacity:.75;font-size:13px}
+body.native .hello h1{margin:2px 0 0;font-size:24px;letter-spacing:-.01em;color:#fff}
+.hcard .ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hcard .bub{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--deep);display:grid;place-items:center;flex:none}
+.hcard .bub .ic{margin:0}
+.hcard .ch b{flex:1;font-size:16px}
+.hcard .lnk{border:0;background:none;font:inherit;font-size:13px;font-weight:800;color:var(--deep);cursor:pointer;padding:6px 4px}
+.hcard .row2{display:flex;gap:8px}.hcard .row2 .btn{flex:1}
+body.native .hcard.draft{background:linear-gradient(135deg,#0f4d39,#1b7a5c);color:#fff}
+.hcard.draft .bub{background:rgba(255,255,255,.15);color:#fff}
+.hcard.draft .meta{font-size:13.5px;opacity:.88;margin:-4px 0 12px 46px}
+body.native .hcard.draft .btn{background:#fff;color:var(--deep)}
+body.native .hcard.draft .btn.ghost{background:rgba(255,255,255,.15);color:#fff}
+.vrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--hair);cursor:pointer}
+.vrow:first-of-type{border-top:0}
+.vrow .tm{min-width:66px;text-align:center;font-weight:800;font-size:12.5px;background:var(--tint);color:var(--deep);border-radius:999px;padding:6px 8px}
+.vrow .who{flex:1;min-width:0}.vrow .who b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .who small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .tk{color:#b8c2be;font-weight:900;letter-spacing:-3px}.vrow .tk.on{color:#2b8be6}
+.hcard .foot{margin-top:10px;font-size:13px;color:var(--muted)}
+.hcard .big{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.hcard .sub2{color:var(--muted);font-size:13px}
+.hcard .pbar{height:8px;border-radius:999px;background:#e7eeea;overflow:hidden;margin:12px 0 6px}
+.hcard .pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#22a07a,#2dd4bf);animation:pfill 900ms var(--ease-out) 150ms forwards}
+@keyframes pfill{to{width:var(--w)}}
+.hcard .split{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+/* builder as its own screen */
+body.native.building header,body.native.building nav.tabbar{display:none!important}
+body.native.building .sumbar:not([hidden]){bottom:calc(14px + env(safe-area-inset-bottom))}
+body.native.building .buildhead{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:12;margin:-12px -12px 12px;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:var(--deep);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.buildhead button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.buildhead button .ic{margin:0}
+.buildhead b{flex:1;font-size:18px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buildhead .kt{font-size:12px;font-weight:800;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.14);white-space:nowrap}
+body.native #tab-quote.sheetin{animation:sheetUp var(--t-slow) var(--ease-out)}
+@keyframes sheetUp{from{opacity:0;transform:translateY(48px)}}
 /* ---------- PIN lock */
 body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visibility:hidden}
 #lock{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#fff;text-align:center;
@@ -300,13 +535,25 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
 </header>
 
 <main>
+<!-- ================= HOME (phone app only) ================= -->
+<section id="tab-home" hidden>
+  <div class="hello"><small id="hGreet"></small><h1 id="hDate"></h1></div>
+  <div id="homeCards"></div>
+</section>
+
 <!-- ================= QUOTE ================= -->
 <section id="tab-quote">
+<div class="buildhead"><button id="buildClose" aria-label="Close"><span data-ico="x"></span></button><b id="buildTitle">New quote</b><span class="kt" id="buildKind">Quote</span></div>
 <div class="card entrybar" id="entryBar" hidden>
   <div class="eb-top"><b id="ebTitle">📒 New ledger entry</b><button class="btn ghost small" id="ebCancel">Cancel</button></div>
   <div class="row"><div style="max-width:220px"><label for="ebDate">Entry date</label><input type="date" id="ebDate"></div></div>
   <div class="quick"><button class="chip" data-eday="0">Today</button><button class="chip" data-eday="-1">Yesterday</button></div>
   <p class="hint" id="ebHint" style="margin:8px 0 0"></p>
+</div>
+<div class="kindbar" id="kindBar" role="tablist" aria-label="What are you making?">
+  <button data-kind="quote">💰 Quote<small>amount only</small></button>
+  <button data-kind="visit">🏠 Home visit<small>for the collector</small></button>
+  <button data-kind="both">💰🏠 Both<small>quote + visit</small></button>
 </div>
 <div class="grid2">
   <div class="card">
@@ -368,6 +615,7 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
 
     <div class="actions">
       <button class="btn main" id="addVisit" hidden>＋ Add to visit list</button>
+      <button class="btn" id="sendCollector">🛵 Add &amp; send to collector</button>
       <button class="btn main" id="saveEntry">✓ Save entry</button>
       <button class="btn" id="waQuote">💬 Send quote on WhatsApp</button>
       <button class="btn ghost" id="imgQuote">🖼 Share quote image</button>
@@ -383,6 +631,7 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
 <section id="tab-visits" hidden>
   <div class="card">
     <h2>🏠 Home visit list</h2>
+    <button class="btn main" id="newVisit" style="width:100%;margin:0 0 12px">＋ New home visit</button>
     <div class="vtools">
       <select id="vfilter" style="width:auto;min-width:170px" aria-label="Which visits"></select>
       <label style="margin:0;display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:700">
@@ -418,6 +667,42 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
     <h2>📲 Install as an app</h2>
     <p class="hint" id="installHint" style="margin:0">Adds a GHS Quote icon to your home screen. It opens full screen and works without a connection.</p>
     <div class="stack"><button class="btn" id="installBtn" hidden>Install app</button></div>
+  </div>
+  <div class="card" id="helpCard">
+    <h2>❓ How to use</h2>
+    <p class="hint" style="margin:0 0 8px"><b>Home</b> shows what you were working on, today's home visits and this fortnight's ledger. Tap the green <b>＋</b> in the bottom bar and choose <b>Quote</b> or <b>Home visit</b> (on the PC, use the switch at the top of the Quote tab). Tap a heading to see the steps.</p>
+    <details class="help"><summary>💰 Give a quote (amount only)</summary><ol>
+      <li>Tap the green <b>＋</b>, then <b>Quote</b>.</li>
+      <li>Patient name and WhatsApp number are optional. With a number, the quote opens that patient's chat.</li>
+      <li>Search or tap the tests. Change a price if needed and add a discount (₹ or %).</li>
+      <li>Tap <b>💬 Send quote</b> in the bottom bar. You can also <b>Share quote image</b> or <b>Copy text</b>.</li>
+    </ol></details>
+    <details class="help"><summary>🏠 Home visit for the collector (no prices)</summary><ol>
+      <li>Tap the green <b>＋</b>, then <b>Home visit</b>. Or <b>Visits → ＋ New home visit</b>.</li>
+      <li>Enter the patient's name (needed) and phone.</li>
+      <li>Add the tests to collect. Leave them empty if they aren't known yet.</li>
+      <li>Set the visit date, time and address. Add instructions with the chips (Fasting, Call first…).</li>
+      <li>Tap <b>🛵 Add &amp; send to collector</b>. It saves the visit and opens WhatsApp with the details, tests and a map link. No prices are sent.</li>
+      <li>Or tap <b>＋ Add to visits</b> and send it later from the Visits tab.</li>
+    </ol></details>
+    <details class="help"><summary>🧾 Quote with home visit</summary><ol>
+      <li>Tap the green <b>＋</b>, then <b>Home visit</b>, and switch on <b>Also send a quote</b> in the Home visit card.</li>
+      <li>Enter the patient, phone, tests and visit details as for a home visit. The visit charge is added to the total; add a discount if any.</li>
+      <li>Tap <b>💬 Send quote to patient</b>. It shows the tests, visit date and total.</li>
+      <li>Tap <b>🛵 Add &amp; send to collector</b>. The collector's message also shows the <b>amount to collect</b>.</li>
+    </ol></details>
+    <details class="help"><summary>📋 Later: the visit list</summary><ol>
+      <li>The <b>Visits</b> tab shows every visit by day. Each one has <b>Edit</b>, <b>🛵 Send to collector</b> and, for Both visits, <b>💬 Send quote to patient</b>.</li>
+      <li>To send the whole day at once, choose the day and tap <b>Share on WhatsApp</b>, <b>Image</b> or <b>Print</b>. Untick <b>Show amount to collect</b> to leave amounts out.</li>
+      <li>After the samples are collected, tap <b>📒 Collected → add to ledger</b> on the visit, check it and tap <b>Save entry</b>.</li>
+    </ol></details>
+    <p class="hint" style="margin:10px 0 0">One-time setup: save your collector's WhatsApp number below in <b>🛵 Collector</b>, so their chat opens directly.</p>
+  </div>
+  <div class="card">
+    <h2>🛵 Collector</h2>
+    <p class="hint" style="margin:0 0 10px">The person who goes on home visits. <b>Send to collector</b> and the visit list open a WhatsApp chat with this number.</p>
+    <label for="collector">Collector's WhatsApp number</label>
+    <input id="collector" inputmode="tel" placeholder="e.g. 98200 12345" autocomplete="off">
   </div>
   <div class="card">
     <h2>🔒 PIN lock</h2>
@@ -459,18 +744,26 @@ body.locked header,body.locked main,body.locked .tabbar,body.locked .sumbar{visi
   <div class="si" id="sbInfo" title="Show the quote"><b id="sbTotal">₹0</b><small id="sbSub"></small></div>
   <button class="btn" id="sbBtn">Send quote</button>
 </div>
-<nav class="tabbar" aria-label="Sections">
+<nav class="tabbar" aria-label="Sections"><span class="hl"></span>
+  <button data-tab="home" class="nat-only"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Home</button>
   <button data-tab="quote"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>Quote</button>
-  <button data-tab="visits"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Visits<span class="count" id="vcount2"></span></button>
-  <button data-tab="entry" class="ledger-only"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/><path d="M8 8h6"/></svg></span>Entry</button>
+  <button data-tab="visits"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></span>Visits<span class="count" id="vcount2"></span></button>
+  <button class="fab" id="fab" aria-label="New quote or home visit"><span data-ico="plus"></span></button>
+  <button data-tab="entry" class="ledger-only"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/><path d="M8 8h6"/></svg></span>Entries</button>
   <button data-tab="more"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>More</button>
 </nav>
+
+<div class="bloom" id="bloom" hidden><div class="opts">
+  <button data-new="quote"><span data-ico="rupee"></span><b>Quote</b><small>Amount for the patient</small></button>
+  <button data-new="visit"><span data-ico="home"></span><b>Home visit</b><small>Details for the collector</small></button>
+</div></div>
 
 <div id="lock" hidden>
   <img src="/quote-icon-192.png" alt="" onerror="this.remove()">
   <h2 id="lockTitle">Enter PIN</h2>
   <div class="dots" id="lockDots"></div>
   <div id="lockMsg"></div>
+  <div class="fpwrap" id="fpWrap" hidden><button class="fp" id="fpBtn" aria-label="Unlock with fingerprint"><span class="fpi" data-ico="fingerprint"></span><span class="okc" data-ico="check"></span></button><small>Touch to unlock · or use your phone PIN</small></div>
   <div class="keypad" id="keypad">
     <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
     <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
@@ -573,8 +866,9 @@ function showStatus() {
 }
 
 /* ------------------------------------------------------------ the quote being built */
-const blankQuote = () => ({patient: "", phone: "", tests: [], home: false, n: 1, date: todayIso(), time: "", address: "", notes: "", dtype: "flat", dval: "", editing: null, entry: null});
+const blankQuote = (kind = "quote") => ({kind, patient: "", phone: "", tests: [], home: kind !== "quote", n: 1, date: todayIso(), time: "", address: "", notes: "", dtype: "flat", dval: "", editing: null, entry: null});
 let Q = Object.assign(blankQuote(), store.get("gq.quote", {}));
+if (!["quote", "visit", "both"].includes(Q.kind)) Q.kind = Q.home ? "both" : "quote";
 let VISITS = store.get("gq.visits", []);
 const saveQuote = () => store.set("gq.quote", Q);
 const saveVisits = () => store.set("gq.visits", VISITS);
@@ -599,7 +893,7 @@ function shownRows(q = Q) {
     const a = Math.round(r.price * total / gross); run += a; return {name: r.name, price: a};
   });
 }
-function mode() { return !Q.home ? "Price quote" : Q.tests.length ? "Quote + home visit" : "Home visit"; }
+function mode() { return {quote: "Price quote", visit: "Home visit", both: "Quote + home visit"}[Q.kind] || "Price quote"; }
 
 /* ------------------------------------------------------------ test search */
 let active = 0, found = [];
@@ -628,7 +922,7 @@ function renderResults() {
   else if (!D.tests.length) html = `<div class="empty">No price list yet. Open this page from the ledger app once while on the lab Wi-Fi.</div>`;
   $("results").innerHTML = html;
   $("popular").innerHTML = D.popular.filter(n => TEST.has(n)).map(n =>
-    `<button class="chip${inQuote.has(n) ? " in" : ""}" data-pop="${esc(n)}">${inQuote.has(n) ? "✓ " : ""}${esc(n)}</button>`).join("");
+    `<button class="chip${inQuote.has(n) ? " in" : ""}${n === justAdded ? " just" : ""}" data-pop="${esc(n)}">${inQuote.has(n) ? "✓ " : ""}${esc(n)}</button>`).join("");
 }
 function pick(i) {
   if (i === found.length) return openCustom($("search").value.trim());
@@ -640,7 +934,7 @@ function addTest(name, price) {
   const t = TEST.get(name);
   if (Q.tests.some(x => x.name === name)) { toast(`${name} is already in the quote`); return; }
   Q.tests.push({name, mrp: t ? t.mrp : null, price: price ?? (t ? t.mrp : 0), custom: !t});
-  renderQuote();
+  justAdded = name; renderQuote();
 }
 $("search").addEventListener("input", () => { active = 0; renderResults(); });
 $("search").addEventListener("keydown", e => {
@@ -729,6 +1023,9 @@ async function patientInfo() {
 /* ------------------------------------------------------------ the estimate card */
 function renderQuote() {
   const E = Q.entry;
+  Q.home = Q.kind !== "quote";
+  for (const k of ["quote", "visit", "both"]) document.body.classList.toggle("kind-" + k, !E && Q.kind === k);
+  document.querySelectorAll("#kindBar button").forEach(b => b.classList.toggle("on", b.dataset.kind === Q.kind));
   document.body.classList.toggle("entrymode", !!E);
   $("entryBar").hidden = !E;
   if (E) {
@@ -737,12 +1034,12 @@ function renderQuote() {
     if (LEDGER) { $("ebDate").min = LEDGER.from; $("ebDate").max = LEDGER.today; }
     $("ebHint").textContent = `Goes into ${LEDGER ? LEDGER.sheet : "this fortnight's sheet"}. ` + (canEnter() ? "" : entryBlocked());
   }
-  $("estTitle").textContent = E ? (E.id ? `Entry #${E.bill}` : "New entry") : Q.editing ? "Editing visit" : "New quote";
+  $("estTitle").textContent = E ? (E.id ? `Entry #${E.bill}` : "New entry") : Q.editing ? "Editing visit" : Q.kind === "visit" ? "Home visit" : "New quote";
   $("modeBadge").textContent = E ? (LEDGER ? LEDGER.sheet : "Ledger entry") : mode();
   $("lines").innerHTML = Q.tests.length ? Q.tests.map((t, i) => {
     const note = t.custom ? `<small class="chg">Not in the price list</small>`
       : (t.mrp !== null && Number(t.price) !== Number(t.mrp)) ? `<small class="chg">List price ${money(t.mrp)}</small>` : "";
-    return `<div class="line"><span class="n">${i + 1}.</span><div class="t">${esc(t.name)}${note}</div>
+    return `<div class="line${t.name === justAdded ? " enter" : ""}"><span class="n">${i + 1}.</span><div class="t">${esc(t.name)}${note}</div>
       <input type="number" min="0" step="1" value="${esc(t.price)}" data-price="${i}" aria-label="Price for ${esc(t.name)}">
       <button class="x" data-rm="${i}" aria-label="Remove ${esc(t.name)}">×</button></div>`;
   }).join("") : `<div class="empty">${Q.home ? "No tests yet – that's fine for a visit where the tests aren't known." : (document.body.classList.contains("app") ? "Search above" : "Search on the left") + ", or tap a test under “Often done”."}</div>`;
@@ -751,16 +1048,22 @@ function renderQuote() {
   $("vn").textContent = Q.n;
   $("addVisit").hidden = !Q.home;
   $("addVisit").textContent = Q.editing ? "✓ Save changes to this visit" : "＋ Add to visit list";
+  $("sendCollector").textContent = (Q.editing ? "🛵 Save & send to collector" : "🛵 Add & send to collector");
   $("waQuote").textContent = waPhone(Q.phone) ? "💬 Send quote to patient" : "💬 Send quote on WhatsApp";
+  if ($("quoteToo")) $("quoteToo").checked = Q.kind === "both";
+  if ($("buildTitle")) { $("buildTitle").textContent = Q.entry ? (Q.entry.id ? `Edit entry #${Q.entry.bill}` : "New ledger entry") : Q.editing ? "Edit home visit"
+      : {quote: "New quote", visit: "New home visit", both: "Home visit + quote"}[Q.kind] || "New quote";
+    $("buildKind").textContent = Q.entry ? (LEDGER ? LEDGER.sheet : "Ledger") : mode(); }
   renderTotals(); renderResults(); saveQuote();
+  justAdded = null;
 }
 function renderTotals() {
   const s = sums();
-  if ($("testCount")) $("testCount").textContent = Q.tests.length ? `${Q.tests.length} added` : "";
+  if ($("testCount")) { const c = $("testCount"), txt = Q.tests.length ? `${Q.tests.length} added` : ""; if (txt && c.textContent !== txt) popEl(c); c.textContent = txt; }
   $("tTests").textContent = money(s.tests);
   $("rowVisit").hidden = !Q.home; $("tVisitLbl").textContent = Q.n > 1 ? `Home visit × ${Q.n}` : "Home visit"; $("tVisit").textContent = money(s.visit);
   $("rowDisc").hidden = !s.disc; $("tDisc").textContent = "−" + money(s.disc);
-  $("tTotal").textContent = money(s.total);
+  setMoney($("tTotal"), s.total);
   const w = [];
   const zero = Q.tests.filter(t => !(Number(t.price) > 0)).map(t => t.name);
   if (zero.length) w.push(`Check the price of ${zero.join(", ")} (₹0).`);
@@ -771,15 +1074,26 @@ function renderTotals() {
   $("warn").innerHTML = w.map(esc).join("<br>"); $("warn").classList.toggle("on", !!w.length);
   // the total bar at the bottom of the phone screen
   const n = Q.tests.length;
-  $("sbTotal").textContent = money(s.total);
-  $("sbSub").textContent = (n ? `${n} test${n > 1 ? "s" : ""}` : "No tests") + (Q.home ? " + home visit" : "") + (s.disc ? " · discount" : "");
+  if (Q.kind === "visit" && !Q.entry) { const el = $("sbTotal"); el.classList.remove("tick"); delete el.dataset.v;
+    el.textContent = "🏠 " + (Q.date === todayIso() ? "Today" : Q.date === addDays(1) ? "Tomorrow" : fmtDate(Q.date)) + (Q.time ? ", " + Q.time : ""); }
+  else setMoney($("sbTotal"), s.total);
+  $("sbSub").textContent = (n ? `${n} test${n > 1 ? "s" : ""}` : "No tests") + (Q.kind === "both" ? " + home visit" : "") + (s.disc && Q.kind !== "visit" ? " · discount" : "");
   $("sbBtn").textContent = Q.entry ? "✓ Save entry" : Q.home ? (Q.editing ? "✓ Save visit" : "＋ Add to visits") : "💬 Send quote";
   $("sumbar").hidden = (store.get("gq.tab", "quote") !== "quote") || (!n && !Q.home && !Q.entry);
 }
 $("lines").addEventListener("input", e => { const i = e.target.dataset.price; if (i !== undefined) { Q.tests[i].price = Math.max(0, Number(e.target.value) || 0); renderTotals(); saveQuote(); } });
 $("lines").addEventListener("change", e => { if (e.target.dataset.price !== undefined) renderQuote(); });
-$("lines").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) { Q.tests.splice(Number(b.dataset.rm), 1); renderQuote(); } });
-$("home").addEventListener("change", () => { Q.home = $("home").checked; renderQuote(); if (Q.home && !Q.address) $("address").focus(); });
+$("lines").addEventListener("click", e => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  const i = Number(b.dataset.rm), ln = b.closest(".line");
+  if (NATIVE() && ln && !ln.classList.contains("out")) { ln.classList.add("out"); setTimeout(() => { Q.tests.splice(i, 1); renderQuote(); }, 190); }
+  else if (!NATIVE()) { Q.tests.splice(i, 1); renderQuote(); }
+});
+$("home").addEventListener("change", () => { Q.kind = $("home").checked ? "both" : "quote"; renderQuote(); });
+$("kindBar").addEventListener("click", e => {
+  const b = e.target.closest("[data-kind]"); if (!b || Q.entry) return;
+  Q.kind = b.dataset.kind; renderQuote();
+});
 $("vplus").onclick = () => { Q.n = Math.min(9, Q.n + 1); renderQuote(); };
 $("vminus").onclick = () => { Q.n = Math.max(1, Q.n - 1); renderQuote(); };
 for (const [id, key] of [["phone", "phone"], ["vdate", "date"], ["vtime", "time"], ["address", "address"], ["notes", "notes"], ["dval", "dval"], ["dtype", "dtype"]]) {
@@ -798,7 +1112,7 @@ function fillForm() {
 }
 $("resetQuote").onclick = () => {
   if ((Q.tests.length || Q.patient || Q.address) && !confirm(Q.editing ? "Stop editing this visit? Changes not saved will be lost." : "Clear this quote and start a new one?")) return;
-  Q = blankQuote(); fillForm(); patientInfo(); renderQuote(); $("search").focus();
+  Q = blankQuote(Q.kind); fillForm(); patientInfo(); renderQuote(); $("search").focus();
 };
 
 /* ------------------------------------------------------------ sharing a quote */
@@ -820,6 +1134,7 @@ async function copyText(text) {
   }
 }
 async function openWhatsApp(text, phone) {
+  fly(lastBtn);
   const p = waPhone(phone);
   const url = p ? `https://wa.me/${p}?text=${encodeURIComponent(text)}`
     : isMobile ? `https://wa.me/?text=${encodeURIComponent(text)}` : `https://web.whatsapp.com/send?text=${encodeURIComponent(text)}`;
@@ -828,14 +1143,14 @@ async function openWhatsApp(text, phone) {
   if (!isMobile) { const ok = await copyText(text); toast(w ? "Opening WhatsApp · text also copied" : "Pop-up blocked · text copied, paste it in WhatsApp"); }
 }
 $("waQuote").onclick = () => { if (!needSomething()) openWhatsApp(quoteText(), Q.phone); };
-$("copyQuote").onclick = async () => { if (!needSomething()) toast(await copyText(quoteText()) ? "Quote copied" : "Could not copy"); };
+$("copyQuote").onclick = async () => { if (needSomething()) return; const ok = await copyText(quoteText()); toast(ok ? "Quote copied" : "Could not copy"); if (ok) flash($("copyQuote"), "✓ Copied"); };
 $("imgQuote").onclick = () => { if (!needSomething()) shareCanvas(quoteCanvas(), "quote"); };
 
 /* ------------------------------------------------------------ the visit list */
-$("addVisit").onclick = async () => {
-  if (!Q.patient.trim()) { toast("Enter the patient's name for the visit"); $("patient").focus(); return; }
-  if (!Q.address.trim() && !confirm("No address entered. Add the visit anyway?")) { $("address").focus(); return; }
-  const v = {id: Q.editing || Date.now(), patient: norm(Q.patient), phone: Q.phone.trim(), date: Q.date || todayIso(), time: Q.time.trim(),
+function saveVisit() {
+  if (!Q.patient.trim()) { toast("Enter the patient's name for the visit"); $("patient").focus(); return null; }
+  if (!Q.address.trim() && !confirm("No address entered. Add the visit anyway?")) { $("address").focus(); return null; }
+  const v = {id: Q.editing || Date.now(), kind: Q.kind === "visit" ? "visit" : "both", patient: norm(Q.patient), phone: Q.phone.trim(), date: Q.date || todayIso(), time: Q.time.trim(),
     address: Q.address.trim(), notes: Q.notes.trim(), n: Q.n, tests: Q.tests.map(t => ({...t})), dtype: Q.dtype, dval: Q.dval,
     total: sums().total, added: new Date().toISOString()};
   const i = VISITS.findIndex(x => x.id === v.id);
@@ -847,8 +1162,28 @@ $("addVisit").onclick = async () => {
         if (!PAT.has(k)) D.patients.push(p); index(); store.set("gq.data", D); }).catch(() => {});
   }
   toast(i >= 0 ? "Visit updated" : `Added to the visit list for ${longDate(v.date)}`);
-  Q = blankQuote(); fillForm(); patientInfo(); renderQuote(); renderVisits();
-};
+  Q = blankQuote(Q.kind); fillForm(); patientInfo(); renderQuote(); renderVisits();
+  return v;
+}
+$("addVisit").onclick = () => { saveVisit(); };
+$("sendCollector").onclick = () => { const v = saveVisit(); if (v) { v.sent = Date.now(); saveVisits(); sendCollector(v); } };
+const collectorPhone = () => store.get("gq.collector", "");
+function collectorText(v) {
+  const maps = v.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}` : "";
+  const L = ["🏠 *HOME VISIT*", "", `👤 *Patient:* ${v.patient}`, `📅 *When:* ${longDate(v.date)}${v.time ? ", " + v.time : ""}`];
+  if (v.phone) L.push(`📞 *Contact:* ${v.phone}`);
+  if (v.address) L.push(`📍 *Address:* ${v.address}`, `🗺 ${maps}`);
+  L.push("");
+  if (v.tests.length) { L.push(`🧪 *TESTS TO BE DONE (${v.tests.length})*`); v.tests.forEach((t, j) => L.push(`${j + 1}. ${t.name}`)); }
+  else L.push("🧪 Tests: to be confirmed");
+  if (v.notes) L.push("", `📝 *Instructions:* ${v.notes}`);
+  if (v.kind !== "visit") L.push("", `💰 *Amount to collect:* ${money(vTotal(v))}`);
+  return L.join("\n");
+}
+function sendCollector(v) {
+  if (!collectorPhone()) toast("Tip: save the collector's number in More to open their chat directly");
+  openWhatsApp(collectorText(v), collectorPhone());
+}
 const vTotal = v => sums({...v, home: true}).total;
 function filteredVisits() {
   const f = $("vfilter").value || "upcoming", t = todayIso();
@@ -859,6 +1194,7 @@ function filteredVisits() {
 }
 function renderVisits() {
   const upcoming = VISITS.filter(v => v.date >= todayIso()).length;
+  if (upcoming > Number($("vcount2").dataset.n || 0) && NATIVE()) { const c = $("vcount2"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
   $("vcount").textContent = upcoming; $("vcount2").textContent = upcoming; $("vcount2").dataset.n = upcoming;
   const sel = $("vfilter"), cur = sel.value || "upcoming", t = todayIso();
   const days = [...new Set(VISITS.map(v => v.date))].sort();
@@ -867,14 +1203,14 @@ function renderVisits() {
     `<option value="all">All visits (${VISITS.length})</option>`;
   sel.value = [...sel.options].some(o => o.value === cur) ? cur : "upcoming";
   const list = filteredVisits(), withAmt = $("withAmt").checked;
-  if (!list.length) { $("vlist").innerHTML = `<div class="card empty">No visits here yet. In the Quote tab, switch on <b>Home visit</b> and tap <b>Add to visit list</b>.</div>`; return; }
+  if (!list.length) { $("vlist").innerHTML = `<div class="card empty">No visits here yet. Tap <b>＋ New home visit</b> above to add one.</div>`; return; }
   let html = "", last = "";
   list.forEach((v, i) => {
     if (v.date !== last) { last = v.date; const n = list.filter(x => x.date === v.date).length;
       html += `<div class="daygroup">${v.date === t ? "Today · " : v.date === addDays(1) ? "Tomorrow · " : ""}${longDate(v.date)} <span class="tag">${n} visit${n > 1 ? "s" : ""}</span>${v.date < t ? '<span class="tag new">past</span>' : ""}</div>`; }
     const maps = v.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}` : "";
-    html += `<div class="vcard${v.date < t ? " past" : ""}">
-      <div class="vhead"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(v.patient)}</span>${withAmt ? `<span class="amt">${money(vTotal(v))}</span>` : ""}</div>
+    html += `<div class="vcard${v.date < t ? " past" : ""}" style="--i:${i}">
+      <div class="vhead"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(v.patient)}</span>${withAmt && v.kind !== "visit" ? `<span class="amt">${money(vTotal(v))}</span>` : ""}</div>
       <div class="vmeta">
         <div><span class="caps" style="display:inline">When </span>${esc(longDate(v.date))}${v.time ? ", " + esc(v.time) : ""}</div>
         ${v.phone ? `<div><span class="caps" style="display:inline">Phone </span><a href="tel:${esc(v.phone)}">${esc(v.phone)}</a></div>` : ""}
@@ -883,23 +1219,29 @@ function renderVisits() {
       ${v.tests.length ? `<div class="vtests"><span class="caps">Tests (${v.tests.length})</span><ol>${v.tests.map(x => `<li>${esc(x.name)}</li>`).join("")}</ol></div>` : `<div class="hint">Tests to be confirmed</div>`}
       ${v.notes ? `<div class="vnotes">📝 ${esc(v.notes)}</div>` : ""}
       <div class="vact"><button class="btn ghost small" data-edit="${v.id}">✎ Edit</button>
-        <button class="btn ghost small" data-send="${v.id}">💬 Send quote to patient</button>
-        <button class="btn danger small" data-del="${v.id}">Remove</button>
-        ${v.entry ? `<span class="tag">✓ In ledger #${v.entry.bill}</span>` : ON_LEDGER && v.tests.length ? `<button class="btn ghost small" data-ventry="${v.id}">📒 Collected → add to ledger</button>` : ""}</div></div>`;
+        <button class="btn ghost small${v.sent ? " sent" : ""}" data-coll="${v.id}">🛵 Send to collector<span class="ticks"><i>✓</i><i>✓</i></span></button>
+        ${v.kind !== "visit" ? `<button class="btn ghost small" data-send="${v.id}">💬 Send quote to patient</button>` : ""}
+        <button class="btn danger small" data-del="${v.id}">${NATIVE() ? "Hold to remove" : "Remove"}</button>
+        ${v.entry ? `<span class="tag${v.id === popVisit ? " pop" : ""}">✓ In ledger #${v.entry.bill}</span>` : ON_LEDGER && v.tests.length ? `<button class="btn ghost small" data-ventry="${v.id}">📒 Collected → add to ledger</button>` : ""}</div></div>`;
   });
-  $("vlist").innerHTML = html;
+  $("vlist").innerHTML = html; popVisit = null;
 }
 $("vfilter").addEventListener("change", renderVisits);
 $("withAmt").addEventListener("change", renderVisits);
 $("vlist").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const find = id => VISITS.find(v => String(v.id) === id);
+  if (b.dataset.del && NATIVE()) { if (!holdDone) toast("Press and hold to remove"); holdDone = false; return; }
   if (b.dataset.del) { const v = find(b.dataset.del); if (v && confirm(`Remove the visit for ${v.patient}?`)) { VISITS = VISITS.filter(x => x !== v); saveVisits(); renderVisits(); } }
   else if (b.dataset.edit) { const v = find(b.dataset.edit); if (!v) return;
     if ((Q.tests.length || Q.patient) && !Q.editing && !confirm("Replace the quote you are working on with this visit?")) return;
-    Q = {...blankQuote(), patient: v.patient, phone: v.phone, tests: v.tests.map(t => ({...t})), home: true, n: v.n || 1, date: v.date, time: v.time,
+    Q = {...blankQuote(v.kind === "visit" ? "visit" : "both"), patient: v.patient, phone: v.phone, tests: v.tests.map(t => ({...t})), home: true, n: v.n || 1, date: v.date, time: v.time,
          address: v.address, notes: v.notes, dtype: v.dtype || "flat", dval: v.dval || "", editing: v.id};
     fillForm(); patientInfo(); renderQuote(); showTab("quote"); }
+  else if (b.dataset.coll) { const v = find(b.dataset.coll); if (!v) return;
+    v.sent = Date.now(); saveVisits();
+    if (NATIVE()) { b.classList.add("sending"); setTimeout(() => b.classList.add("sent"), 600); }
+    sendCollector(v); }
   else if (b.dataset.send) { const v = find(b.dataset.send); if (v) openWhatsApp(quoteText({...v, home: true}), v.phone); }
   else if (b.dataset.ventry) { const v = find(b.dataset.ventry); if (v) startEntry({date: v.date, patient: v.patient, phone: v.phone,
     lines: v.tests.map(t => ({test: t.name, mrp: Number(t.price) || 0})), fromVisit: v.id}, true); }
@@ -918,21 +1260,21 @@ function listText() {
     if (v.phone) L.push(`📞 *Contact:* ${v.phone}`);
     if (v.address) L.push(`📍 *Address:* ${v.address}`);
     if (v.tests.length) { L.push("", `🧪 *TESTS TO BE DONE (${v.tests.length})*`); v.tests.forEach((t, j) => L.push(`${j + 1}. ${t.name}`)); }
-    if (withAmt) L.push("", `💰 *Amount:* ${money(vTotal(v))}`);
+    if (withAmt && v.kind !== "visit") L.push("", `💰 *Amount:* ${money(vTotal(v))}`);
     if (v.notes) L.push("", `📝 *Instructions:* ${v.notes}`);
     L.push("");
   });
   L.push("━━━━━━━━━━━━━━━━━━", "_Home visit • Please verify patient details_");
   return L.join("\n");
 }
-$("waList").onclick = () => { try { openWhatsApp(listText()); } catch (e) { toast(e.message); } };
-$("copyList").onclick = async () => { try { toast(await copyText(listText()) ? "Visit list copied" : "Could not copy"); } catch (e) { toast(e.message); } };
+$("waList").onclick = () => { try { openWhatsApp(listText(), collectorPhone()); } catch (e) { toast(e.message); } };
+$("copyList").onclick = async () => { try { const ok = await copyText(listText()); toast(ok ? "Visit list copied" : "Could not copy"); if (ok) flash($("copyList"), "✓ Copied"); } catch (e) { toast(e.message); } };
 $("imgList").onclick = () => { if (!filteredVisits().length) return toast("No visits in this list"); shareCanvas(listCanvas(), "home-visits"); };
 $("printList").onclick = () => {
   const list = filteredVisits(), withAmt = $("withAmt").checked;
   if (!list.length) return toast("No visits in this list");
   $("printRoot").innerHTML = `<div class="p-top"><div><div class="p-l">Home collection</div><b>Home Visit List</b></div><div>${list.length} visit${list.length > 1 ? "s" : ""} · ${fmtDate(todayIso())}</div></div>` +
-    list.map((v, i) => `<div class="p-v"><h3><span>${String(i + 1).padStart(2, "0")}. ${esc(v.patient)}</span><span>${esc(fmtDate(v.date))}${v.time ? " · " + esc(v.time) : ""}${withAmt ? " · " + money(vTotal(v)) : ""}</span></h3>
+    list.map((v, i) => `<div class="p-v"><h3><span>${String(i + 1).padStart(2, "0")}. ${esc(v.patient)}</span><span>${esc(fmtDate(v.date))}${v.time ? " · " + esc(v.time) : ""}${withAmt && v.kind !== "visit" ? " · " + money(vTotal(v)) : ""}</span></h3>
       ${v.phone ? `<div class="p-l">Contact</div><div>${esc(v.phone)}</div>` : ""}${v.address ? `<div class="p-l">Address</div><div>${esc(v.address)}</div>` : ""}
       ${v.tests.length ? `<div class="p-l">Tests to be done</div><ol>${v.tests.map(t => `<li>${esc(t.name)}</li>`).join("")}</ol>` : ""}
       ${v.notes ? `<div class="p-l">Instructions</div><div>${esc(v.notes)}</div>` : ""}</div>`).join("");
@@ -992,7 +1334,7 @@ function listCanvas() {
     p.text(`${list.length} visit${list.length > 1 ? "s" : ""}`, {size: 12, color: "#65757a"});
     p.rule("#1d6c5d", 2.5);
     list.forEach((v, i) => {
-      p.text(`${String(i + 1).padStart(2, "0")}. ${v.patient}`, {size: 14, weight: 700, right: withAmt ? money(vTotal(v)) : null});
+      p.text(`${String(i + 1).padStart(2, "0")}. ${v.patient}`, {size: 14, weight: 700, right: withAmt && v.kind !== "visit" ? money(vTotal(v)) : null});
       p.text(`📅 ${longDate(v.date)}${v.time ? ", " + v.time : ""}`, {size: 12, indent: 22});
       if (v.phone) p.text(`📞 ${v.phone}`, {size: 12, indent: 22});
       if (v.address) p.text(`📍 ${v.address}`, {size: 12, indent: 22});
@@ -1027,6 +1369,7 @@ async function loadEntries() {
   try { LEDGER = await api("/api/entry"); } catch (e) { if (!live) LEDGER = null; }
   if (Q.entry && LEDGER && (Q.entry.date < LEDGER.from || Q.entry.date > LEDGER.today)) Q.entry.date = LEDGER.today;
   renderEntries(); if (Q.entry) renderQuote();
+  if (NATIVE() && store.get("gq.tab") === "home") renderHome();
 }
 function renderEntries() {
   const L = LEDGER;
@@ -1035,6 +1378,7 @@ function renderEntries() {
   const why = entryBlocked();
   $("eNote").hidden = !why; $("eNote").textContent = why;
   $("eNew").disabled = !canEnter();
+  if (!L && live && NATIVE()) { $("elist").innerHTML = skel(3); return; }
   if (!L) { $("elist").innerHTML = `<div class="card empty">${live ? "Loading…" : "Connect to the lab PC (Tailscale on) to see this fortnight's entries."}</div>`; return; }
   if (!L.entries.length) { $("elist").innerHTML = `<div class="card empty">No entries in ${esc(L.sheet)} yet.</div>`; return; }
   let html = "", last = "";
@@ -1093,6 +1437,8 @@ $("saveEntry").onclick = async () => {
     if (Q.phone.trim()) api("/api/quote/contact", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name, phone: Q.phone.trim(), address: ""})}).catch(() => {});
     if (!PAT.has(name)) { D.patients.push({name, last: E.date}); index(); store.set("gq.data", D); }
     toast(E.id ? `Entry #${r.bill} updated` : `Saved as entry #${r.bill} in ${r.sheet}`);
+    if (E.fromVisit) popVisit = E.fromVisit;
+    { const src = $("sbBtn").offsetParent ? $("sbBtn") : $("saveEntry"), rc = src.getBoundingClientRect(); burst(rc.left + rc.width / 2, rc.top + rc.height / 2); }
     endEntry(); await loadEntries(); showTab("entry");
   } catch (e) { toast(e.message); }
   finally { $("saveEntry").disabled = $("sbBtn").disabled = false; }
@@ -1109,14 +1455,20 @@ document.querySelectorAll(".ledger-only").forEach(el => el.hidden = !ON_LEDGER);
 
 /* ------------------------------------------------------------ tabs and start-up */
 function showTab(t) {
+  if (!["quote", "visits", "entry", "more"].concat(NATIVE() ? ["home"] : []).includes(t)) t = NATIVE() ? "home" : "quote";
+  const prevTab = store.get("gq.tab", "quote");
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("tab-home").hidden = t !== "home"; document.body.classList.toggle("building", NATIVE() && t === "quote");
   $("tab-quote").hidden = t !== "quote"; $("tab-visits").hidden = t !== "visits"; $("tab-more").hidden = t !== "more"; $("tab-entry").hidden = t !== "entry";
   store.set("gq.tab", t);
+  slideTab(prevTab, t);
   if (t === "visits") renderVisits();
   if (t === "more") renderMore();
   if (t === "entry") { renderEntries(); loadEntries(); }
+  if (t === "home") { renderHome(); loadEntries(); }
   renderTotals();
   window.scrollTo(0, 0);
+  positionHl();
 }
 $("sbBtn").onclick = () => (Q.entry ? $("saveEntry") : Q.home ? $("addVisit") : $("waQuote")).click();
 $("sbInfo").onclick = () => $("estimate").scrollIntoView({behavior: "smooth", block: "start"});
@@ -1152,9 +1504,230 @@ if (standalone) {
   const hv = card("visitCard", "");
   hv.append($("home").closest(".opt"), $("visitbox"));
   hv.querySelector(".opt b").innerHTML = '<span class="step">3</span> Home visit';
+  hv.querySelector(".opt").insertAdjacentHTML("afterend", `<div class="opt" id="quoteTooRow"><div><b>Also send a quote</b><p class="hint">Adds the prices and the visit charge, for the patient</p></div><label class="switch" style="margin:0"><input type="checkbox" id="quoteToo"><span></span></label></div>`);
   grid.prepend(pc); grid.insertBefore(hv, est);
   $("search").placeholder = "Search a test…";
 }
+/* ================= phone app 2.0: icons, motion, floating bar with ＋ (only when body.native) */
+function NATIVE() { return document.body.classList.contains("native"); }
+var justAdded = null, popVisit = null, lastBtn = null, holdT = null, holdDone = false;
+// line icons in the style of Lucide (ISC licence)
+var ICONS = {
+  msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  bike: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
+  rupee: '<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  unlock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  note: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  map: '<path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.56 2.27a2 2 0 0 1-1.78 0l-4.22-2.1a2 2 0 0 0-1.78 0l-3.66 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15"/><path d="M9 3.24v15"/>',
+  fingerprint: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .13-5.35 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>'
+};
+var EMO = {"💬":"msg","🖼":"image","📋":"copy","🖨":"print","📒":"book","✨":"plus","🏠":"home","🛵":"bike","💰":"rupee","🔎":"search","🔍":"search",
+  "🧾":"receipt","🔒":"lock","🔓":"unlock","🔄":"refresh","🧹":"trash","🗑":"trash","📲":"phone","❓":"help","✎":"pencil","↻":"rotate","☝":"fingerprint",
+  "✓":"check","＋":"plus","📍":"pin","🗺":"map","📝":"note","🔗":"link","⚙":"sliders","🧮":"receipt","➤":"send"};
+var EMO_RE = new RegExp("^\\s*(" + Object.keys(EMO).join("|") + ")\\uFE0F?\\s*");
+function icon(name) {
+  const s = document.createElement("span"); s.className = "ic"; s.setAttribute("aria-hidden", "true");
+  s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ""}</svg>`;
+  return s;
+}
+function iconText(tn) {
+  const p = tn.parentNode; if (!p || p.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION)$/.test(p.nodeName) || p.closest("#printRoot,.ic")) return;
+  let t = tn.nodeValue, m; const out = [];
+  while ((m = t.match(EMO_RE))) { out.push(icon(EMO[m[1]])); t = t.slice(m[0].length); }
+  if (!out.length) return;
+  if (t) out.push(document.createTextNode(t));
+  tn.replaceWith(...out);
+}
+function iconize(root) {
+  if (!root) return;
+  if (root.nodeType === 3) return iconText(root);
+  if (root.nodeType !== 1) return;
+  [root, ...root.querySelectorAll("[data-ico]")].forEach(e => { if (e.dataset && e.dataset.ico && !e.querySelector(":scope > .ic")) e.appendChild(icon(e.dataset.ico)); });
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(iconText);
+}
+// rolling digits for money
+function ticker(el, value) {
+  const s = money(value);
+  if (el.dataset.v === s && el.classList.contains("tick")) return;
+  el.dataset.v = s;
+  const chars = [...s];
+  if (!el.classList.contains("tick") || el.children.length !== chars.length) {
+    el.innerHTML = ""; el.classList.add("tick");
+    chars.forEach(c => {
+      const w = document.createElement("span");
+      if (/\d/.test(c)) { w.className = "col"; w.innerHTML = [...Array(10).keys()].map(d => `<span>${d}</span>`).join(""); }
+      else { w.className = "ch"; w.textContent = c; }
+      el.appendChild(w);
+    });
+  }
+  requestAnimationFrame(() => [...el.children].forEach((w, i) => { if (w.classList.contains("col")) w.style.transform = `translateY(-${Number(chars[i]) * 1.2}em)`; }));
+}
+function setMoney(el, v) { if (NATIVE()) ticker(el, v); else { el.classList.remove("tick"); el.textContent = money(v); } }
+function popEl(el) { if (!el || !NATIVE()) return; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function fly(b) { if (!b || !NATIVE()) return; b.classList.remove("fly"); void b.offsetWidth; b.classList.add("fly"); setTimeout(() => b.classList.remove("fly"), 950); }
+function flash(b, text, ms = 1500) {
+  if (!b || !NATIVE() || b.classList.contains("flashed")) return;
+  const save = b.innerHTML; b.classList.add("flashed"); b.textContent = text;
+  setTimeout(() => { b.innerHTML = save; b.classList.remove("flashed"); }, ms);
+}
+function burst(x, y) {
+  if (!NATIVE()) return;
+  const b = document.createElement("div"); b.className = "burst"; b.style.left = x + "px"; b.style.top = y + "px";
+  const cols = ["#2a9a72", "#ffd76a", "#2b8be6", "#ff8a65", "#9be7c4", "#2dd4bf"];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+    p.style.background = cols[i % cols.length]; p.style.setProperty("--x", Math.cos(a) * d + "px"); p.style.setProperty("--y", Math.sin(a) * d - 30 + "px");
+    p.style.setProperty("--r", Math.random() * 540 + "deg"); b.appendChild(p);
+  }
+  document.body.appendChild(b); setTimeout(() => b.remove(), 950);
+}
+function skel(n) { return Array.from({length: n}, (_, i) => `<div class="card"><span class="sk" style="width:${55 + (i * 13) % 30}%;height:18px"></span><span class="sk" style="width:${80 - (i * 11) % 25}%"></span><span class="sk" style="width:40%"></span></div>`).join(""); }
+function positionHl() {
+  const bar = document.querySelector("nav.tabbar"), hl = bar && bar.querySelector(".hl"), on = bar && bar.querySelector("button.on[data-tab]");
+  if (!hl || !on || !NATIVE()) return;
+  hl.style.width = on.offsetWidth + "px"; hl.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+var TAB_ORDER = ["home", "quote", "visits", "entry", "more"];
+function slideTab(from, to) {
+  if (!NATIVE() || from === to) return;
+  const sec = $("tab-" + to); if (!sec) return;
+  sec.classList.remove("tin-l", "tin-r", "sheetin"); void sec.offsetWidth;
+  sec.classList.add(to === "quote" ? "sheetin" : TAB_ORDER.indexOf(to) > TAB_ORDER.indexOf(from) ? "tin-r" : "tin-l");
+}
+function unlockFx() {
+  if (!NATIVE()) return unlocked();
+  const L = $("lock"), m = document.querySelector("main"); L.classList.add("ok");
+  setTimeout(() => {
+    L.classList.add("opening"); document.body.classList.remove("locked"); m && m.classList.add("revealing");
+    setTimeout(() => { unlocked(); L.classList.remove("ok", "opening"); m && m.classList.remove("revealing"); }, 430);
+  }, 420);
+}
+// the ＋ on the floating bar blooms into Quote / Home visit
+function openBloom() { document.body.classList.add("blooming"); $("bloom").hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => $("bloom").classList.add("open"))); }
+function closeBloom() { document.body.classList.remove("blooming"); $("bloom").classList.remove("open"); setTimeout(() => { if (!$("bloom").classList.contains("open")) $("bloom").hidden = true; }, 320); }
+function newJob(k) {
+  closeBloom();
+  if (Q.entry) return toast("Finish or cancel the ledger entry first");
+  if ((Q.tests.length || Q.patient || Q.address) && !confirm(Q.editing ? "Stop editing this visit? Changes not saved will be lost."
+      : `Clear what you're working on and start a new ${k === "quote" ? "quote" : "home visit"}?`)) return;
+  Q = blankQuote(k); fillForm(); patientInfo(); renderQuote(); showTab("quote");
+  scrollTo({top: 0, behavior: "smooth"}); setTimeout(() => $("patient").focus(), 350);
+}
+$("fab").onclick = () => $("bloom").classList.contains("open") ? closeBloom() : openBloom();
+$("bloom").onclick = e => { const b = e.target.closest("[data-new]"); if (b) newJob(b.dataset.new); else closeBloom(); };
+if ($("quoteToo")) $("quoteToo").onchange = () => { Q.kind = $("quoteToo").checked ? "both" : "visit"; renderQuote(); };
+$("fpBtn").onclick = () => askBio();
+/* ---------- Home tab (phone app) */
+ICONS.x = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
+ICONS.pencil2 = ICONS.pencil; ICONS.sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+function hasDraft() { return !!(Q.entry || Q.tests.length || Q.patient || Q.address); }
+function dShort(d) { return new Date(d + "T00:00").toLocaleDateString("en-IN", {day: "numeric", month: "short"}); }
+function dayDiff(a, b) { return Math.round((new Date(b + "T00:00") - new Date(a + "T00:00")) / 864e5); }
+function renderHome() {
+  if (!$("homeCards")) return;
+  const h = new Date().getHours(), t = todayIso();
+  $("hGreet").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  $("hDate").textContent = new Date().toLocaleDateString("en-IN", {weekday: "long", day: "numeric", month: "long"});
+  let html = "";
+  if (hasDraft()) {
+    const n = Q.tests.length, what = Q.entry ? "Ledger entry" : Q.editing ? "Editing visit" : mode();
+    const extra = Q.kind === "visit" && !Q.entry ? (Q.date === t ? "Today" : fmtDate(Q.date)) + (Q.time ? ", " + Q.time : "") : money(sums(Q).total);
+    html += `<div class="card hcard draft"><div class="ch"><span class="bub" data-ico="pencil"></span><b>Continue where you left off</b></div>
+      <div class="meta">${esc(what)} · ${esc(Q.patient || "No name yet")} · ${n} test${n === 1 ? "" : "s"} · ${esc(extra)}</div>
+      <div class="row2"><button class="btn" data-h="cont">Continue</button>${Q.entry ? "" : `<button class="btn ghost" data-h="discard">Discard</button>`}</div></div>`;
+  }
+  const today = VISITS.filter(v => v.date === t).sort((a, b) => a.added.localeCompare(b.added)), tom = VISITS.filter(v => v.date === addDays(1)).length;
+  html += `<div class="card hcard"><div class="ch"><span class="bub" data-ico="sun"></span><b>Today's home visits</b><button class="lnk" data-h="visits">See all</button></div>`;
+  html += today.length ? today.map(v => {
+      const area = (v.address || "").split(",").map(x => x.trim()).filter(Boolean).pop() || "";
+      const tests = v.tests.length ? (v.tests.length === 1 ? v.tests[0].name : `${v.tests.length} tests`) : "Tests to confirm";
+      return `<div class="vrow" data-h="visits"><span class="tm">${esc(v.time || "Any time")}</span><div class="who"><b>${esc(v.patient)}</b><small>${esc(tests)}${area ? " · " + esc(area) : ""}</small></div><span class="tk${v.sent ? " on" : ""}">${v.sent ? "✓✓" : "✓"}</span></div>`;
+    }).join("") + `<button class="btn" data-h="sendlist" style="width:100%;margin-top:10px">🛵 Send today's list to collector</button>`
+    : `<p class="sub2" style="margin:0">No home visits today. Tap <b>＋</b> → <b>Home visit</b> to add one.</p>`;
+  html += `<div class="foot">Tomorrow: ${tom ? `${tom} visit${tom > 1 ? "s" : ""}` : "none yet"}</div></div>`;
+  if (ON_LEDGER) {
+    const L = LEDGER;
+    html += `<div class="card hcard"><div class="ch"><span class="bub" data-ico="book"></span><b>${esc(L ? L.sheet : "This fortnight")}</b><button class="lnk" data-h="entry">Entries</button></div>`;
+    if (L) {
+      const span = dayDiff(L.from, L.to) + 1, day = Math.min(span, dayDiff(L.from, L.today) + 1);
+      html += `<div class="big">${money(L.entries.reduce((s, e) => s + e.total, 0))}</div>
+        <div class="sub2">${L.entries.length} entr${L.entries.length === 1 ? "y" : "ies"} this fortnight (patient prices)</div>
+        <div class="pbar"><i style="--w:${Math.round(day / span * 100)}%"></i></div>
+        <div class="split"><span>${esc(dShort(L.from))}</span><span>Day ${day} of ${span}</span><span>${esc(dShort(L.to))}</span></div>`;
+    } else html += live ? `<span class="sk" style="width:50%;height:26px"></span><span class="sk" style="width:80%"></span>` : `<p class="sub2" style="margin:0">Connect to the lab PC (Tailscale on) to see this fortnight's ledger.</p>`;
+    html += `</div>`;
+  }
+  $("homeCards").innerHTML = html;
+}
+$("homeCards").addEventListener("click", e => {
+  const b = e.target.closest("[data-h]"); if (!b) return;
+  const a = b.dataset.h;
+  if (a === "cont") showTab("quote");
+  else if (a === "visits") showTab("visits");
+  else if (a === "entry") showTab("entry");
+  else if (a === "discard") { if (confirm("Discard what you were working on?")) { Q = blankQuote(); fillForm(); patientInfo(); renderQuote(); renderHome(); } }
+  else if (a === "sendlist") {
+    renderVisits(); const sel = $("vfilter"), cur = sel.value; sel.value = todayIso();
+    try { openWhatsApp(listText(), collectorPhone()); } catch (err) { toast(err.message); }
+    sel.value = cur;
+  }
+});
+$("buildClose").onclick = () => showTab("home");
+
+document.addEventListener("click", e => { lastBtn = e.target.closest("button"); }, true);
+// hold to remove a visit
+$("vlist").addEventListener("pointerdown", e => {
+  const b = e.target.closest("[data-del]"); if (!b || !NATIVE()) return;
+  b.classList.add("holding");
+  holdT = setTimeout(() => {
+    holdDone = true; b.classList.remove("holding");
+    const card = b.closest(".vcard"); card.classList.add("gone"); if (navigator.vibrate) navigator.vibrate(18);
+    setTimeout(() => { VISITS = VISITS.filter(x => String(x.id) !== b.dataset.del); saveVisits(); renderVisits(); toast("Visit removed"); }, 380);
+  }, 900);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("vlist").addEventListener(ev, () => {
+  clearTimeout(holdT); $("vlist").querySelectorAll(".holding").forEach(x => x.classList.remove("holding"));
+}, true));
+if (NATIVE()) {
+  iconize(document.body);
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === "characterData") iconText(m.target); else m.addedNodes.forEach(iconize); } })
+    .observe(document.body, {childList: true, subtree: true, characterData: true});
+  addEventListener("resize", positionHl);
+  setTimeout(positionHl, 60);
+  renderQuote();
+}
+
+$("newVisit").onclick = () => {
+  if (Q.entry) return toast("Finish or cancel the ledger entry first");
+  if (!(Q.tests.length || Q.patient || Q.address) || confirm(Q.editing ? "Stop editing this visit? Changes not saved will be lost." : "Clear the quote you're working on and start a new home visit?")) {
+    Q = blankQuote("visit"); fillForm(); patientInfo(); renderQuote();
+  } else { Q.kind = Q.kind === "quote" ? "both" : Q.kind; renderQuote(); }
+  showTab("quote"); scrollTo({top: 0, behavior: "smooth"}); setTimeout(() => $("patient").focus(), 300);
+};
+$("collector").value = collectorPhone();
+$("collector").addEventListener("input", () => store.set("gq.collector", $("collector").value.trim()));
 $("appNew").onclick = () => { $("resetQuote").click(); showTab("quote"); scrollTo({top: 0, behavior: "smooth"}); };
 if (ON_LEDGER) {   // installable only from the ledger (the online copy stays a plain page)
   const add = (tag, attrs) => { const e = document.createElement(tag); Object.assign(e, attrs); document.head.appendChild(e); };
@@ -1241,8 +1814,8 @@ function closeLock() { document.body.classList.remove("locked"); $("lock").hidde
 function paintLock(msg) {
   const setting = pinMode !== "unlock";
   const phone = pinMode === "unlock" && PIN && PIN.phone;
-  $("lockDots").hidden = $("keypad").hidden = !!phone; $("lockAlt").hidden = !!phone;
-  if (phone) { $("lockTitle").textContent = "GHS Quote is locked"; $("lockMsg").textContent = msg ?? ""; $("lockBio").hidden = false; $("lockBio").textContent = "🔓 Unlock"; return; }
+  $("lockDots").hidden = $("keypad").hidden = !!phone; $("lockAlt").hidden = !!phone; $("fpWrap").hidden = !phone;
+  if (phone) { $("lockTitle").textContent = "GHS Quote is locked"; $("lockMsg").textContent = msg ?? ""; $("lockBio").hidden = true; return; }
   $("lockBio").textContent = "☝ Use fingerprint";
   $("lockTitle").textContent = pinMode === "unlock" ? "Enter your PIN" : pinMode === "set1" ? "Choose a 4–6 digit PIN" : "Enter the same PIN again";
   const slots = setting ? Math.max(4, Math.min(6, pinBuf.length + (pinBuf.length < 6 ? 1 : 0))) : PIN.len;
@@ -1271,7 +1844,7 @@ let lockOnPending = false;
 if (PHONE_LOCK && PIN && !PIN.phone) { PIN = {phone: true, after: PIN.after ?? 5}; store.set("gq.pin", PIN); }
 window.onBiometric = ok => {
   if (lockOnPending) { lockOnPending = false; if (ok) { PIN = {phone: true, after: PIN?.after ?? 5}; store.set("gq.pin", PIN); renderMore(); toast("App lock is on – fingerprint or phone PIN"); } return; }
-  if (ok && pinMode === "unlock" && !$("lock").hidden) unlocked();
+  if (ok && pinMode === "unlock" && !$("lock").hidden) unlockFx();
 };
 $("lockBio").onclick = askBio;
 $("bioOn").onchange = () => { PIN.bio = $("bioOn").checked; store.set("gq.pin", PIN); toast(PIN.bio ? "Fingerprint unlock is on" : "Fingerprint unlock is off"); };
@@ -1312,7 +1885,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
   if (PIN && $("lock").hidden && hiddenAt && Date.now() - hiddenAt >= (PIN.after ?? 5) * 60000) openLock("unlock");
 });
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll("nav button[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 $("statusPill").onclick = async () => { await loadData(); toast(live ? "Prices and patients refreshed" : "Ledger not reachable – using the saved copy"); };
 // Home = the ledger: this server, or on the online copy the ledger address saved on this device
 function setHome() { const b = ledgerBase(); $("homeBtn").hidden = b === null || IN_APP; $("homeBtn").href = b ? b + "/" : "/"; }
@@ -1333,7 +1906,7 @@ window.addEventListener("storage", e => { if (e.key === "gq.visits") { VISITS = 
 // refresh prices and names when the app comes back to the front after a couple of minutes
 var lastLoad = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && $("lock").hidden && Date.now() - lastLoad > 2 * 60 * 1000) { lastLoad = Date.now(); loadData(); } });
-showTab(store.get("gq.tab", "quote"));
+showTab(NATIVE() ? "home" : store.get("gq.tab", "quote"));
 if (PIN) openLock("unlock");
 else if (standalone && ON_LEDGER && !store.get("gq.pinAsked", false)) {
   store.set("gq.pinAsked", true);
