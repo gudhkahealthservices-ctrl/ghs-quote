@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T09:01:48",
+ "generated": "2026-12-18T09:53:40",
  "tests": [
   {
    "name": "24 HR URINE CALCIUM",
@@ -123,8 +123,8 @@
   },
   {
    "name": "APTT",
-   "code": "",
-   "mrp": 550.0
+   "code": "A0471",
+   "mrp": 610.0
   },
   {
    "name": "ASO",
@@ -1146,8 +1146,8 @@
   "THYROID PANEL - 1",
   "TSH"
  ],
- "prices_from": null,
- "prices_edited": "2026-11-02",
+ "prices_from": "2026-12-18",
+ "prices_edited": "2026-12-18",
  "price_sheet": "Price List 7",
  "visit_fee": 120,
  "title": "Gudhka Pathology"

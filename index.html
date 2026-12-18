@@ -1449,10 +1449,9 @@ $("addVisit").onclick = () => { saveVisit(); };
 $("sendCollector").onclick = () => { const v = saveVisit(); if (v) { v.sent = Date.now(); saveVisits(); sendCollector(v); } };
 const collectorPhone = () => store.get("gq.collector", "");
 function collectorText(v) {
-  const maps = v.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}` : "";
   const L = ["🏠 *HOME VISIT*", "", `👤 *Patient:* ${v.patient}`, `📅 *When:* ${longDate(v.date)}${v.time ? ", " + v.time : ""}`];
   if (v.phone) L.push(`📞 *Contact:* ${v.phone}`);
-  if (v.address) L.push(`📍 *Address:* ${v.address}`, `🗺 ${maps}`);
+  if (v.address) L.push(`📍 *Address:* ${v.address}`);
   L.push("");
   if (v.tests.length) { L.push(`🧪 *TESTS TO BE DONE (${v.tests.length})*`); v.tests.forEach((t, j) => L.push(`${j + 1}. ${t.name}`)); }
   else L.push("🧪 Tests: to be confirmed");
@@ -1538,7 +1537,7 @@ $("clearPast").onclick = () => {
 function listText() {
   const list = filteredVisits(), withAmt = $("withAmt").checked;
   if (!list.length) throw Error("No visits in this list");
-  const L = ["🏥 *HOME VISIT LIST*", `📅 *Prepared:* ${fmtDate(todayIso())}`, `👥 *Total visits:* ${list.length}`, ""];
+  const L = ["🏥 *HOME VISIT*", `📅 *Prepared:* ${fmtDate(todayIso())}`, `👥 *Total visits:* ${list.length}`, ""];
   list.forEach((v, i) => {
     L.push("━━━━━━━━━━━━━━━━━━", `*${String(i + 1).padStart(2, "0")}. ${v.patient}*`, `📅 *Visit:* ${longDate(v.date)}${v.time ? ", " + v.time : ""}`);
     if (v.phone) L.push(`📞 *Contact:* ${v.phone}`);
@@ -1557,12 +1556,12 @@ $("imgList").onclick = () => { if (!filteredVisits().length) return toast("No vi
 $("printList").onclick = () => {
   const list = filteredVisits(), withAmt = $("withAmt").checked;
   if (!list.length) return toast("No visits in this list");
-  $("printRoot").innerHTML = `<div class="p-top"><div><div class="p-l">Home collection</div><b>Home Visit List</b></div><div>${list.length} visit${list.length > 1 ? "s" : ""} · ${fmtDate(todayIso())}</div></div>` +
+  $("printRoot").innerHTML = `<div class="p-top"><div><div class="p-l">Home collection</div><b>Home Visit</b></div><div>${list.length} visit${list.length > 1 ? "s" : ""} · ${fmtDate(todayIso())}</div></div>` +
     list.map((v, i) => `<div class="p-v"><h3><span>${String(i + 1).padStart(2, "0")}. ${esc(v.patient)}</span><span>${esc(fmtDate(v.date))}${v.time ? " · " + esc(v.time) : ""}${withAmt && v.kind !== "visit" ? " · " + money(vTotal(v)) : ""}</span></h3>
       ${v.phone ? `<div class="p-l">Contact</div><div>${esc(v.phone)}</div>` : ""}${v.address ? `<div class="p-l">Address</div><div>${esc(v.address)}</div>` : ""}
       ${v.tests.length ? `<div class="p-l">Tests to be done</div><ol>${v.tests.map(t => `<li>${esc(t.name)}</li>`).join("")}</ol>` : ""}
       ${v.notes ? `<div class="p-l">Instructions</div><div>${esc(v.notes)}</div>` : ""}</div>`).join("");
-  if (window.GHSApp) GHSApp.print("Home Visit List"); else window.print();
+  if (window.GHSApp) GHSApp.print("Home Visit"); else window.print();
 };
 
 /* ------------------------------------------------------------ images (drawn on a canvas, so they work offline too) */
@@ -1614,7 +1613,7 @@ function quoteCanvas(q = Q) {
 function listCanvas() {
   const list = filteredVisits(), withAmt = $("withAmt").checked;
   return paper(p => {
-    p.text("HOME VISIT LIST", {size: 15, weight: 700, color: "#1d6c5d", right: fmtDate(todayIso())});
+    p.text("HOME VISIT", {size: 15, weight: 700, color: "#1d6c5d", right: fmtDate(todayIso())});
     p.text(`${list.length} visit${list.length > 1 ? "s" : ""}`, {size: 12, color: "#65757a"});
     p.rule("#1d6c5d", 2.5);
     list.forEach((v, i) => {
